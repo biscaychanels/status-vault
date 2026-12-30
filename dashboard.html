@@ -113,18 +113,7 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .footer-frame{position:fixed;z-index:30;left:0;bottom:0;width:100%;height:105px;border:0;background:transparent}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:380px){
-.page{padding-left:15px;padding-right:15px}
-.wallet-shell{padding:8px;border-radius:35px}
-.balance-panel{height:180px;padding-left:13px;padding-right:13px;border-radius:33px}
-.balance-value{font-size:clamp(26px,7.5vw,32px);letter-spacing:-1.8px}
-.community-avatars{gap:4px;margin-top:-25px;height:52px}
-.community-avatar{width:44px;height:44px;flex-basis:44px;border-width:2px}
-.transaction-card{margin-left:4px;margin-right:4px}
-.wallet-actions{margin-left:4px;margin-right:4px;grid-template-columns:44px 1fr 1fr;gap:8px}
-.settings-button,.wallet-action{min-height:44px}
-.quick-item{min-height:85px}
-}
+@media(max-width:380px){.page{padding-left:15px;padding-right:15px}.wallet-shell{padding:8px;border-radius:35px}.balance-panel{height:180px;padding-left:13px;padding-right:13px;border-radius:33px}.balance-value{font-size:clamp(26px,7.5vw,32px);letter-spacing:-1.8px}.community-avatars{gap:4px;margin-top:-25px;height:52px}.community-avatar{width:44px;height:44px;flex-basis:44px;border-width:2px}.transaction-card{margin-left:4px;margin-right:4px}.wallet-actions{margin-left:4px;margin-right:4px;grid-template-columns:44px 1fr 1fr;gap:8px}.settings-button,.wallet-action{min-height:44px}.quick-item{min-height:85px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -134,13 +123,9 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 <div><h1 class="greeting" id="greeting">Hello, there</h1><p class="tagline">Work like your rent is due 💪🏽</p></div>
 <button class="menu-button" id="openMenu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </header>
-
 <section class="wallet-shell">
 <div class="balance-panel">
-<div class="balance-top">
-<div class="balance-user"><span class="user-avatar" id="balanceAvatar"><img src="https://api.dicebear.com/9.x/avataaars/svg?seed=StatusVaultUser" alt="User avatar"></span><span id="balanceName">Your Vault</span></div>
-<button class="info-button" id="balanceInfo" aria-label="Balance information">i</button>
-</div>
+<div class="balance-top"><div class="balance-user"><span class="user-avatar" id="balanceAvatar"><img src="https://api.dicebear.com/9.x/avataaars/svg?seed=StatusVaultUser" alt="User avatar"></span><span id="balanceName">Your Vault</span></div><button class="info-button" id="balanceInfo" aria-label="Balance information">i</button></div>
 <div class="balance-heading">YOUR BALANCE</div>
 <p class="balance-value" id="balanceAmount">₦0.00</p>
 </div>
@@ -154,37 +139,21 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 <div class="transaction-card">
 <div class="transaction-heading-row"><div class="transaction-heading">Latest activity</div><button class="transaction-view" id="viewTransactions">View all</button></div>
 <div class="transaction-row">
-<div class="transaction-icon" id="transactionIcon">
-<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<rect x="3.2" y="5.2" width="17.6" height="14.2" rx="4" stroke="currentColor" stroke-width="1.7"/>
-<path d="M3.8 9.2h16.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-<rect x="14.1" y="12.1" width="6.7" height="4.3" rx="2.1" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="16.5" cy="14.25" r=".9" fill="currentColor"/>
-<path d="M7 5.2V4.7A1.7 1.7 0 0 1 8.7 3h7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-</svg>
-</div>
+<div class="transaction-icon" id="transactionIcon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="14.2" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M3.8 9.2h16.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="14.1" y="12.1" width="6.7" height="4.3" rx="2.1" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="14.25" r=".9" fill="currentColor"/><path d="M7 5.2V4.7A1.7 1.7 0 0 1 8.7 3h7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
 <div class="transaction-info"><div class="transaction-title" id="transactionTitle">Welcome to StatusVault</div><div class="transaction-time" id="transactionTime">Your account is ready</div></div>
 <div class="transaction-amount" id="transactionAmount">₦0.00</div>
 </div>
 </div>
 <div class="wallet-actions">
-<button class="settings-button" id="settingsButton" aria-label="Settings">
-<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-<path d="M9.8 3.7a1.7 1.7 0 0 1 4.4 0l.25 1.05a7.5 7.5 0 0 1 1.45.84l1.05-.35a1.7 1.7 0 0 1 2.2 2.2l-.35 1.05c.36.45.64.94.84 1.45l1.05.25a1.7 1.7 0 0 1 0 4.4l-1.05.25a7.5 7.5 0 0 1-.84 1.45l.35 1.05a1.7 1.7 0 0 1-2.2 2.2l-1.05-.35a7.5 7.5 0 0 1-1.45.84l-.25 1.05a1.7 1.7 0 0 1-4.4 0l-.25-1.05a7.5 7.5 0 0 1-1.45-.84l-1.05.35a1.7 1.7 0 0 1-2.2-2.2l.35-1.05a7.5 7.5 0 0 1-.84-1.45l-1.05-.25a1.7 1.7 0 0 1 0-4.4l1.05-.25c.2-.51.48-1 .84-1.45l-.35-1.05a1.7 1.7 0 0 1 2.2-2.2l1.05.35a7.5 7.5 0 0 1 1.45-.84l.25-1.05Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
-<circle cx="12" cy="12" r="3.1" stroke="currentColor" stroke-width="1.7"/>
-</svg>
-</button>
-<button class="wallet-action" id="withdrawButton">Withdraw</button>
-<button class="wallet-action upgrade" id="upgradeButton">Upgrade</button>
+<button class="settings-button" id="settingsButton" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.8 3.7a1.7 1.7 0 0 1 4.4 0l.25 1.05a7.5 7.5 0 0 1 1.45.84l1.05-.35a1.7 1.7 0 0 1 2.2 2.2l-.35 1.05c.36.45.64.94.84 1.45l1.05.25a1.7 1.7 0 0 1 0 4.4l-1.05.25a7.5 7.5 0 0 1-.84 1.45l.35 1.05a1.7 1.7 0 0 1-2.2 2.2l-1.05-.35a7.5 7.5 0 0 1-1.45.84l-.25 1.05a1.7 1.7 0 0 1-4.4 0l-.25-1.05a7.5 7.5 0 0 1-1.45-.84l-1.05.35a1.7 1.7 0 0 1-2.2-2.2l.35-1.05a7.5 7.5 0 0 1-.84-1.45l-1.05-.25a1.7 1.7 0 0 1 0-4.4l1.05-.25c.2-.51.48-1 .84-1.45l-.35-1.05a1.7 1.7 0 0 1 2.2-2.2l1.05.35a7.5 7.5 0 0 1 1.45-.84l.25-1.05Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" stroke="currentColor" stroke-width="1.7"/></svg></button>
+<button class="wallet-action" id="withdrawButton">Withdraw</button><button class="wallet-action upgrade" id="upgradeButton">Upgrade</button>
 </div>
 </section>
-
 <section class="quick-grid">
 <button class="quick-item" id="vaultButton"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="15" rx="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v2M12 14v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Vault</button>
 <button class="quick-item" id="promoteButton"><svg viewBox="0 0 24 24" fill="none"><path d="m3 11 17-7v16L3 13v-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7 14 2 6h4l-2-4M20 9l2-2M20 15l2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Promote</button>
 <button class="quick-item" id="supportButton"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v4h4v-4H4ZM20 13h1v4h-4v-4h3ZM17 18c-.8 1.7-2.5 2.5-5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20.5h2" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/></svg>Support</button>
 </section>
-
 <section class="referral-card" id="referralSection">
 <h2 class="section-title">Referral Rewards</h2>
 <p class="section-description">Invite people to the platform and earn additional rewards through referrals.</p>
@@ -195,16 +164,11 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 </div>
 </section>
 </main>
-
 <div class="toast" id="toast">Copied successfully</div>
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="drawer" id="drawer">
 <button class="drawer-close" id="closeMenu">×</button>
-<div class="drawer-profile">
-<div class="drawer-avatar" id="drawerAvatar"><img src="https://api.dicebear.com/9.x/avataaars/svg?seed=StatusVaultUser" alt="Profile avatar"></div>
-<div class="drawer-name" id="drawerName">Your name</div>
-<span class="package-pill" id="packagePill">Starter Vault</span>
-</div>
+<div class="drawer-profile"><div class="drawer-avatar" id="drawerAvatar"><img src="https://api.dicebear.com/9.x/avataaars/svg?seed=StatusVaultUser" alt="Profile avatar"></div><div class="drawer-name" id="drawerName">Your name</div><span class="package-pill" id="packagePill">Starter Vault</span></div>
 <div class="drawer-divider"></div>
 <nav class="drawer-menu">
 <button class="drawer-item" id="drawerUpgrade"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Upgrade</button>
@@ -214,32 +178,26 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 </nav>
 <button class="logout-button" id="logoutButton"><span>Logout</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </aside>
-
 <div class="modal-overlay" id="modalOverlay"></div>
 <section class="support-modal" id="supportModal">
 <div class="modal-heading"><h2>Contact Support</h2><button class="modal-close" id="closeSupport">×</button></div>
 <p class="modal-description">Send a message to the StatusVault support team.</p>
 <form class="support-form" id="supportForm">
-<input id="supportName" type="text" placeholder="Your name" required>
-<input id="supportEmail" type="email" placeholder="Email address" required>
+<input id="supportName" type="text" placeholder="Your name" required><input id="supportEmail" type="email" placeholder="Email address" required>
 <select id="supportPackage"><option value="Starter Vault">Starter Vault</option><option value="Expert Vault">Expert Vault</option></select>
-<textarea id="supportMessage" placeholder="How can we help you?" required></textarea>
-<button class="support-send" type="submit">Send Message</button>
+<textarea id="supportMessage" placeholder="How can we help you?" required></textarea><button class="support-send" type="submit">Send Message</button>
 </form>
 </section>
-
 <iframe class="footer-frame" title="StatusVault navigation" src="footer.html?active=home"></iframe>
-
 <script>
 const $=id=>document.getElementById(id);
 function readStorage(key,fallback=null){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 
 const account=readStorage("statusvault_account_details_v1",readStorage("statusvault_pending_registration_v1",{}))||{};
 const activation=readStorage("statusvault_activation_v1",{});
-if(!activation.active)window.location.replace("vault.html");
+if(!activation.active)location.replace("vault.html");
 
-const fullName=(account.fullName||"there").trim();
-const firstName=fullName.split(/\s+/)[0];
+const fullName=(account.fullName||"there").trim(),firstName=fullName.split(/\s+/)[0];
 $("greeting").textContent=`Hello, ${firstName}`;
 $("balanceName").textContent=firstName;
 $("drawerName").textContent=account.fullName||"Your name";
@@ -252,59 +210,26 @@ const username=fullName.toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,24)||"st
 const referralURL=`${location.origin}/?ref=${encodeURIComponent(username)}`;
 $("referralLink").textContent=referralURL;
 
-function showToast(message){
-$("toast").textContent=message;
-$("toast").classList.add("show");
-setTimeout(()=>$("toast").classList.remove("show"),2100);
-}
+function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
 
 $("copyReferral").addEventListener("click",async()=>{
 try{await navigator.clipboard.writeText(referralURL)}
-catch{
-const input=document.createElement("textarea");
-input.value=referralURL;
-document.body.appendChild(input);
-input.select();
-document.execCommand("copy");
-input.remove();
-}
+catch{const input=document.createElement("textarea");input.value=referralURL;document.body.appendChild(input);input.select();document.execCommand("copy");input.remove()}
 showToast("Referral link copied");
 });
 
-function openDrawer(){
-$("drawer").classList.add("open");
-$("drawerOverlay").classList.add("open");
-}
-function closeDrawer(){
-$("drawer").classList.remove("open");
-$("drawerOverlay").classList.remove("open");
-}
-$("openMenu").onclick=openDrawer;
-$("closeMenu").onclick=closeDrawer;
-$("drawerOverlay").onclick=closeDrawer;
+function openDrawer(){$("drawer").classList.add("open");$("drawerOverlay").classList.add("open")}
+function closeDrawer(){$("drawer").classList.remove("open");$("drawerOverlay").classList.remove("open")}
+$("openMenu").onclick=openDrawer;$("closeMenu").onclick=closeDrawer;$("drawerOverlay").onclick=closeDrawer;
 
-function openSupport(){
-$("supportModal").classList.add("open");
-$("modalOverlay").classList.add("open");
-}
-function closeSupport(){
-$("supportModal").classList.remove("open");
-$("modalOverlay").classList.remove("open");
-}
-$("supportButton").onclick=openSupport;
-$("closeSupport").onclick=closeSupport;
-$("modalOverlay").onclick=closeSupport;
+function openSupport(){$("supportModal").classList.add("open");$("modalOverlay").classList.add("open")}
+function closeSupport(){$("supportModal").classList.remove("open");$("modalOverlay").classList.remove("open")}
+$("supportButton").onclick=openSupport;$("closeSupport").onclick=closeSupport;$("modalOverlay").onclick=closeSupport;
 
 const SUPPORT_TELEGRAM_URL="https://t.me/YourSupportUsername";
 $("supportForm").addEventListener("submit",event=>{
 event.preventDefault();
-const message=[
-"StatusVault Support Request",
-`Name: ${$("supportName").value}`,
-`Email: ${$("supportEmail").value}`,
-`Package: ${$("supportPackage").value}`,
-`Message: ${$("supportMessage").value}`
-].join("\n");
+const message=["StatusVault Support Request",`Name: ${$("supportName").value}`,`Email: ${$("supportEmail").value}`,`Package: ${$("supportPackage").value}`,`Message: ${$("supportMessage").value}`].join("\n");
 window.open(`${SUPPORT_TELEGRAM_URL}?text=${encodeURIComponent(message)}`,"_blank","noopener");
 closeSupport();
 });
@@ -312,13 +237,9 @@ closeSupport();
 function upgrade(){location.href="vault.html"}
 function withdraw(){location.href="cashout.html"}
 function profile(){location.href="profile.html"}
-
-$("upgradeButton").onclick=upgrade;
-$("drawerUpgrade").onclick=upgrade;
-$("withdrawButton").onclick=withdraw;
-$("drawerWithdraw").onclick=withdraw;
-$("settingsButton").onclick=profile;
-$("drawerProfile").onclick=profile;
+$("upgradeButton").onclick=upgrade;$("drawerUpgrade").onclick=upgrade;
+$("withdrawButton").onclick=withdraw;$("drawerWithdraw").onclick=withdraw;
+$("settingsButton").onclick=profile;$("drawerProfile").onclick=profile;
 $("vaultButton").onclick=()=>(location.href="status.html");
 $("drawerEarn").onclick=()=>(location.href="status.html");
 $("promoteButton").onclick=()=>$("referralSection").scrollIntoView({behavior:"smooth",block:"start"});
@@ -330,6 +251,37 @@ localStorage.removeItem("statusvault_activation_v1");
 localStorage.removeItem("statusvault_session_token_v1");
 location.href="index.html";
 };
+
+/* WALLET AND STATUS REWARD SYNCHRONISATION */
+const SV_BALANCE_KEY="statusvault_wallet_balance_v1";
+const SV_HISTORY_KEY="statusvault_transaction_history_v1";
+
+function refreshWallet(){
+let balance=0,history=[];
+try{balance=Number(readStorage(SV_BALANCE_KEY,0))||0}catch{}
+try{history=readStorage(SV_HISTORY_KEY,[]);if(!Array.isArray(history))history=[]}catch{}
+
+$("balanceAmount").textContent="₦"+balance.toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const latest=history[0];
+if(latest){
+const amount=Number(latest.amount)||0;
+$("transactionTitle").textContent=latest.title||latest.description||"Wallet activity";
+$("transactionTime").textContent=latest.createdAt?new Date(latest.createdAt).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"}):latest.date||"Recent activity";
+$("transactionAmount").textContent=(amount>=0?"+":"-")+"₦"+Math.abs(amount).toLocaleString("en-NG");
+}else{
+$("transactionTitle").textContent="Welcome to StatusVault";
+$("transactionTime").textContent="Your account is ready";
+$("transactionAmount").textContent="₦0.00";
+}
+}
+
+refreshWallet();
+window.addEventListener("storage",event=>{
+if(event.key===SV_BALANCE_KEY||event.key===SV_HISTORY_KEY)refreshWallet();
+});
+window.addEventListener("statusvault:balance-updated",refreshWallet);
+window.addEventListener("statusvault:history-updated",refreshWallet);
 
 function applyTheme(){
 const dark=localStorage.getItem("statusvault_theme_v1")==="dark";
