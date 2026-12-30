@@ -1,873 +1,1041 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#E5E8EF">
-  <title>StatusVault — Your value, secured.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#E5E8EF">
+<title>StatusVault — Your value, secured.</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --mustard: #FFB800;
-      --blue: #002583;
-      --surface: #E5E8EF;
-      --white: #FFFFFF;
-      --ink: #101828;
-      --muted: #667085;
-      --line: rgba(16, 24, 40, .12);
-      --field: rgba(255,255,255,.82);
-      --radius-xl: 34px;
-      --radius-lg: 23px;
-      --shadow: 0 24px 70px rgba(20, 36, 76, .10);
-    }
+<style>
+:root {
+  --mustard: #FFB800;
+  --blue: #002583;
+  --surface: #E5E8EF;
+  --ink: #101828;
+  --muted: #667085;
+  --field: rgba(255,255,255,.88);
+  --error: #96721E;
+}
 
-    * {
-      box-sizing: border-box;
-    }
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
-    html {
-      min-height: 100%;
-      background: var(--surface);
-    }
+html {
+  min-height: 100%;
+  background: var(--surface);
+  touch-action: pan-x pan-y;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 8% 5%, rgba(255,184,0,.12), transparent 28rem),
-        radial-gradient(circle at 96% 40%, rgba(0,37,131,.09), transparent 30rem),
-        var(--surface);
-      font-family: "DM Sans", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 5%, rgba(255,184,0,.12), transparent 28rem),
+    radial-gradient(circle at 96% 40%, rgba(0,37,131,.09), transparent 30rem),
+    var(--surface);
+  font-family: "DM Sans", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 
-    button, input {
-      font: inherit;
-    }
+button, input {
+  font: inherit;
+}
 
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
+.page {
+  width: min(100%, 560px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: max(25px, env(safe-area-inset-top)) 25px max(30px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
 
-    .page {
-      width: min(100%, 560px);
-      min-height: 100svh;
-      margin: 0 auto;
-      padding: max(25px, env(safe-area-inset-top)) 25px max(30px, env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-    }
+/* HEADER */
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      min-height: 42px;
-      margin-bottom: 24px;
-    }
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 42px;
+  margin-bottom: 24px;
+}
 
-    .help-link {
-      color: var(--blue);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -.35px;
-      padding: 9px 0 9px 12px;
-      transition: opacity .2s ease, transform .2s ease;
-    }
+.help-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.35px;
+  padding: 9px 0 9px 12px;
+  transition: opacity .2s ease, transform .2s ease;
+}
 
-    .help-link:active {
-      opacity: .65;
-      transform: scale(.97);
-    }
+.help-link:active {
+  opacity: .65;
+  transform: scale(.97);
+}
 
-    /* BRAND */
+/* BRAND */
 
-    .brand-card {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      min-height: 142px;
-      padding: 25px 27px;
-      border-radius: 29px;
-      color: white;
-      background: linear-gradient(112deg, #002583 0%, #082b78 55%, #26334c 76%, #FFB800 125%);
-      box-shadow: 0 17px 38px rgba(0,37,131,.16);
-      isolation: isolate;
-      animation: rise .7s cubic-bezier(.2,.75,.25,1) both;
-    }
+.brand-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 142px;
+  padding: 25px 27px;
+  border-radius: 29px;
+  color: white;
+  background: linear-gradient(112deg, #002583 0%, #082b78 55%, #26334c 76%, #FFB800 125%);
+  box-shadow: 0 17px 38px rgba(0,37,131,.16);
+  isolation: isolate;
+  animation: rise .7s cubic-bezier(.2,.75,.25,1) both;
+}
 
-    .brand-card::before {
-      content: "";
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      right: -105px;
-      top: -120px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 50%;
-      box-shadow: 0 0 0 24px rgba(255,255,255,.025), 0 0 0 52px rgba(255,255,255,.02);
-      z-index: -1;
-    }
+.brand-card::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  right: -105px;
+  top: -120px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.025), 0 0 0 52px rgba(255,255,255,.02);
+  z-index: -1;
+}
 
-    .brand-mark {
-      width: 66px;
-      height: 66px;
-      flex: 0 0 66px;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid rgba(255,255,255,.7);
-      border-radius: 20px;
-      background: rgba(255,255,255,.08);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
-    }
+.brand-mark {
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(255,255,255,.7);
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+}
 
-    .brand-divider {
-      width: 1px;
-      height: 52px;
-      background: rgba(255,255,255,.27);
-    }
+.brand-divider {
+  width: 1px;
+  height: 52px;
+  background: rgba(255,255,255,.27);
+}
 
-    .brand-name {
-      margin: 0;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(26px, 7vw, 37px);
-      line-height: 1;
-      letter-spacing: -1.8px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
+.brand-name {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(26px, 7vw, 37px);
+  line-height: 1;
+  letter-spacing: -1.8px;
+  font-weight: 800;
+  white-space: nowrap;
+}
 
-    .brand-name span {
-      color: var(--mustard);
-    }
+.brand-name span {
+  color: var(--mustard);
+}
 
-    .brand-tagline {
-      margin: 9px 0 0;
-      color: rgba(255,255,255,.76);
-      font-size: 10px;
-      letter-spacing: 1.65px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
+.brand-tagline {
+  margin: 9px 0 0;
+  color: rgba(255,255,255,.76);
+  font-size: 10px;
+  letter-spacing: 1.65px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
 
-    /* FORM */
+/* FORM */
 
-    .form-area {
-      margin-top: 39px;
-      animation: rise .75s .08s cubic-bezier(.2,.75,.25,1) both;
-    }
+.form-area {
+  margin-top: 39px;
+  animation: rise .75s .08s cubic-bezier(.2,.75,.25,1) both;
+}
 
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--blue);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 
-    h1 {
-      margin: 0;
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(29px, 8vw, 39px);
-      line-height: 1.13;
-      letter-spacing: -1.65px;
-      font-weight: 800;
-    }
+h1 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(29px, 8vw, 39px);
+  line-height: 1.13;
+  letter-spacing: -1.65px;
+  font-weight: 800;
+}
 
-    .intro {
-      margin: 11px 0 26px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.55;
-      letter-spacing: -.15px;
-    }
+.intro {
+  margin: 11px 0 26px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: -.15px;
+}
 
-    .form-card {
-      padding: 8px 0 0;
-    }
+.form-card {
+  padding: 8px 0 0;
+}
 
-    .fields {
-      display: grid;
-      gap: 13px;
-    }
+.fields {
+  display: grid;
+  gap: 13px;
+}
 
-    .field {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 0 18px;
-      border: 1px solid rgba(16,24,40,.10);
-      border-radius: 21px;
-      background: var(--field);
-      box-shadow: 0 3px 10px rgba(16,24,40,.025), inset 0 1px 0 rgba(255,255,255,.9);
-      transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease, background .22s ease;
-    }
+/* INPUT FIELDS */
 
-    .field:focus-within {
-      border-color: rgba(0,37,131,.42);
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(0,37,131,.07), 0 8px 22px rgba(0,37,131,.06);
-      transform: translateY(-1px);
-    }
+.field {
+  position: relative;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 18px;
+  border: 1px solid rgba(16,24,40,.10);
+  border-radius: 21px;
+  background: var(--field);
+  box-shadow: 0 3px 10px rgba(16,24,40,.025), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease, background .22s ease;
+}
 
-    .field-icon {
-      width: 23px;
-      height: 23px;
-      flex: 0 0 23px;
-      color: #596579;
-    }
+.field:focus-within {
+  border-color: rgba(0,37,131,.42);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(0,37,131,.07), 0 8px 22px rgba(0,37,131,.06);
+  transform: translateY(-1px);
+}
 
-    .field input {
-      width: 100%;
-      min-width: 0;
-      height: 62px;
-      border: 0;
-      outline: 0;
-      color: var(--ink);
-      background: transparent;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -.25px;
-    }
+.field-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  color: #596579;
+  transition: color .2s ease;
+}
 
-    .field input::placeholder {
-      color: #788294;
-      opacity: 1;
-      font-weight: 500;
-    }
+.field:focus-within .field-icon {
+  color: var(--blue);
+}
 
-    .password-toggle {
-      flex: 0 0 auto;
-      border: 0;
-      padding: 8px 0 8px 8px;
-      color: #667085;
-      background: transparent;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+.field input {
+  width: 100%;
+  min-width: 0;
+  height: 62px;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.25px;
+  padding: 0;
+}
 
-    /* BUTTONS */
+.field input::placeholder {
+  color: #788294;
+  opacity: 1;
+  font-weight: 500;
+}
 
-    .primary-btn {
-      width: 100%;
-      min-height: 66px;
-      margin-top: 25px;
-      border: 0;
-      border-radius: 999px;
-      color: #fff;
-      background: linear-gradient(105deg, var(--blue) 0%, #07378F 48%, #D69A00 100%);
-      box-shadow: 0 12px 25px rgba(0,37,131,.17), inset 0 1px 0 rgba(255,255,255,.2);
-      font-family: "Manrope", sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -.35px;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-    }
+/* INLINE VALIDATION */
 
-    .primary-btn:hover {
-      filter: saturate(1.08);
-      box-shadow: 0 15px 30px rgba(0,37,131,.22);
-    }
+.field.has-error {
+  border-color: rgba(150,114,30,.45);
+  background: #FFFCF4;
+  box-shadow: 0 0 0 3px rgba(255,184,0,.09);
+}
 
-    .primary-btn:active {
-      transform: scale(.985);
-    }
+.field.has-error .field-icon {
+  color: var(--error);
+}
 
-    .switch-copy {
-      margin: 23px 0 0;
-      text-align: center;
-      color: #344054;
-      font-size: 14px;
-      line-height: 1.5;
-      font-weight: 600;
-      letter-spacing: -.25px;
-    }
+.field.has-error input {
+  padding-right: 5px;
+}
 
-    .switch-btn {
-      border: 0;
-      padding: 0 0 0 3px;
-      color: var(--blue);
-      background: transparent;
-      font-weight: 800;
-      cursor: pointer;
-    }
+.field-error {
+  position: absolute;
+  right: 15px;
+  bottom: 5px;
+  max-width: 75%;
+  overflow: hidden;
+  color: var(--error);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.1px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
 
-    .switch-btn span {
-      color: #D69A00;
-    }
+.field.has-error .field-error {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    .notice {
-      min-height: 18px;
-      margin: 12px 4px 0;
-      color: #B42318;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-    }
+.field.has-error input::placeholder {
+  color: #A18C5D;
+}
 
-    .footer-note {
-      margin-top: auto;
-      padding-top: 34px;
-      color: #8A93A3;
-      text-align: center;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-    }
+.field.has-error {
+  padding-bottom: 7px;
+}
 
-    .hidden {
-      display: none !important;
-    }
+.field.has-error input {
+  height: 54px;
+}
 
-    .form-view {
-      animation: fadeSlide .35s ease both;
-    }
+/* PASSWORD TOGGLE */
 
-    /* ANIMATIONS */
+.password-toggle {
+  flex: 0 0 auto;
+  border: 0;
+  padding: 8px 0 8px 8px;
+  color: #667085;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
 
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+/* PRIMARY BUTTON */
 
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.primary-btn {
+  width: 100%;
+  min-height: 66px;
+  margin-top: 25px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(105deg, var(--blue) 0%, #07378F 48%, #D69A00 100%);
+  box-shadow: 0 12px 25px rgba(0,37,131,.17), inset 0 1px 0 rgba(255,255,255,.2);
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.35px;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
 
-    /* RESPONSIVE */
+.primary-btn:hover {
+  filter: saturate(1.08);
+  box-shadow: 0 15px 30px rgba(0,37,131,.22);
+}
 
-    @media (min-width: 600px) {
-      .page {
-        justify-content: center;
-        padding-top: 38px;
-        padding-bottom: 38px;
-      }
+.primary-btn:active {
+  transform: scale(.985);
+}
 
-      .topbar {
-        margin-bottom: 26px;
-      }
+.primary-btn:disabled {
+  opacity: .7;
+  cursor: wait;
+}
 
-      .brand-card {
-        min-height: 154px;
-      }
+/* SWITCH */
 
-      .form-area {
-        margin-top: 42px;
-      }
+.switch-copy {
+  margin: 23px 0 0;
+  text-align: center;
+  color: #344054;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -.25px;
+}
 
-      .footer-note {
-        margin-top: 45px;
-      }
-    }
+.switch-btn {
+  border: 0;
+  padding: 0 0 0 3px;
+  color: var(--blue);
+  background: transparent;
+  font-weight: 800;
+  cursor: pointer;
+}
 
-    @media (max-width: 380px) {
-      .page {
-        padding-left: 19px;
-        padding-right: 19px;
-      }
+.switch-btn span {
+  color: #D69A00;
+}
 
-      .brand-card {
-        min-height: 125px;
-        padding: 20px;
-        gap: 11px;
-      }
+/* FOOTER */
 
-      .brand-mark {
-        width: 57px;
-        height: 57px;
-        flex-basis: 57px;
-        border-radius: 17px;
-      }
+.footer-note {
+  margin-top: auto;
+  padding-top: 34px;
+  color: #8A93A3;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
 
-      .brand-name {
-        font-size: 27px;
-        letter-spacing: -1.5px;
-      }
+.hidden {
+  display: none !important;
+}
 
-      .brand-tagline {
-        font-size: 8px;
-        letter-spacing: 1.25px;
-      }
+.form-view {
+  animation: fadeSlide .35s ease both;
+}
 
-      .field {
-        min-height: 60px;
-        padding: 0 15px;
-      }
+/* ANIMATIONS */
 
-      .field input {
-        height: 58px;
-        font-size: 14px;
-      }
-    }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 600px) {
+  .page {
+    justify-content: center;
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+
+  .topbar {
+    margin-bottom: 26px;
+  }
+
+  .brand-card {
+    min-height: 154px;
+  }
+
+  .form-area {
+    margin-top: 42px;
+  }
+
+  .footer-note {
+    margin-top: 45px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page {
+    padding-left: 19px;
+    padding-right: 19px;
+  }
+
+  .brand-card {
+    min-height: 125px;
+    padding: 20px;
+    gap: 11px;
+  }
+
+  .brand-mark {
+    width: 57px;
+    height: 57px;
+    flex-basis: 57px;
+    border-radius: 17px;
+  }
+
+  .brand-name {
+    font-size: 27px;
+    letter-spacing: -1.5px;
+  }
+
+  .brand-tagline {
+    font-size: 8px;
+    letter-spacing: 1.25px;
+  }
+
+  .field {
+    min-height: 60px;
+    padding: 0 15px;
+  }
+
+  .field input {
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="page">
+<main class="page">
 
-    <header class="topbar">
-      <!-- Replace with your external support URL -->
-      <a class="help-link" id="helpLink" href="#" target="_blank" rel="noopener noreferrer">
-        Need Help?
-      </a>
-    </header>
+<header class="topbar">
+  <a class="help-link" id="helpLink" href="#" target="_blank" rel="noopener noreferrer">
+    Need Help?
+  </a>
+</header>
 
-    <!-- BRAND -->
-    <section class="brand-card" aria-label="StatusVault">
+<!-- BRAND -->
 
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/>
-          <path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/>
-          <circle cx="23" cy="24" r="4.1" fill="#FFB800"/>
-          <path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+<section class="brand-card" aria-label="StatusVault">
+
+  <div class="brand-mark" aria-hidden="true">
+    <svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/>
+      <path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/>
+      <circle cx="23" cy="24" r="4.1" fill="#FFB800"/>
+      <path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="brand-divider"></div>
+
+  <div>
+    <p class="brand-name">Status<span>Vault</span></p>
+    <p class="brand-tagline">Your value. Your momentum.</p>
+  </div>
+
+</section>
+
+<section class="form-area">
+
+<!-- SIGNUP -->
+
+<div id="signupView" class="form-view">
+
+  <p class="eyebrow">Get started</p>
+  <h1>Create your<br>account.</h1>
+  <p class="intro">Register to continue to your StatusVault account.</p>
+
+  <form id="signupForm" class="form-card" autocomplete="on" novalidate>
+
+    <div class="fields">
+
+      <label class="field" data-field="fullName">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M4.5 20c.6-3.5 3.1-5.3 7.5-5.3s6.9 1.8 7.5 5.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
         </svg>
-      </div>
+        <input id="fullName" name="fullName" type="text" placeholder="Enter full name" autocomplete="name">
+        <span class="field-error"></span>
+      </label>
 
-      <div class="brand-divider"></div>
+      <label class="field" data-field="signupEmail">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
+          <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <input id="signupEmail" name="email" type="email" placeholder="Enter email address" autocomplete="email">
+        <span class="field-error"></span>
+      </label>
 
-      <div>
-        <p class="brand-name">Status<span>Vault</span></p>
-        <p class="brand-tagline">Your value. Your momentum.</p>
-      </div>
+      <label class="field" data-field="signupPhone">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M7.1 3.8 9.5 7.7 7.8 9.5c1.1 2.3 2.9 4.1 5.2 5.2l1.8-1.7 3.9 2.4-.6 3.1c-.2.9-1 1.5-1.9 1.5C9.1 19.4 4.6 14.9 4 7.8c-.1-.9.6-1.7 1.5-1.9l1.6-.3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <input id="signupPhone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" inputmode="numeric" maxlength="11">
+        <span class="field-error"></span>
+      </label>
 
-    </section>
+      <label class="field" data-field="signupPassword">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+          <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
+        </svg>
+        <input id="signupPassword" name="password" type="password" placeholder="Create password" autocomplete="new-password">
+        <button class="password-toggle" type="button" data-toggle="signupPassword">SHOW</button>
+        <span class="field-error"></span>
+      </label>
 
-    <!-- FORM AREA -->
-    <section class="form-area">
+    </div>
 
-      <!-- SIGNUP -->
-      <div id="signupView" class="form-view">
+    <button class="primary-btn" type="submit">Create Account</button>
 
-        <p class="eyebrow">Get started</p>
+  </form>
 
-        <h1>Create your<br>account.</h1>
+  <p class="switch-copy">
+    Already have an account?
+    <button class="switch-btn" type="button" id="showLogin"><span>Login</span></button>
+  </p>
 
-        <p class="intro">
-          Register to continue to your StatusVault account.
-        </p>
+</div>
 
-        <form id="signupForm" class="form-card" autocomplete="on">
+<!-- LOGIN -->
 
-          <div class="fields">
+<div id="loginView" class="form-view hidden">
 
-            <!-- FULL NAME -->
-            <label class="field">
-              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.9"/>
-                <path d="M4.5 20c.6-3.5 3.1-5.3 7.5-5.3s6.9 1.8 7.5 5.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-              </svg>
+  <p class="eyebrow">Welcome back</p>
+  <h1>Good to see<br>you again.</h1>
+  <p class="intro">Log in to continue to your StatusVault account.</p>
 
-              <input
-                id="fullName"
-                name="fullName"
-                type="text"
-                placeholder="Enter full name"
-                autocomplete="name"
-                required
-              >
-            </label>
+  <form id="loginForm" class="form-card" autocomplete="on" novalidate>
 
-            <!-- EMAIL -->
-            <label class="field">
-              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
-                <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+    <div class="fields">
 
-              <input
-                id="signupEmail"
-                name="email"
-                type="email"
-                placeholder="Enter email address"
-                autocomplete="email"
-                required
-              >
-            </label>
+      <label class="field" data-field="loginIdentity">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
+          <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <input id="loginIdentity" name="identity" type="text" placeholder="Email or phone number" autocomplete="username">
+        <span class="field-error"></span>
+      </label>
 
-            <!-- PHONE -->
-            <label class="field">
-              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7.1 3.8 9.5 7.7 7.8 9.5c1.1 2.3 2.9 4.1 5.2 5.2l1.8-1.7 3.9 2.4-.6 3.1c-.2.9-1 1.5-1.9 1.5C9.1 19.4 4.6 14.9 4 7.8c-.1-.9.6-1.7 1.5-1.9l1.6-.3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+      <label class="field" data-field="loginPassword">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
+          <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
+          <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
+        </svg>
+        <input id="loginPassword" name="password" type="password" placeholder="Enter password" autocomplete="current-password">
+        <button class="password-toggle" type="button" data-toggle="loginPassword">SHOW</button>
+        <span class="field-error"></span>
+      </label>
 
-              <input
-                id="signupPhone"
-                name="phone"
-                type="tel"
-                placeholder="Enter phone number"
-                autocomplete="tel"
-                inputmode="tel"
-                required
-              >
-            </label>
+    </div>
 
-            <!-- PASSWORD -->
-            <label class="field">
-              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
-                <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-                <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
-              </svg>
+    <button class="primary-btn" type="submit">Login</button>
 
-              <input
-                id="signupPassword"
-                name="password"
-                type="password"
-                placeholder="Create password"
-                autocomplete="new-password"
-                required
-              >
+  </form>
 
-              <button class="password-toggle" type="button" data-toggle="signupPassword">
-                SHOW
-              </button>
-            </label>
+  <p class="switch-copy">
+    New to StatusVault?
+    <button class="switch-btn" type="button" id="showSignup"><span>Create account</span></button>
+  </p>
 
-          </div>
+</div>
 
-          <p class="notice" id="signupNotice" aria-live="polite"></p>
+</section>
 
-          <button class="primary-btn" type="submit">
-            Create Account
-          </button>
+<footer class="footer-note">
+  Secure access · StatusVault
+</footer>
 
-        </form>
+</main>
 
-        <p class="switch-copy">
-          Already have an account?
-          <button class="switch-btn" type="button" id="showLogin">
-            <span>Login</span>
-          </button>
-        </p>
+<script>
 
-      </div>
+/* SETTINGS */
 
-      <!-- LOGIN -->
-      <div id="loginView" class="form-view hidden">
+const HELP_URL = "#";
+const DASHBOARD_URL = "dashboard.html";
+const LOGIN_API_URL = "/api/auth/login";
 
-        <p class="eyebrow">Welcome back</p>
+document.getElementById("helpLink").href = HELP_URL;
 
-        <h1>Good to see<br>you again.</h1>
+/* VIEW SWITCHING */
 
-        <p class="intro">
-          Log in to continue to your StatusVault account.
-        </p>
+const signupView = document.getElementById("signupView");
+const loginView = document.getElementById("loginView");
 
-        <form id="loginForm" class="form-card" autocomplete="on">
+function showView(view) {
 
-          <div class="fields">
+  const isLogin = view === "login";
 
-            <!-- EMAIL / PHONE -->
-            <label class="field">
-              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
-                <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+  signupView.classList.toggle("hidden", isLogin);
+  loginView.classList.toggle("hidden", !isLogin);
 
-              <input
-                id="loginIdentity"
-                name="identity"
-                type="text"
-                placeholder="Email or phone number"
-                autocomplete="username"
-                required
-              >
-            </label>
+  const activeView = isLogin ? loginView : signupView;
 
-            <!-- PASSWORD -->
-            <label class="field">
-              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
-                <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-                <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
-              </svg>
+  activeView.classList.remove("form-view");
 
-              <input
-                id="loginPassword"
-                name="password"
-                type="password"
-                placeholder="Enter password"
-                autocomplete="current-password"
-                required
-              >
+  void activeView.offsetWidth;
 
-              <button class="password-toggle" type="button" data-toggle="loginPassword">
-                SHOW
-              </button>
-            </label>
+  activeView.classList.add("form-view");
 
-          </div>
+  clearErrors(activeView);
 
-          <p class="notice" id="loginNotice" aria-live="polite"></p>
+  document.getElementById(
+    isLogin ? "loginIdentity" : "fullName"
+  ).focus({ preventScroll: true });
 
-          <button class="primary-btn" type="submit">
-            Login
-          </button>
+}
 
-        </form>
+document.getElementById("showLogin").addEventListener("click", () => {
+  showView("login");
+});
 
-        <p class="switch-copy">
-          New to StatusVault?
-          <button class="switch-btn" type="button" id="showSignup">
-            <span>Create account</span>
-          </button>
-        </p>
+document.getElementById("showSignup").addEventListener("click", () => {
+  showView("signup");
+});
 
-      </div>
+/* INLINE ERROR HANDLING */
 
-    </section>
+function showError(input, message) {
 
-    <footer class="footer-note">
-      Secure access · StatusVault
-    </footer>
+  const field = input.closest(".field");
 
-  </main>
+  field.classList.add("has-error");
 
-  <script>
-    /*
-      STATUSVAULT SETTINGS
+  field.querySelector(".field-error").textContent = message;
 
-      HELP_URL: External support page.
-      DASHBOARD_URL: Standalone dashboard file.
-      LOGIN_API_URL: Future backend login endpoint.
-    */
+}
 
-    const HELP_URL = "#";
-    const DASHBOARD_URL = "dashboard.html";
-    const LOGIN_API_URL = "/api/auth/login";
+function clearError(input) {
 
-    document.getElementById("helpLink").href = HELP_URL;
+  const field = input.closest(".field");
 
-    const signupView = document.getElementById("signupView");
-    const loginView = document.getElementById("loginView");
+  if (!field) return;
 
-    // SWITCH BETWEEN SIGNUP AND LOGIN
+  field.classList.remove("has-error");
 
-    function showView(view) {
-      const isLogin = view === "login";
+  field.querySelector(".field-error").textContent = "";
 
-      signupView.classList.toggle("hidden", isLogin);
-      loginView.classList.toggle("hidden", !isLogin);
+}
 
-      const activeView = isLogin ? loginView : signupView;
+function clearErrors(container) {
 
-      activeView.classList.remove("form-view");
+  container.querySelectorAll(".field").forEach(field => {
 
-      void activeView.offsetWidth;
+    field.classList.remove("has-error");
 
-      activeView.classList.add("form-view");
+    const message = field.querySelector(".field-error");
 
-      document.getElementById(
-        isLogin ? "loginIdentity" : "fullName"
-      ).focus({ preventScroll: true });
+    if (message) message.textContent = "";
+
+  });
+
+}
+
+/* PHONE NUMBER - EXACTLY 11 DIGITS */
+
+const phoneInput = document.getElementById("signupPhone");
+
+phoneInput.addEventListener("input", () => {
+
+  phoneInput.value = phoneInput.value
+    .replace(/\D/g, "")
+    .slice(0, 11);
+
+  if (phoneInput.value.length === 11) {
+    clearError(phoneInput);
+  }
+
+});
+
+phoneInput.addEventListener("paste", event => {
+
+  event.preventDefault();
+
+  const pasted = (event.clipboardData || window.clipboardData)
+    .getData("text");
+
+  phoneInput.value = pasted.replace(/\D/g, "").slice(0, 11);
+
+});
+
+/* PASSWORD VISIBILITY */
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const input = document.getElementById(button.dataset.toggle);
+
+    const visible = input.type === "text";
+
+    input.type = visible ? "password" : "text";
+
+    button.textContent = visible ? "SHOW" : "HIDE";
+
+  });
+
+});
+
+/* FIELD VALIDATION */
+
+function validateSignup() {
+
+  const fullName = document.getElementById("fullName");
+  const email = document.getElementById("signupEmail");
+  const phone = document.getElementById("signupPhone");
+  const password = document.getElementById("signupPassword");
+
+  let valid = true;
+
+  clearErrors(signupView);
+
+  if (!fullName.value.trim()) {
+
+    showError(fullName, "Full name is required");
+    valid = false;
+
+  }
+
+  if (!email.value.trim()) {
+
+    showError(email, "Email is required");
+    valid = false;
+
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+
+    showError(email, "Enter a valid email address");
+    valid = false;
+
+  }
+
+  if (!phone.value.trim()) {
+
+    showError(phone, "Phone number is required");
+    valid = false;
+
+  } else if (!/^\d{11}$/.test(phone.value)) {
+
+    showError(phone, "Enter exactly 11 digits");
+    valid = false;
+
+  }
+
+  if (!password.value) {
+
+    showError(password, "Password is required");
+    valid = false;
+
+  }
+
+  return valid;
+
+}
+
+/* CLEAR ERRORS WHILE USER CORRECTS INPUT */
+
+signupView.querySelectorAll("input").forEach(input => {
+
+  input.addEventListener("input", () => {
+
+    if (!input.closest(".field").classList.contains("has-error")) return;
+
+    const value = input.value.trim();
+
+    if (!value) return;
+
+    if (input.id === "signupEmail") {
+
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        clearError(input);
+      }
+
+    } else if (input.id === "signupPhone") {
+
+      if (/^\d{11}$/.test(value)) {
+        clearError(input);
+      }
+
+    } else {
+
+      clearError(input);
+
     }
 
-    document.getElementById("showLogin").addEventListener("click", () => {
-      showView("login");
-    });
+  });
 
-    document.getElementById("showSignup").addEventListener("click", () => {
-      showView("signup");
-    });
+});
 
-    // SHOW / HIDE PASSWORD
+/* SIGNUP - FRONTEND ONLY */
 
-    document.querySelectorAll("[data-toggle]").forEach(button => {
+document.getElementById("signupForm").addEventListener("submit", event => {
 
-      button.addEventListener("click", () => {
+  event.preventDefault();
 
-        const input = document.getElementById(button.dataset.toggle);
+  if (!validateSignup()) return;
 
-        const visible = input.type === "text";
+  const details = {
 
-        input.type = visible ? "password" : "text";
+    fullName: document.getElementById("fullName").value.trim(),
 
-        button.textContent = visible ? "SHOW" : "HIDE";
+    email: document.getElementById("signupEmail").value.trim(),
 
-        button.setAttribute(
-          "aria-label",
-          visible ? "Show password" : "Hide password"
-        );
+    phone: document.getElementById("signupPhone").value,
 
-      });
+    password: document.getElementById("signupPassword").value,
 
-    });
+    createdAt: new Date().toISOString()
 
-    // SIGNUP - FRONTEND ONLY
+  };
 
-    document.getElementById("signupForm").addEventListener("submit", event => {
+  /*
+    No signup backend connection.
+    Details remain available to the future activation page.
+  */
 
-      event.preventDefault();
+  try {
 
-      const details = {
+    localStorage.setItem(
+      "statusvault_pending_registration_v1",
+      JSON.stringify(details)
+    );
 
-        fullName: document.getElementById("fullName").value.trim(),
+    localStorage.setItem(
+      "statusvault_account_details_v1",
+      JSON.stringify({
+        fullName: details.fullName,
+        email: details.email,
+        phone: details.phone,
+        createdAt: details.createdAt
+      })
+    );
 
-        email: document.getElementById("signupEmail").value.trim(),
+    window.location.href = DASHBOARD_URL;
 
-        phone: document.getElementById("signupPhone").value.trim(),
+  } catch (error) {
 
-        password: document.getElementById("signupPassword").value,
+    showError(
+      document.getElementById("fullName"),
+      "Unable to save. Please try again."
+    );
 
-        createdAt: new Date().toISOString()
+  }
 
-      };
+});
 
-      /*
-        No signup API request.
-        No backend signup validation.
+/* LOGIN VALIDATION */
 
-        Details are saved locally so the future activation
-        page can retrieve the registration information.
-      */
+function validateLogin() {
 
-      try {
+  const identity = document.getElementById("loginIdentity");
+  const password = document.getElementById("loginPassword");
 
-        localStorage.setItem(
-          "statusvault_pending_registration_v1",
-          JSON.stringify(details)
-        );
+  let valid = true;
 
-        localStorage.setItem(
-          "statusvault_account_details_v1",
-          JSON.stringify({
-            fullName: details.fullName,
-            email: details.email,
-            phone: details.phone,
-            createdAt: details.createdAt
-          })
-        );
+  clearErrors(loginView);
 
-        window.location.href = DASHBOARD_URL;
+  if (!identity.value.trim()) {
 
-      } catch (error) {
+    showError(identity, "Enter your email or phone number");
+    valid = false;
 
-        document.getElementById("signupNotice").textContent =
-          "Unable to save your details on this device. Please try again.";
+  }
 
-      }
+  if (!password.value) {
 
-    });
+    showError(password, "Password is required");
+    valid = false;
 
-    // LOGIN - FUTURE BACKEND CONNECTION
+  }
 
-    document.getElementById("loginForm").addEventListener("submit", async event => {
+  return valid;
 
-      event.preventDefault();
+}
 
-      const notice = document.getElementById("loginNotice");
+loginView.querySelectorAll("input").forEach(input => {
 
-      const button = event.currentTarget.querySelector(".primary-btn");
+  input.addEventListener("input", () => {
 
-      const payload = {
+    if (input.value.trim()) {
+      clearError(input);
+    }
 
-        identity: document.getElementById("loginIdentity").value.trim(),
+  });
 
-        password: document.getElementById("loginPassword").value
+});
 
-      };
+/* LOGIN - BACKEND PLACEHOLDER */
 
-      notice.textContent = "";
+document.getElementById("loginForm").addEventListener("submit", async event => {
 
-      button.disabled = true;
+  event.preventDefault();
 
-      button.textContent = "Please wait…";
+  if (!validateLogin()) return;
 
-      try {
+  const button = event.currentTarget.querySelector(".primary-btn");
 
-        /*
-          Backend connection placeholder.
+  const payload = {
 
-          Endpoint to be implemented later:
-          /api/auth/login
-        */
+    identity: document.getElementById("loginIdentity").value.trim(),
 
-        const response = await fetch(LOGIN_API_URL, {
+    password: document.getElementById("loginPassword").value
 
-          method: "POST",
+  };
 
-          headers: {
-            "Content-Type": "application/json"
-          },
+  button.disabled = true;
+  button.textContent = "Please wait…";
 
-          body: JSON.stringify(payload)
+  try {
 
-        });
+    const response = await fetch(LOGIN_API_URL, {
 
-        const result = await response.json().catch(() => ({}));
+      method: "POST",
 
-        if (!response.ok) {
-          throw new Error(
-            result.message || "Login is not available yet."
-          );
-        }
+      headers: {
+        "Content-Type": "application/json"
+      },
 
-        if (result.token) {
-
-          localStorage.setItem(
-            "statusvault_session_token_v1",
-            result.token
-          );
-
-        }
-
-        window.location.href = result.redirect || DASHBOARD_URL;
-
-      } catch (error) {
-
-        notice.textContent =
-          error.message || "Unable to log in right now.";
-
-      } finally {
-
-        button.disabled = false;
-
-        button.textContent = "Login";
-
-      }
+      body: JSON.stringify(payload)
 
     });
 
-  </script>
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+
+      throw new Error(
+        result.message || "Login is not available yet."
+      );
+
+    }
+
+    if (result.token) {
+
+      localStorage.setItem(
+        "statusvault_session_token_v1",
+        result.token
+      );
+
+    }
+
+    window.location.href = result.redirect || DASHBOARD_URL;
+
+  } catch (error) {
+
+    showError(
+      document.getElementById("loginIdentity"),
+      error.message || "Unable to log in."
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Login";
+
+  }
+
+});
+
+</script>
 
 </body>
 </html>
