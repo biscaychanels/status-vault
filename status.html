@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#E5E8EF">
+<title>StatusVault — Status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#002583;--mustard:#FFB800;--surface:#E5E8EF;--ink:#101828;--muted:#667085;--card:#fff;--soft:#F0F2F8;--line:rgba(16,24,40,.1);--coral:#F06452}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--surface)}
+body{margin:0;min-height:100vh;padding-bottom:120px;color:var(--ink);background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.1),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,37,131,.07),transparent 30rem),var(--surface);font-family:Poppins,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.55px;-webkit-font-smoothing:antialiased}
+body.dark{--surface:#1D1D1F;--ink:#F5F5F7;--muted:#AAAAAA;--card:#29292C;--soft:#323236;--line:#3A3A3E;background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.035),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,122,255,.055),transparent 30rem),#1D1D1F}
+button,input{font:inherit}button{cursor:pointer}
+.page{width:min(100%,600px);margin:auto;padding:25px 20px 35px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.circle-button{width:45px;height:45px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink)}
+.circle-button svg{width:22px;height:22px}
+h1{margin:0 0 22px;font-size:clamp(32px,8vw,42px);font-weight:800;letter-spacing:-2px}
+.search{height:58px;display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.search svg{width:23px;height:23px;flex:none}
+.search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;font-weight:500;letter-spacing:-.3px;appearance:none}
+.search input::placeholder{color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 15px}
+.section-head h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-1px}
+.section-count{color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap}
+.story-track,.your-track{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:3px 1px 13px;scrollbar-width:none}
+.story-track::-webkit-scrollbar,.your-track::-webkit-scrollbar{display:none}
+.story-card{position:relative;flex:0 0 132px;width:132px;height:235px;overflow:hidden;border:1px solid var(--line);border-radius:23px;background:#333;scroll-snap-align:start;color:white;text-align:left;box-shadow:0 7px 18px rgba(0,0,0,.09);transition:transform .2s}
+.story-card img,.story-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 36%,rgba(0,0,0,.68))}
+.story-card .brand-avatar{position:absolute;z-index:2;top:11px;left:10px;width:37px;height:37px;overflow:hidden;border:2px solid #007AFF;border-radius:50%;background:#fff}
+.brand-avatar img{width:100%;height:100%;object-fit:cover}
+.story-name{position:absolute;z-index:2;left:11px;right:8px;bottom:12px;font-size:13px;line-height:1.3;font-weight:750;letter-spacing:-.4px}
+.verified{display:inline-grid;place-items:center;width:14px;height:14px;margin-left:3px;border-radius:50%;background:#007AFF;color:white;font-size:9px;vertical-align:1px}
+.story-card.viewed:before{content:"";position:absolute;z-index:3;inset:0;background:rgba(20,20,22,.48);backdrop-filter:blur(3px)}
+.viewed-pill{display:none;position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(29,29,31,.8);font-size:10px;font-weight:700;white-space:nowrap}
+.story-card.viewed .viewed-pill{display:block}
+.story-card:active{transform:scale(.97)}
+.empty-feed{padding:22px;border:1px solid var(--line);border-radius:20px;color:var(--muted);background:var(--card);font-size:13px}
+.upload-card{display:flex;align-items:center;gap:13px;padding:17px 15px;border:1px solid var(--line);border-radius:25px;background:var(--card);box-shadow:0 8px 25px rgba(0,0,0,.035)}
+.upload-visual{position:relative;width:75px;height:75px;flex:0 0 75px;display:grid;place-items:center;border-radius:50%;background:rgba(240,100,82,.1);color:var(--coral)}
+.upload-visual svg{width:33px;height:33px}
+.upload-copy{flex:1;min-width:0}
+.upload-copy strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.7px}
+.upload-copy span{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}
+.upload-actions{display:flex;gap:8px}
+.upload-action{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--ink)}
+.upload-action svg{width:21px;height:21px}
+.your-card{position:relative;flex:0 0 105px;width:105px;height:185px;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:#333;color:white}
+.your-card img,.your-card video{width:100%;height:100%;object-fit:cover}
+.your-card span{position:absolute;left:8px;right:8px;bottom:9px;font-size:11px;font-weight:700;text-shadow:0 1px 4px #000}
+.hidden{display:none!important}
+.footer-frame{position:fixed;z-index:20;left:0;bottom:0;width:100%;height:105px;border:0;background:transparent}
+.toast{position:fixed;z-index:120;left:50%;bottom:120px;transform:translate(-50%,12px);padding:11px 17px;border-radius:999px;background:#10234C;color:white;font-size:12px;font-weight:650;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+body.dark .toast{background:#323236;border:1px solid var(--line)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.viewer{position:fixed;z-index:100;inset:0;display:none;overflow:hidden;background:#000;color:#fff}
+.viewer.open{display:block}
+.viewer-bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(28px) brightness(.48);transform:scale(1.12)}
+.viewer-shade{position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.viewer-content{position:relative;z-index:2;width:min(100%,600px);height:100%;margin:auto;padding:calc(env(safe-area-inset-top) + 13px) 17px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column}
+.progress{height:3px;overflow:hidden;border-radius:9px;background:rgba(255,255,255,.35);margin-bottom:17px}
+.progress-fill{height:100%;width:0;background:#fff}
+.viewer-head{display:flex;align-items:center;gap:10px;margin-bottom:17px}
+.viewer-avatar{width:40px;height:40px;flex:none;overflow:hidden;border:2px solid white;border-radius:50%;background:#fff}
+.viewer-avatar img{width:100%;height:100%;object-fit:cover}
+.viewer-brand{flex:1;font-size:14px;font-weight:750}
+.viewer-close{width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.2);color:white;font-size:29px}
+.viewer-media-wrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.viewer-media{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:19px;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+.viewer-caption{position:absolute;left:12px;right:12px;bottom:15px;text-align:center;color:white;font-size:13px;font-weight:600;text-shadow:0 2px 8px #000}
+.viewer-tap{position:absolute;top:0;bottom:0;width:35%;z-index:4}
+.viewer-tap.left{left:0}.viewer-tap.right{right:0}
+.viewer-foot{padding:15px 0 0;text-align:center;color:rgba(255,255,255,.8);font-size:11px}
+.upload-modal{position:fixed;z-index:110;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.65)}
+.upload-modal.open{display:flex}
+.upload-box{width:min(100%,430px);padding:20px;border:1px solid var(--line);border-radius:25px;background:var(--card);color:var(--ink)}
+.upload-box h2{margin:0 0 8px;font-size:20px;letter-spacing:-.8px}
+.upload-box p{margin:0 0 16px;color:var(--muted);font-size:12px}
+.upload-preview{width:100%;max-height:270px;display:none;object-fit:contain;border-radius:15px;background:var(--soft);margin-bottom:13px}
+.upload-box input[type=file]{width:100%;font-size:12px}
+.caption-input{width:100%;margin-top:13px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);outline:0;font-size:13px}
+.modal-actions{display:flex;gap:9px;margin-top:16px}
+.modal-actions button{flex:1;min-height:44px;border:0;border-radius:999px;font-size:12px;font-weight:700}
+.cancel-button{background:var(--soft);color:var(--ink)}
+.post-button{background:var(--blue);color:#fff}
+body.dark .post-button{background:#007AFF}
+@media(max-width:380px){.page{padding-left:16px;padding-right:16px}.story-card{flex-basis:120px;width:120px;height:214px}.upload-card{gap:9px;padding:14px 11px}.upload-visual{width:62px;height:62px;flex-basis:62px}.upload-copy strong{font-size:15px}.upload-copy span{font-size:11px}.upload-action{width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="topbar">
+<button class="circle-button" id="menuButton" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
+<button class="circle-button" id="themeButton" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20V2Z" fill="currentColor"/><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</header>
+<h1>Updates</h1>
+<label class="search"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="7" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="brandSearch" type="search" placeholder="Search brands" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<section>
+<div class="section-head"><h2>Status</h2><span class="section-count" id="statusCount">Loading...</span></div>
+<div class="story-track" id="storyTrack"></div>
+<div class="empty-feed hidden" id="emptyFeed">No matching brand statuses found.</div>
+</section>
+<section>
+<div class="section-head"><h2>Add status</h2><span class="section-count" id="uploadCount">0/2 uploads</span></div>
+<div class="upload-card">
+<div class="upload-visual"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9" r="1.5" fill="currentColor"/><path d="m4 17 5-5 3 3 2-2 6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="upload-copy"><strong>Add status</strong><span>Your brand update in one photo or video</span></div>
+<div class="upload-actions">
+<button class="upload-action" id="cameraButton" aria-label="Add photo or video"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<button class="upload-action" id="penButton" aria-label="Write status"><svg viewBox="0 0 24 24" fill="none"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5a2.5 2.5 0 0 0-3.5-3.5L4 16.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 7 3.5 3.5" stroke="currentColor" stroke-width="1.8"/></svg></button>
+</div>
+</div>
+<div id="yourStatusSection" class="hidden">
+<div class="section-head"><h2>Your Status</h2><span class="section-count" id="yourStatusCount">0/2</span></div>
+<div class="your-track" id="yourTrack"></div>
+</div>
+</section>
+</main>
+<div class="viewer" id="viewer">
+<img class="viewer-bg" id="viewerBg" alt=""><div class="viewer-shade"></div>
+<div class="viewer-content">
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+<div class="viewer-head"><div class="viewer-avatar"><img id="viewerAvatar" alt=""></div><div class="viewer-brand" id="viewerBrand"></div><button class="viewer-close" id="closeViewer">×</button></div>
+<div class="viewer-media-wrap" id="viewerMediaWrap"><div class="viewer-tap left" id="viewerPrevious"></div><div class="viewer-tap right" id="viewerNext"></div></div>
+<div class="viewer-foot" id="viewerFoot">Status</div>
+</div>
+</div>
+<div class="upload-modal" id="uploadModal"><div class="upload-box">
+<h2 id="uploadHeading">Add your status</h2><p id="uploadDescription">Choose a photo or video to share.</p>
+<img class="upload-preview" id="uploadPreview" alt="Preview">
+<input type="file" id="mediaInput" accept="image/*,video/*">
+<input class="caption-input" id="captionInput" maxlength="100" placeholder="Add a caption (optional)">
+<div class="modal-actions"><button class="cancel-button" id="cancelUpload">Cancel</button><button class="post-button" id="postStatus">Post status</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<iframe class="footer-frame" title="StatusVault navigation" src="footer.html?active=status"></iframe>
+<script>
+const $=id=>document.getElementById(id);
+const BALANCE_KEY="statusvault_wallet_balance_v1",HISTORY_KEY="statusvault_transaction_history_v1",VIEW_KEY="statusvault_status_views_v1",UPLOAD_KEY="statusvault_own_status_v1";
+function read(k,f=null){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+const activation=read("statusvault_activation_v1",{});
+if(!activation.active)location.replace("vault.html");
+const expert=String(activation.package||"").toLowerCase()==="expert"||String(activation.packageName||"").toLowerCase().includes("expert");
+const DAILY_LIMIT=5,UPLOAD_LIMIT=2,REWARD=expert?5000:2000;
+const brands=[
+{id:"cocacola",brand:"Coca-Cola",domain:"coca-cola.com",query:"Coca-Cola"},
+{id:"google",brand:"Google",domain:"google.com",query:"Google technology"},
+{id:"nike",brand:"Nike",domain:"nike.com",query:"Nike"},
+{id:"mtn",brand:"MTN",domain:"mtn.ng",query:"MTN Nigeria"},
+{id:"jumia",brand:"Jumia",domain:"jumia.com.ng",query:"Jumia"}
+];
+let feed=[],selectedFile=null,viewerTimer=null,progressTimer=null;
+function today(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function dailyData(key){let d=read(key,{date:today(),ids:[],items:[]});return d.date===today()?d:{date:today(),ids:[],items:[]}}
+function views(){return dailyData(VIEW_KEY)}
+function uploads(){return dailyData(UPLOAD_KEY)}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2000)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function balance(){return Number(read(BALANCE_KEY,0))||0}
+function reward(item){
+const amount=balance()+REWARD;localStorage.setItem(BALANCE_KEY,JSON.stringify(amount));
+let h=read(HISTORY_KEY,[]);if(!Array.isArray(h))h=[];
+h.unshift({id:"sv-status-"+Date.now(),type:"status_reward",title:"Status view reward",description:"Viewed "+item.brand,status:"successful",amount:REWARD,createdAt:new Date().toISOString()});
+localStorage.setItem(HISTORY_KEY,JSON.stringify(h.slice(0,300)));
+window.dispatchEvent(new CustomEvent("statusvault:balance-updated",{detail:{balance:amount,amount:REWARD}}));
+}
+function dailyPick(arr,seed){if(!arr.length)return null;let n=0;for(const c of seed)n=(n*31+c.charCodeAt(0))>>>0;return arr[n%arr.length]}
+async function fetchBrand(brand){
+const q=encodeURIComponent(brand.query+" filetype:bitmap");
+const url=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
+try{
+const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("Fetch failed");
+const data=await r.json(),pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.thumburl);
+const day=Number(today().replaceAll("-",""));
+const chosen=dailyPick(pages,brand.id+day);
+if(!chosen)return null;
+const info=chosen.imageinfo[0],video=String(info.mime||"").startsWith("video/");
+return{id:brand.id+"-"+today(),brand:brand.brand,logo:`https://www.google.com/s2/favicons?domain=${brand.domain}&sz=128`,media:video?(info.thumburl||info.url):info.thumburl,type:video?"video":"image",caption:brand.brand+" — today's update"};
+}catch(e){return null}
+}
+async function loadFeed(){
+$("statusCount").textContent="Fetching today's statuses...";
+const results=await Promise.all(brands.map(fetchBrand));
+feed=results.filter(Boolean).slice(0,DAILY_LIMIT);
+renderFeed();
+if(!feed.length){$("emptyFeed").textContent="Couldn't load today's statuses. Check your connection and refresh."; $("emptyFeed").classList.remove("hidden")}
+}
+function renderFeed(){
+const term=$("brandSearch").value.trim().toLowerCase(),seen=views().ids;
+const items=feed.filter(x=>x.brand.toLowerCase().includes(term));
+$("storyTrack").innerHTML=items.map(x=>{let v=seen.includes(x.id);return`<button class="story-card ${v?"viewed":""}" data-story="${safe(x.id)}"><img loading="lazy" src="${safe(x.media)}" alt=""><span class="brand-avatar"><img loading="lazy" src="${safe(x.logo)}" alt=""></span><span class="story-name">${safe(x.brand)} <span class="verified">✓</span></span><span class="viewed-pill">Viewed</span></button>`}).join("");
+$("emptyFeed").classList.toggle("hidden",items.length>0);
+$("statusCount").textContent=`${seen.length}/${DAILY_LIMIT} viewed`;
+document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>openStory(b.dataset.story));
+}
+function openStory(id){
+const data=views();if(data.ids.includes(id)){toast("Already viewed today");return}
+if(data.ids.length>=DAILY_LIMIT){toast("Daily views completed");return}
+const item=feed.find(x=>x.id===id);if(!item)return;
+$("viewerBg").src=item.media;$("viewerAvatar").src=item.logo;$("viewerBrand").textContent=item.brand;
+$("viewerMediaWrap").querySelectorAll(".viewer-media,.viewer-caption").forEach(x=>x.remove());
+let media;
+if(item.type==="video"){media=document.createElement("video");media.src=item.media;media.autoplay=true;media.muted=true;media.playsInline=true;media.controls=true}
+else{media=document.createElement("img");media.src=item.media}
+media.className="viewer-media";$("viewerMediaWrap").appendChild(media);
+const caption=document.createElement("div");caption.className="viewer-caption";caption.textContent=item.caption||"";$("viewerMediaWrap").appendChild(caption);
+$("viewer").classList.add("open");$("progressFill").style.width="0%";
+const start=Date.now();clearInterval(progressTimer);clearTimeout(viewerTimer);
+progressTimer=setInterval(()=>$("progressFill").style.width=Math.min(100,(Date.now()-start)/5000*100)+"%",40);
+viewerTimer=setTimeout(()=>{let latest=views();if(!latest.ids.includes(id)&&latest.ids.length<DAILY_LIMIT){latest.ids.push(id);localStorage.setItem(VIEW_KEY,JSON.stringify(latest));reward(item);toast("₦"+REWARD.toLocaleString("en-NG")+" earned");renderFeed()}closeViewer()},5000);
+}
+function closeViewer(){clearTimeout(viewerTimer);clearInterval(progressTimer);$("viewer").classList.remove("open");$("viewerMediaWrap").querySelectorAll(".viewer-media,.viewer-caption").forEach(x=>x.remove())}
+$("closeViewer").onclick=closeViewer;$("viewerPrevious").onclick=closeViewer;$("viewerNext").onclick=closeViewer;
+$("brandSearch").oninput=renderFeed;
+function renderOwn(){
+const data=uploads();$("uploadCount").textContent=`${data.items.length}/${UPLOAD_LIMIT} uploads`;$("yourStatusCount").textContent=`${data.items.length}/${UPLOAD_LIMIT}`;
+$("yourStatusSection").classList.toggle("hidden",!data.items.length);
+$("yourTrack").innerHTML=data.items.map(x=>`<div class="your-card">${x.type==="video"?`<video src="${x.url}" muted playsinline></video>`:`<img src="${x.url}" alt="">`}<span>${safe(x.caption||"Your status")}</span></div>`).join("");
+}
+function openUpload(textOnly=false){
+if(uploads().items.length>=UPLOAD_LIMIT){toast("Today's 2 uploads are used");return}
+selectedFile=null;$("mediaInput").value="";$("captionInput").value="";$("uploadPreview").style.display="none";$("uploadPreview").removeAttribute("src");
+$("uploadHeading").textContent=textOnly?"Write a status":"Add your status";$("uploadDescription").textContent=textOnly?"Write a short update to share.":"Choose a photo or video to share.";
+$("mediaInput").classList.toggle("hidden",textOnly);$("uploadModal").classList.add("open");
+}
+$("cameraButton").onclick=()=>openUpload();$("penButton").onclick=()=>openUpload(true);
+$("cancelUpload").onclick=()=>$("uploadModal").classList.remove("open");
+$("mediaInput").onchange=()=>{
+selectedFile=$("mediaInput").files[0]||null;if(!selectedFile)return;
+const url=URL.createObjectURL(selectedFile);let old=$("uploadPreview"),el=document.createElement(selectedFile.type.startsWith("video/")?"video":"img");
+el.id="uploadPreview";el.className="upload-preview";el.src=url;if(el.tagName==="VIDEO")el.controls=true;old.replaceWith(el);el.style.display="block";
+};
+$("postStatus").onclick=()=>{
+let data=uploads();if(data.items.length>=UPLOAD_LIMIT){toast("Daily upload limit reached");return}
+const caption=$("captionInput").value.trim();if(!selectedFile&&!caption){toast("Choose media or write a status");return}
+const item={id:"own-"+Date.now(),caption,type:selectedFile?.type.startsWith("video/")?"video":"image",url:selectedFile?URL.createObjectURL(selectedFile):""};
+data.items.push(item);localStorage.setItem(UPLOAD_KEY,JSON.stringify({date:today(),items:data.items}));
+$("uploadModal").classList.remove("open");renderOwn();toast("Status posted");
+};
+function applyTheme(){const dark=localStorage.getItem("statusvault_theme_v1")==="dark";document.body.classList.toggle("dark",dark);document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF"}
+$("themeButton").onclick=()=>{const next=localStorage.getItem("statusvault_theme_v1")==="dark"?"light":"dark";localStorage.setItem("statusvault_theme_v1",next);applyTheme();parent.postMessage({type:"sv-theme",theme:next},"*")};
+applyTheme();window.addEventListener("storage",e=>{if(e.key==="statusvault_theme_v1")applyTheme()});
+window.addEventListener("message",e=>{if(e.data?.type==="sv-theme")applyTheme();if(e.data?.type==="sv-nav"){if(e.data.target==="home")location.href="dashboard.html";if(e.data.target==="cashout")location.href="cashout.html";if(e.data.target==="profile")location.href="profile.html"}});
+$("menuButton").onclick=()=>toast("StatusVault");
+renderOwn();loadFeed();
+</script>
+</body>
+</html>
