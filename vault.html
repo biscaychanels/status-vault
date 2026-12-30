@@ -1,1282 +1,198 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#E5E8EF">
 <title>StatusVault — Choose your Vault</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --mustard:#FFB800;
-  --blue:#002583;
-  --surface:#E5E8EF;
-  --ink:#101828;
-  --muted:#667085;
-  --field:rgba(255,255,255,.88);
-  --line:rgba(16,24,40,.10);
-  --soft:#F0F2F8;
-  --error:#96721E;
-}
-
-* {
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
-
-html {
-  min-height:100%;
-  background:var(--surface);
-  touch-action:pan-x pan-y;
-}
-
-body {
-  margin:0;
-  min-height:100vh;
-  color:var(--ink);
-  background:
-    radial-gradient(circle at 8% 5%,rgba(255,184,0,.12),transparent 28rem),
-    radial-gradient(circle at 96% 40%,rgba(0,37,131,.09),transparent 30rem),
-    var(--surface);
-  font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
-  letter-spacing:-.55px;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-
-button {font:inherit;cursor:pointer}
-
-/* HEADER */
-
-.page {
-  width:min(100%,560px);
-  min-height:100svh;
-  margin:0 auto;
-  padding:max(25px,env(safe-area-inset-top)) 25px 135px;
-}
-
-.topbar {
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  min-height:42px;
-  margin-bottom:18px;
-}
-
-.menu-button {
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(16,24,40,.10);
-  border-radius:50%;
-  color:var(--blue);
-  background:rgba(255,255,255,.88);
-  box-shadow:0 3px 10px rgba(16,24,40,.025);
-}
-
-.menu-button svg {width:21px;height:21px}
-
-/* BRAND */
-
-.brand-card {
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  gap:15px;
-  min-height:142px;
-  padding:25px 27px;
-  border-radius:29px;
-  color:#fff;
-  background:linear-gradient(112deg,#002583 0%,#082b78 55%,#26334c 76%,#FFB800 125%);
-  box-shadow:0 17px 38px rgba(0,37,131,.16);
-  isolation:isolate;
-  animation:rise .7s cubic-bezier(.2,.75,.25,1) both;
-}
-
-.brand-card::before {
-  content:"";
-  position:absolute;
-  width:230px;
-  height:230px;
-  right:-105px;
-  top:-120px;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:50%;
-  box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 52px rgba(255,255,255,.02);
-  z-index:-1;
-}
-
-.brand-mark {
-  width:66px;
-  height:66px;
-  flex:0 0 66px;
-  display:grid;
-  place-items:center;
-  border:1.5px solid rgba(255,255,255,.7);
-  border-radius:20px;
-  background:rgba(255,255,255,.08);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
-}
-
-.brand-divider {
-  width:1px;
-  height:52px;
-  background:rgba(255,255,255,.27);
-}
-
-.brand-name {
-  margin:0;
-  font-size:clamp(26px,7vw,37px);
-  line-height:1;
-  letter-spacing:-1.8px;
-  font-weight:800;
-  white-space:nowrap;
-}
-
-.brand-name span {color:var(--mustard)}
-
-.brand-tagline {
-  margin:9px 0 0;
-  color:rgba(255,255,255,.76);
-  font-size:10px;
-  letter-spacing:.25px;
-  font-weight:500;
-  text-transform:uppercase;
-}
-
-/* CONTENT */
-
-.content-area {
-  margin-top:39px;
-  animation:rise .75s .08s cubic-bezier(.2,.75,.25,1) both;
-}
-
-.eyebrow {
-  margin:0 0 10px;
-  color:var(--blue);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.1px;
-  text-transform:uppercase;
-}
-
-h1 {
-  margin:0;
-  font-size:clamp(29px,8vw,39px);
-  line-height:1.3;
-  letter-spacing:-2px;
-  font-weight:800;
-}
-
-.subtitle {
-  margin:11px 0 26px;
-  color:var(--muted);
-  font-size:14px;
-  font-weight:500;
-  line-height:1.6;
-  letter-spacing:-.45px;
-}
-
-/* DEPOSIT WALLET */
-
-.deposit-card {
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  min-height:91px;
-  margin:0 0 17px;
-  padding:17px 19px;
-  border:1px solid var(--line);
-  border-radius:21px;
-  background:var(--field);
-  box-shadow:0 3px 10px rgba(16,24,40,.025),inset 0 1px 0 rgba(255,255,255,.9);
-}
-
-.deposit-label {
-  color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.7px;
-}
-
-.deposit-amount {
-  margin-top:5px;
-  font-size:24px;
-  font-weight:800;
-  letter-spacing:-1.2px;
-}
-
-.deposit-button {
-  min-height:44px;
-  padding:0 18px;
-  border:0;
-  border-radius:999px;
-  color:#fff;
-  background:linear-gradient(105deg,var(--blue) 0%,#07378F 65%,#D69A00 130%);
-  box-shadow:0 8px 18px rgba(0,37,131,.13),inset 0 1px 0 rgba(255,255,255,.2);
-  font-size:13px;
-  font-weight:750;
-  letter-spacing:-.3px;
-}
-
-/* PACKAGE CARDS */
-
-.package-grid {
-  display:grid;
-  grid-template-columns:1fr;
-  gap:17px;
-}
-
-.package-card {
-  position:relative;
-  overflow:hidden;
-  padding:21px 20px 19px;
-  border:1px solid rgba(16,24,40,.10);
-  border-radius:25px;
-  background:rgba(255,255,255,.92);
-  box-shadow:0 12px 30px rgba(20,42,94,.055),inset 0 1px 0 rgba(255,255,255,.95);
-  animation:rise .6s cubic-bezier(.2,.75,.25,1) both;
-  transition:transform .2s ease,border-color .2s ease;
-}
-
-.package-card:active {transform:scale(.995)}
-
-.package-top {
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:13px;
-  margin-bottom:24px;
-}
-
-.package-symbol {
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  flex:0 0 48px;
-  border:1px solid rgba(0,37,131,.08);
-  border-radius:15px;
-  background:#EEF1F8;
-  color:var(--blue);
-}
-
-.package-symbol svg {
-  width:23px;
-  height:23px;
-}
-
-.package-price-wrap {
-  padding-top:2px;
-  text-align:right;
-}
-
-.package-price {
-  margin:0;
-  color:var(--blue);
-  font-size:clamp(28px,7.5vw,36px);
-  line-height:1.15;
-  font-weight:800;
-  letter-spacing:-1.6px;
-  white-space:nowrap;
-}
-
-.package-fee-note {
-  margin-top:9px;
-  color:var(--muted);
-  font-size:12px;
-  font-weight:500;
-  letter-spacing:-.3px;
-}
-
-.package-name {
-  margin:0;
-  font-size:clamp(25px,7vw,32px);
-  line-height:1.3;
-  letter-spacing:-1.5px;
-  font-weight:800;
-}
-
-.package-description {
-  margin:6px 0 18px;
-  color:var(--muted);
-  font-size:14px;
-  font-weight:500;
-  line-height:1.6;
-  letter-spacing:-.4px;
-}
-
-/* BENEFITS */
-
-.benefits {
-  display:grid;
-  gap:10px;
-  margin:0 0 19px;
-}
-
-.benefit {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-height:39px;
-  color:var(--ink);
-  font-size:13px;
-  line-height:1.5;
-  font-weight:600;
-  letter-spacing:-.4px;
-}
-
-.benefit-icon {
-  width:36px;
-  height:36px;
-  display:grid;
-  place-items:center;
-  flex:0 0 36px;
-  border:1.5px solid rgba(0,37,131,.22);
-  border-radius:50%;
-  background:#F5F6F9;
-  color:var(--blue);
-}
-
-.benefit-pulse {
-  width:11px;
-  height:11px;
-  display:block;
-  border:2px solid var(--blue);
-  border-radius:50%;
-  background:var(--mustard);
-  box-shadow:0 0 0 3px rgba(0,37,131,.08);
-  animation:benefitBlink 1.35s ease-in-out infinite;
-}
-
-@keyframes benefitBlink {
-  0%,100% {
-    opacity:.55;
-    transform:scale(.78);
-  }
-  50% {
-    opacity:1;
-    transform:scale(1.08);
-  }
-}
-
-.benefit strong {font-weight:750}
-
-.open-vault {
-  width:100%;
-  min-height:57px;
-  border:0;
-  border-radius:999px;
-  color:#fff;
-  background:linear-gradient(105deg,var(--blue) 0%,#07378F 48%,#D69A00 100%);
-  box-shadow:0 12px 25px rgba(0,37,131,.17),inset 0 1px 0 rgba(255,255,255,.2);
-  font-size:15px;
-  font-weight:750;
-  letter-spacing:-.4px;
-  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
-}
-
-.open-vault:active {transform:scale(.985)}
-
-/* TRANSFER VIEW */
-
-.transfer-view {
-  display:none;
-  animation:fadeSlide .35s ease both;
-}
-
-.transfer-view.active {display:block}
-.package-view.hidden {display:none}
-
-.back-button {
-  width:43px;
-  height:43px;
-  display:grid;
-  place-items:center;
-  margin-bottom:23px;
-  border:1px solid var(--line);
-  border-radius:50%;
-  background:var(--field);
-  color:var(--blue);
-  box-shadow:0 3px 10px rgba(16,24,40,.025);
-}
-
-.back-button svg {width:21px;height:21px}
-
-.transfer-view h1 {margin:0}
-.transfer-view > .subtitle {margin:11px 0 24px}
-
-/* ACTIVATION SUMMARY */
-
-.fee-card {
-  position:relative;
-  overflow:hidden;
-  padding:23px 21px 21px;
-  border-radius:29px;
-  color:#fff;
-  background:linear-gradient(112deg,#002583 0%,#082b78 55%,#26334c 76%,#FFB800 125%);
-  box-shadow:0 17px 38px rgba(0,37,131,.16);
-  isolation:isolate;
-}
-
-.fee-card::before {
-  content:"";
-  position:absolute;
-  width:190px;
-  height:190px;
-  right:-80px;
-  top:-115px;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:50%;
-  box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 45px rgba(255,255,255,.02);
-  z-index:-1;
-}
-
-.fee-label {
-  color:rgba(255,255,255,.76);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.8px;
-  text-transform:uppercase;
-}
-
-.fee-amount {
-  margin:8px 0 6px;
-  font-size:clamp(34px,9vw,43px);
-  line-height:1.2;
-  font-weight:800;
-  letter-spacing:-1.8px;
-}
-
-.fee-plan {
-  font-size:14px;
-  font-weight:600;
-  letter-spacing:-.35px;
-}
-
-.fee-benefits {
-  display:grid;
-  gap:12px;
-  margin-top:19px;
-  padding-top:17px;
-  border-top:1px solid rgba(255,255,255,.25);
-}
-
-.fee-benefit {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:#fff;
-  font-size:13px;
-  font-weight:500;
-  letter-spacing:-.3px;
-}
-
-.fee-benefit svg {
-  width:21px;
-  height:21px;
-  flex:0 0 21px;
-  color:var(--mustard);
-}
-
-/* TRANSFER INSTRUCTIONS */
-
-.steps-card {
-  margin-top:17px;
-  padding:22px 19px;
-  border:1px solid var(--line);
-  border-radius:29px;
-  background:var(--field);
-  box-shadow:0 8px 24px rgba(16,24,40,.035),inset 0 1px 0 rgba(255,255,255,.9);
-}
-
-.steps-card h2 {
-  margin:0 0 7px;
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:-1.1px;
-}
-
-.steps-intro {
-  margin:0 0 17px;
-  color:var(--muted);
-  font-size:13px;
-  font-weight:500;
-  line-height:1.6;
-  letter-spacing:-.4px;
-}
-
-.steps-intro strong {
-  color:var(--blue);
-  font-weight:750;
-}
-
-.steps-list {
-  display:grid;
-  gap:14px;
-  padding:15px;
-  border:1px solid var(--line);
-  border-radius:21px;
-  background:rgba(240,242,248,.8);
-}
-
-.step {
-  display:flex;
-  align-items:flex-start;
-  gap:11px;
-  color:var(--ink);
-  font-size:12px;
-  line-height:1.6;
-  font-weight:500;
-  letter-spacing:-.3px;
-}
-
-.step-number {
-  width:27px;
-  height:27px;
-  display:grid;
-  place-items:center;
-  flex:0 0 27px;
-  border-radius:50%;
-  background:#FFF0C8;
-  color:#856000;
-  font-size:11px;
-  font-weight:750;
-}
-
-.instruction {
-  margin:17px 0;
-  color:var(--muted);
-  font-size:12px;
-  font-weight:500;
-  line-height:1.65;
-  letter-spacing:-.3px;
-}
-
-.bank-details {
-  display:grid;
-  gap:10px;
-}
-
-.detail-card {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:14px;
-  border:1px solid var(--line);
-  border-radius:19px;
-  background:rgba(240,242,248,.8);
-}
-
-.detail-label {
-  color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.6px;
-}
-
-.detail-value {
-  margin-top:5px;
-  color:var(--ink);
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:-.4px;
-}
-
-.detail-action {
-  min-height:35px;
-  padding:0 13px;
-  border:1px solid rgba(0,37,131,.13);
-  border-radius:999px;
-  background:#EAF0FF;
-  color:var(--blue);
-  font-size:11px;
-  font-weight:700;
-  white-space:nowrap;
-}
-
-.payment-button {
-  width:100%;
-  min-height:66px;
-  margin-top:19px;
-  border:0;
-  border-radius:999px;
-  color:#fff;
-  background:linear-gradient(105deg,var(--blue) 0%,#07378F 48%,#D69A00 100%);
-  box-shadow:0 12px 25px rgba(0,37,131,.17),inset 0 1px 0 rgba(255,255,255,.2);
-  font-size:15px;
-  font-weight:750;
-  letter-spacing:-.4px;
-}
-
-.payment-button:active {transform:scale(.985)}
-
-.payment-note {
-  margin:12px 8px 0;
-  color:var(--muted);
-  text-align:center;
-  font-size:11px;
-  font-weight:500;
-  line-height:1.6;
-}
-
-/* TOAST */
-
-.toast {
-  position:fixed;
-  z-index:70;
-  bottom:120px;
-  left:50%;
-  padding:12px 19px;
-  border-radius:999px;
-  background:#10234C;
-  color:#fff;
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
-  opacity:0;
-  pointer-events:none;
-  transform:translate(-50%,12px);
-  transition:.25s;
-}
-
-.toast.show {
-  opacity:1;
-  transform:translate(-50%,0);
-}
-
-/* FOOTER */
-
-.footer-frame {
-  position:fixed;
-  z-index:30;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:105px;
-  border:0;
-  background:transparent;
-}
-
-/* ANIMATIONS */
-
-@keyframes rise {
-  from {
-    opacity:0;
-    transform:translateY(16px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-@keyframes fadeSlide {
-  from {
-    opacity:0;
-    transform:translateY(8px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-/* RESPONSIVE */
-
-@media(min-width:600px) {
-  .page {
-    padding-top:38px;
-    padding-bottom:155px;
-  }
-
-  .topbar {margin-bottom:26px}
-  .brand-card {min-height:154px}
-  .content-area {margin-top:42px}
-}
-
-@media(max-width:380px) {
-  .page {
-    padding-left:19px;
-    padding-right:19px;
-  }
-
-  .brand-card {
-    min-height:125px;
-    padding:20px;
-    gap:11px;
-  }
-
-  .brand-mark {
-    width:57px;
-    height:57px;
-    flex-basis:57px;
-    border-radius:17px;
-  }
-
-  .brand-name {
-    font-size:27px;
-    letter-spacing:-1.5px;
-  }
-
-  .brand-tagline {
-    font-size:8px;
-    letter-spacing:.2px;
-  }
-
-  .package-card {
-    padding:19px 16px 17px;
-    border-radius:23px;
-  }
-
-  .package-symbol {
-    width:44px;
-    height:44px;
-    flex-basis:44px;
-    border-radius:14px;
-  }
-
-  .benefit {
-    gap:9px;
-    font-size:12px;
-  }
-
-  .benefit-icon {
-    width:33px;
-    height:33px;
-    flex-basis:33px;
-  }
-
-  .open-vault {min-height:54px}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
-}
+:root{--mustard:#FFB800;--blue:#002583;--surface:#E5E8EF;--ink:#101828;--muted:#667085;--field:rgba(255,255,255,.88);--line:rgba(16,24,40,.1);--soft:#F0F2F8;--error:#96721E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--surface);touch-action:pan-x pan-y}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.12),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,37,131,.09),transparent 30rem),var(--surface);font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.55px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.dark{--surface:#1D1D1F;--ink:#F5F5F7;--muted:#AAAAAA;--field:#29292C;--line:#3A3A3E;--soft:#323236;--error:#FFB800;background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.035),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,122,255,.055),transparent 30rem),#1D1D1F}
+button{font:inherit;cursor:pointer}
+.page{width:min(100%,560px);min-height:100svh;margin:0 auto;padding:max(25px,env(safe-area-inset-top)) 25px 135px}
+.topbar{display:flex;align-items:center;justify-content:flex-end;min-height:42px;margin-bottom:18px}
+.menu-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--blue);background:var(--field);box-shadow:0 3px 10px rgba(16,24,40,.025)}
+body.dark .menu-button,body.dark .back-button{color:#007AFF}
+.menu-button svg,.back-button svg{width:21px;height:21px}
+.brand-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;min-height:142px;padding:25px 27px;border-radius:29px;color:#fff;background:linear-gradient(112deg,#002583 0%,#082b78 55%,#26334c 76%,#FFB800 125%);box-shadow:0 17px 38px rgba(0,37,131,.16);isolation:isolate;animation:rise .7s cubic-bezier(.2,.75,.25,1) both}
+.brand-card:before{content:"";position:absolute;width:230px;height:230px;right:-105px;top:-120px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 52px rgba(255,255,255,.02);z-index:-1}
+.brand-mark{width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.brand-divider{width:1px;height:52px;background:rgba(255,255,255,.27)}
+.brand-name{margin:0;font-size:clamp(26px,7vw,37px);line-height:1;letter-spacing:-1.8px;font-weight:800;white-space:nowrap}
+.brand-name span{color:var(--mustard)}
+.brand-tagline{margin:9px 0 0;color:rgba(255,255,255,.76);font-size:10px;letter-spacing:.25px;font-weight:500;text-transform:uppercase}
+.content-area{margin-top:39px;animation:rise .75s .08s cubic-bezier(.2,.75,.25,1) both}
+.eyebrow{margin:0 0 10px;color:var(--blue);font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+body.dark .eyebrow{color:#7DB7FF}
+h1{margin:0;font-size:clamp(29px,8vw,39px);line-height:1.3;letter-spacing:-2px;font-weight:800}
+.subtitle{margin:11px 0 26px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.6;letter-spacing:-.45px}
+.deposit-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:91px;margin:0 0 17px;padding:17px 19px;border:1px solid var(--line);border-radius:21px;background:var(--field);box-shadow:0 3px 10px rgba(16,24,40,.025),inset 0 1px 0 rgba(255,255,255,.5)}
+.deposit-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.7px}
+.deposit-amount{margin-top:5px;font-size:24px;font-weight:800;letter-spacing:-1.2px}
+.deposit-button{min-height:44px;padding:0 18px;border:0;border-radius:999px;color:#fff;background:linear-gradient(105deg,var(--blue),#07378F 65%,#D69A00 130%);box-shadow:0 8px 18px rgba(0,37,131,.13),inset 0 1px 0 rgba(255,255,255,.2);font-size:13px;font-weight:750;letter-spacing:-.3px}
+.package-grid{display:grid;grid-template-columns:1fr;gap:17px}
+.package-card{position:relative;overflow:hidden;padding:21px 20px 19px;border:1px solid var(--line);border-radius:25px;background:var(--field);box-shadow:0 12px 30px rgba(20,42,94,.055),inset 0 1px 0 rgba(255,255,255,.5);animation:rise .6s cubic-bezier(.2,.75,.25,1) both;transition:transform .2s ease,border-color .2s ease}
+body.dark .package-card{box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035)}
+.package-card:active{transform:scale(.995)}
+.package-top{display:flex;align-items:flex-start;justify-content:space-between;gap:13px;margin-bottom:24px}
+.package-symbol{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border:1px solid rgba(0,37,131,.08);border-radius:15px;background:#EEF1F8;color:var(--blue)}
+body.dark .package-symbol{background:#323236;border-color:#3A3A3E;color:#7DB7FF}
+.package-symbol svg{width:23px;height:23px}
+.package-price-wrap{padding-top:2px;text-align:right}
+.package-price{margin:0;color:var(--blue);font-size:clamp(28px,7.5vw,36px);line-height:1.15;font-weight:800;letter-spacing:-1.6px;white-space:nowrap}
+body.dark .package-price{color:#7DB7FF}
+.package-fee-note{margin-top:9px;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:-.3px}
+.package-name{margin:0;font-size:clamp(25px,7vw,32px);line-height:1.3;letter-spacing:-1.5px;font-weight:800}
+.package-description{margin:6px 0 18px;color:var(--muted);font-size:14px;font-weight:500;line-height:1.6;letter-spacing:-.4px}
+.benefits{display:grid;gap:10px;margin:0 0 19px}
+.benefit{display:flex;align-items:center;gap:11px;min-height:39px;color:var(--ink);font-size:13px;line-height:1.5;font-weight:600;letter-spacing:-.4px}
+.benefit-icon{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;border:1.5px solid rgba(0,37,131,.22);border-radius:50%;background:#F5F6F9;color:var(--blue)}
+body.dark .benefit-icon{background:#323236;border-color:#48484C;color:#7DB7FF}
+.benefit-pulse{width:11px;height:11px;display:block;border:2px solid var(--blue);border-radius:50%;background:var(--mustard);box-shadow:0 0 0 3px rgba(0,37,131,.08);animation:benefitBlink 1.35s ease-in-out infinite}
+body.dark .benefit-pulse{border-color:#007AFF;box-shadow:0 0 0 3px rgba(0,122,255,.12)}
+@keyframes benefitBlink{0%,100%{opacity:.55;transform:scale(.78)}50%{opacity:1;transform:scale(1.08)}}
+.benefit strong{font-weight:750}
+.open-vault{width:100%;min-height:57px;border:0;border-radius:999px;color:#fff;background:linear-gradient(105deg,var(--blue),#07378F 48%,#D69A00 100%);box-shadow:0 12px 25px rgba(0,37,131,.17),inset 0 1px 0 rgba(255,255,255,.2);font-size:15px;font-weight:750;letter-spacing:-.4px;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.open-vault:active{transform:scale(.985)}
+.transfer-view{display:none;animation:fadeSlide .35s ease both}
+.transfer-view.active{display:block}
+.package-view.hidden{display:none}
+.back-button{width:43px;height:43px;display:grid;place-items:center;margin-bottom:23px;border:1px solid var(--line);border-radius:50%;background:var(--field);color:var(--blue);box-shadow:0 3px 10px rgba(16,24,40,.025)}
+.transfer-view h1{margin:0}
+.transfer-view>.subtitle{margin:11px 0 24px}
+.fee-card{position:relative;overflow:hidden;padding:23px 21px 21px;border-radius:29px;color:#fff;background:linear-gradient(112deg,#002583 0%,#082b78 55%,#26334c 76%,#FFB800 125%);box-shadow:0 17px 38px rgba(0,37,131,.16);isolation:isolate}
+.fee-card:before{content:"";position:absolute;width:190px;height:190px;right:-80px;top:-115px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 45px rgba(255,255,255,.02);z-index:-1}
+.fee-label{color:rgba(255,255,255,.76);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.fee-amount{margin:8px 0 6px;font-size:clamp(34px,9vw,43px);line-height:1.2;font-weight:800;letter-spacing:-1.8px}
+.fee-plan{font-size:14px;font-weight:600;letter-spacing:-.35px}
+.fee-benefits{display:grid;gap:12px;margin-top:19px;padding-top:17px;border-top:1px solid rgba(255,255,255,.25)}
+.fee-benefit{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:500;letter-spacing:-.3px}
+.fee-benefit svg{width:21px;height:21px;flex:0 0 21px;color:var(--mustard)}
+.steps-card{margin-top:17px;padding:22px 19px;border:1px solid var(--line);border-radius:29px;background:var(--field);box-shadow:0 8px 24px rgba(16,24,40,.035),inset 0 1px 0 rgba(255,255,255,.5)}
+.steps-card h2{margin:0 0 7px;font-size:23px;font-weight:800;letter-spacing:-1.1px}
+.steps-intro{margin:0 0 17px;color:var(--muted);font-size:13px;font-weight:500;line-height:1.6;letter-spacing:-.4px}
+.steps-intro strong{color:var(--blue);font-weight:750}
+body.dark .steps-intro strong{color:#7DB7FF}
+.steps-list{display:grid;gap:14px;padding:15px;border:1px solid var(--line);border-radius:21px;background:rgba(240,242,248,.8)}
+body.dark .steps-list,body.dark .detail-card{background:#323236}
+.step{display:flex;align-items:flex-start;gap:11px;color:var(--ink);font-size:12px;line-height:1.6;font-weight:500;letter-spacing:-.3px}
+.step-number{width:27px;height:27px;display:grid;place-items:center;flex:0 0 27px;border-radius:50%;background:#FFF0C8;color:#856000;font-size:11px;font-weight:750}
+.instruction{margin:17px 0;color:var(--muted);font-size:12px;font-weight:500;line-height:1.65;letter-spacing:-.3px}
+.bank-details{display:grid;gap:10px}
+.detail-card{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:19px;background:rgba(240,242,248,.8)}
+.detail-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.6px}
+.detail-value{margin-top:5px;color:var(--ink);font-size:13px;font-weight:700;letter-spacing:-.4px}
+.detail-action{min-height:35px;padding:0 13px;border:1px solid rgba(0,37,131,.13);border-radius:999px;background:#EAF0FF;color:var(--blue);font-size:11px;font-weight:700;white-space:nowrap}
+body.dark .detail-action{background:#3A3A3E;border-color:#48484C;color:#7DB7FF}
+.payment-button{width:100%;min-height:66px;margin-top:19px;border:0;border-radius:999px;color:#fff;background:linear-gradient(105deg,var(--blue),#07378F 48%,#D69A00 100%);box-shadow:0 12px 25px rgba(0,37,131,.17),inset 0 1px 0 rgba(255,255,255,.2);font-size:15px;font-weight:750;letter-spacing:-.4px}
+.payment-button:active{transform:scale(.985)}
+.payment-note{margin:12px 8px 0;color:var(--muted);text-align:center;font-size:11px;font-weight:500;line-height:1.6}
+.toast{position:fixed;z-index:70;bottom:120px;left:50%;padding:12px 19px;border-radius:999px;background:#10234C;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:.25s}
+body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer-frame{position:fixed;z-index:30;bottom:0;left:0;width:100%;height:105px;border:0;background:transparent}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:600px){.page{padding-top:38px;padding-bottom:155px}.topbar{margin-bottom:26px}.brand-card{min-height:154px}.content-area{margin-top:42px}}
+@media(max-width:380px){.page{padding-left:19px;padding-right:19px}.brand-card{min-height:125px;padding:20px;gap:11px}.brand-mark{width:57px;height:57px;flex-basis:57px;border-radius:17px}.brand-name{font-size:27px;letter-spacing:-1.5px}.brand-tagline{font-size:8px;letter-spacing:.2px}.package-card{padding:19px 16px 17px;border-radius:23px}.package-symbol{width:44px;height:44px;flex-basis:44px;border-radius:14px}.benefit{gap:9px;font-size:12px}.benefit-icon{width:33px;height:33px;flex-basis:33px}.open-vault{min-height:54px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
 <main class="page">
-
-<header class="topbar">
-  <button class="menu-button" id="menuButton" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="M4 7h16M4 12h16M4 17h16"
-        stroke="currentColor" stroke-width="2"
-        stroke-linecap="round"/>
-    </svg>
-  </button>
-</header>
-
+<header class="topbar"><button class="menu-button" id="menuButton" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
 <section class="brand-card" aria-label="StatusVault">
-
-  <div class="brand-mark" aria-hidden="true">
-    <svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/>
-      <path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/>
-      <circle cx="23" cy="24" r="4.1" fill="#FFB800"/>
-      <path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
-    </svg>
-  </div>
-
-  <div class="brand-divider"></div>
-
-  <div>
-    <p class="brand-name">Status<span>Vault</span></p>
-    <p class="brand-tagline">Your value. Your momentum.</p>
-  </div>
-
+<div class="brand-mark" aria-hidden="true"><svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/><path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/><circle cx="23" cy="24" r="4.1" fill="#FFB800"/><path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+<div class="brand-divider"></div>
+<div><p class="brand-name">Status<span>Vault</span></p><p class="brand-tagline">Your value. Your momentum.</p></div>
 </section>
-
 <section class="content-area package-view" id="packageView">
-
-  <p class="eyebrow">Membership</p>
-  <h1>Choose your<br>Vault package.</h1>
-  <p class="subtitle">
-    Explore the available packages and choose the membership that works for you.
-  </p>
-
-  <div class="deposit-card">
-    <div>
-      <div class="deposit-label">DEPOSIT WALLET</div>
-      <div class="deposit-amount">₦0.00</div>
-    </div>
-    <button class="deposit-button" id="depositButton">Deposit</button>
-  </div>
-
-  <div class="package-grid">
-
-    <article class="package-card">
-
-      <div class="package-top">
-        <div class="package-symbol">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z"
-              fill="currentColor"/>
-          </svg>
-        </div>
-
-        <div class="package-price-wrap">
-          <p class="package-price">₦3,200</p>
-          <div class="package-fee-note">One-time fee</div>
-        </div>
-      </div>
-
-      <h2 class="package-name">Starter Vault</h2>
-      <p class="package-description">Lifetime membership access</p>
-
-      <div class="benefits">
-
-        <div class="benefit">
-          <span class="benefit-icon" aria-hidden="true">
-            <span class="benefit-pulse"></span>
-          </span>
-          <span>Daily Earning <strong>₦10,000</strong></span>
-        </div>
-
-        <div class="benefit">
-          <span class="benefit-icon" aria-hidden="true">
-            <span class="benefit-pulse"></span>
-          </span>
-          <span>Status Views <strong>Available</strong></span>
-        </div>
-
-        <div class="benefit">
-          <span class="benefit-icon" aria-hidden="true">
-            <span class="benefit-pulse"></span>
-          </span>
-          <span>Loan <strong>Unavailable</strong></span>
-        </div>
-
-      </div>
-
-      <button class="open-vault" data-package="starter">
-        Open Starter Vault
-      </button>
-
-    </article>
-
-    <article class="package-card">
-
-      <div class="package-top">
-        <div class="package-symbol">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z"
-              fill="currentColor"/>
-          </svg>
-        </div>
-
-        <div class="package-price-wrap">
-          <p class="package-price">₦6,500</p>
-          <div class="package-fee-note">One-time fee</div>
-        </div>
-      </div>
-
-      <h2 class="package-name">Expert Vault</h2>
-      <p class="package-description">Lifetime membership access</p>
-
-      <div class="benefits">
-
-        <div class="benefit">
-          <span class="benefit-icon" aria-hidden="true">
-            <span class="benefit-pulse"></span>
-          </span>
-          <span>Daily Earnings <strong>₦25,000</strong></span>
-        </div>
-
-        <div class="benefit">
-          <span class="benefit-icon" aria-hidden="true">
-            <span class="benefit-pulse"></span>
-          </span>
-          <span>Status Views <strong>and Upload</strong></span>
-        </div>
-
-        <div class="benefit">
-          <span class="benefit-icon" aria-hidden="true">
-            <span class="benefit-pulse"></span>
-          </span>
-          <span>Loan <strong>Available · Unlimited</strong></span>
-        </div>
-
-      </div>
-
-      <button class="open-vault" data-package="expert">
-        Open Expert Vault
-      </button>
-
-    </article>
-
-  </div>
+<p class="eyebrow">Membership</p>
+<h1>Choose your<br>Vault package.</h1>
+<p class="subtitle">Explore the available packages and choose the membership that works for you.</p>
+<div class="deposit-card"><div><div class="deposit-label">DEPOSIT WALLET</div><div class="deposit-amount">₦0.00</div></div><button class="deposit-button" id="depositButton">Deposit</button></div>
+<div class="package-grid">
+<article class="package-card">
+<div class="package-top"><div class="package-symbol"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z" fill="currentColor"/></svg></div><div class="package-price-wrap"><p class="package-price">₦3,200</p><div class="package-fee-note">One-time fee</div></div></div>
+<h2 class="package-name">Starter Vault</h2><p class="package-description">Lifetime membership access</p>
+<div class="benefits">
+<div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Daily Earning <strong>₦10,000</strong></span></div>
+<div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Status Views <strong>Available</strong></span></div>
+<div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Loan <strong>Unavailable</strong></span></div>
+</div>
+<button class="open-vault" data-package="starter">Open Starter Vault</button>
+</article>
+<article class="package-card">
+<div class="package-top"><div class="package-symbol"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z" fill="currentColor"/></svg></div><div class="package-price-wrap"><p class="package-price">₦6,500</p><div class="package-fee-note">One-time fee</div></div></div>
+<h2 class="package-name">Expert Vault</h2><p class="package-description">Lifetime membership access</p>
+<div class="benefits">
+<div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Daily Earnings <strong>₦25,000</strong></span></div>
+<div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Status Views <strong>and Upload</strong></span></div>
+<div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Loan <strong>Available · Unlimited</strong></span></div>
+</div>
+<button class="open-vault" data-package="expert">Open Expert Vault</button>
+</article>
+</div>
 </section>
-
 <section class="content-area transfer-view" id="transferView">
-
-  <button class="back-button" id="backButton" aria-label="Back">
-    <svg viewBox="0 0 24 24" fill="none">
-      <path d="m15 18-6-6 6-6"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"/>
-    </svg>
-  </button>
-
-  <p class="eyebrow">Membership activation</p>
-
-  <h1>Complete your<br>Vault activation.</h1>
-
-  <p class="subtitle">
-    Follow the transfer instructions below to activate your selected package.
-  </p>
-
-  <div class="fee-card">
-
-    <div class="fee-label">ONE-TIME ACTIVATION FEE</div>
-
-    <div class="fee-amount">
-      ₦<span id="feeAmount">3,200</span>
-    </div>
-
-    <div class="fee-plan" id="feePlan">Starter Vault</div>
-
-    <div class="fee-benefits" id="feeBenefits"></div>
-
-  </div>
-
-  <section class="steps-card">
-
-    <h2>Transfer details</h2>
-
-    <p class="steps-intro">
-      Transfer exactly <strong id="stepAmount">₦3,200</strong>
-      to the account details below.
-    </p>
-
-    <div class="steps-list">
-
-      <div class="step">
-        <span class="step-number">1</span>
-        <span>Tap copy to copy the account number.</span>
-      </div>
-
-      <div class="step">
-        <span class="step-number">2</span>
-        <span>Open your bank app and transfer exactly the amount displayed above.</span>
-      </div>
-
-      <div class="step">
-        <span class="step-number">3</span>
-        <span>Return here and tap the <strong>I've made payment</strong> button.</span>
-      </div>
-
-    </div>
-
-    <p class="instruction">
-      Copy the account details and make payment. After payment,
-      tap I've made payment to confirm your transfer.
-    </p>
-
-    <div class="bank-details">
-
-      <div class="detail-card">
-        <div>
-          <div class="detail-label">BANK</div>
-          <div class="detail-value">Bank details coming soon</div>
-        </div>
-        <span class="detail-action">DEMO</span>
-      </div>
-
-      <div class="detail-card">
-        <div>
-          <div class="detail-label">ACCOUNT NUMBER</div>
-          <div class="detail-value" id="accountNumber">0000000000</div>
-        </div>
-        <button class="detail-action" id="copyAccount">Copy</button>
-      </div>
-
-      <div class="detail-card">
-        <div>
-          <div class="detail-label">ACCOUNT NAME</div>
-          <div class="detail-value">STATUSVAULT DEMO</div>
-        </div>
-        <span class="detail-action">DEMO</span>
-      </div>
-
-    </div>
-
-    <button class="payment-button" id="madePayment">
-      I've made payment
-    </button>
-
-    <p class="payment-note">
-      Demo mode: real payment verification will be connected later.
-    </p>
-
-  </section>
+<button class="back-button" id="backButton" aria-label="Back"><svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<p class="eyebrow">Membership activation</p>
+<h1>Complete your<br>Vault activation.</h1>
+<p class="subtitle">Follow the transfer instructions below to activate your selected package.</p>
+<div class="fee-card">
+<div class="fee-label">ONE-TIME ACTIVATION FEE</div>
+<div class="fee-amount">₦<span id="feeAmount">3,200</span></div>
+<div class="fee-plan" id="feePlan">Starter Vault</div>
+<div class="fee-benefits" id="feeBenefits"></div>
+</div>
+<section class="steps-card">
+<h2>Transfer details</h2>
+<p class="steps-intro">Transfer exactly <strong id="stepAmount">₦3,200</strong> to the account details below.</p>
+<div class="steps-list">
+<div class="step"><span class="step-number">1</span><span>Tap copy to copy the account number.</span></div>
+<div class="step"><span class="step-number">2</span><span>Open your bank app and transfer exactly the amount displayed above.</span></div>
+<div class="step"><span class="step-number">3</span><span>Return here and tap the <strong>I've made payment</strong> button.</span></div>
+</div>
+<p class="instruction">Copy the account details and make payment. After payment, tap I've made payment to confirm your transfer.</p>
+<div class="bank-details">
+<div class="detail-card"><div><div class="detail-label">BANK</div><div class="detail-value">Bank details coming soon</div></div><span class="detail-action">DEMO</span></div>
+<div class="detail-card"><div><div class="detail-label">ACCOUNT NUMBER</div><div class="detail-value" id="accountNumber">0000000000</div></div><button class="detail-action" id="copyAccount">Copy</button></div>
+<div class="detail-card"><div><div class="detail-label">ACCOUNT NAME</div><div class="detail-value">STATUSVAULT DEMO</div></div><span class="detail-action">DEMO</span></div>
+</div>
+<button class="payment-button" id="madePayment">I've made payment</button>
+<p class="payment-note">Demo mode: real payment verification will be connected later.</p>
 </section>
-
+</section>
 </main>
-
 <div class="toast" id="toast">Copied successfully</div>
-
-<iframe
-  class="footer-frame"
-  title="StatusVault navigation"
-  src="footer.html?active=home">
-</iframe>
-
+<iframe class="footer-frame" title="StatusVault navigation" src="footer.html?active=home"></iframe>
 <script>
-const $ = id => document.getElementById(id);
-
-function readStorage(key,fallback=null) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-/* ACTIVATION CHECK */
-
-const activation = readStorage("statusvault_activation_v1",{});
-
-if (activation.active) {
-  location.replace("dashboard.html");
-}
-
-/* PACKAGES */
-
-const packages = {
-  starter:{
-    name:"Starter Vault",
-    price:3200,
-    benefits:[
-      ["earn","Daily Earning ₦10,000"],
-      ["views","Status Views Available"],
-      ["loan","Loan Unavailable"]
-    ]
-  },
-
-  expert:{
-    name:"Expert Vault",
-    price:6500,
-    benefits:[
-      ["earn","Daily Earnings ₦25,000"],
-      ["upload","Status Views and Upload"],
-      ["loan","Loan Available · Unlimited"]
-    ]
-  }
-};
-
-/* SVG BENEFIT ICONS FOR TRANSFER SUMMARY */
-
-const icons = {
-  earn:`<svg viewBox="0 0 24 24" fill="none">
-    <path d="M12 3v18M17 7.5c0-1.7-2-3-5-3s-5 1.3-5 3 2 2.5 5 3 5 1.3 5 3-2 3-5 3-5-1.3-5-3"
-      stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>`,
-
-  views:`<svg viewBox="0 0 24 24" fill="none">
-    <rect x="3" y="5" width="18" height="14" rx="4"
-      stroke="currentColor" stroke-width="1.8"/>
-    <circle cx="12" cy="12" r="3.2"
-      stroke="currentColor" stroke-width="1.8"/>
-  </svg>`,
-
-  loan:`<svg viewBox="0 0 24 24" fill="none">
-    <path d="M12 3 20 7v5c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V7l8-4Z"
-      stroke="currentColor" stroke-width="1.8"/>
-    <path d="M8 12h8"
-      stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-  </svg>`,
-
-  upload:`<svg viewBox="0 0 24 24" fill="none">
-    <path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"
-      stroke="currentColor" stroke-width="1.8"
-      stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`
-};
-
+const $=id=>document.getElementById(id);
+function readStorage(key,fallback=null){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+const activation=readStorage("statusvault_activation_v1",{});
+if(activation.active)location.replace("dashboard.html");
+const packages={starter:{name:"Starter Vault",price:3200,benefits:[["earn","Daily Earning ₦10,000"],["views","Status Views Available"],["loan","Loan Unavailable"]]},expert:{name:"Expert Vault",price:6500,benefits:[["earn","Daily Earnings ₦25,000"],["upload","Status Views and Upload"],["loan","Loan Available · Unlimited"]]}};
+const icons={earn:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M17 7.5c0-1.7-2-3-5-3s-5 1.3-5 3 2 2.5 5 3 5 1.3 5 3-2 3-5 3-5-1.3-5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,views:`<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.8"/></svg>`,loan:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 7v5c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V7l8-4Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,upload:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 let selectedPackage="starter";
-
-/* TOAST */
-
-function showToast(message) {
-  $("toast").textContent=message;
-  $("toast").classList.add("show");
-
-  setTimeout(()=>$("toast").classList.remove("show"),1900);
-}
-
-/* OPEN TRANSFER PAGE */
-
-function openTransfer(packageKey) {
-
-  if (!packages[packageKey]) return;
-
-  selectedPackage=packageKey;
-
-  const plan=packages[packageKey];
-
-  $("packageView").classList.add("hidden");
-  $("transferView").classList.add("active");
-
-  $("feePlan").textContent=plan.name;
-
-  $("feeAmount").textContent=
-    plan.price.toLocaleString("en-NG");
-
-  $("stepAmount").textContent=
-    `₦${plan.price.toLocaleString("en-NG")}`;
-
-  $("feeBenefits").innerHTML=plan.benefits
-    .map(([key,label])=>`
-      <div class="fee-benefit">
-        ${icons[key]}
-        <span>${label}</span>
-      </div>
-    `).join("");
-
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.querySelectorAll("[data-package]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    openTransfer(button.dataset.package);
-  });
-});
-
-/* DEPOSIT BUTTON */
-
-$("depositButton").onclick=()=>{
-  openTransfer("starter");
-};
-
-/* BACK */
-
-$("backButton").onclick=()=>{
-
-  $("transferView").classList.remove("active");
-  $("packageView").classList.remove("hidden");
-
-  window.scrollTo({top:0,behavior:"smooth"});
-
-};
-
-/* COPY ACCOUNT */
-
-$("copyAccount").onclick=async()=>{
-
-  const number="0000000000";
-
-  try {
-
-    await navigator.clipboard.writeText(number);
-
-  } catch {
-
-    const field=document.createElement("textarea");
-
-    field.value=number;
-
-    document.body.appendChild(field);
-
-    field.select();
-
-    document.execCommand("copy");
-
-    field.remove();
-
-  }
-
-  showToast("Account number copied");
-
-};
-
-/* DEMO ACTIVATION — ORIGINAL FLOW PRESERVED */
-
-$("madePayment").onclick=()=>{
-
-  const plan=packages[selectedPackage];
-
-  localStorage.setItem(
-    "statusvault_activation_v1",
-    JSON.stringify({
-      active:true,
-      package:selectedPackage,
-      packageName:plan.name,
-      activatedAt:new Date().toISOString(),
-      demo:true
-    })
-  );
-
-  location.href="dashboard.html";
-
-};
-
-/* SHARED THEME */
-
-function applyTheme() {
-
-  document.body.classList.toggle(
-    "dark",
-    localStorage.getItem("statusvault_theme_v1")==="dark"
-  );
-
-}
-
+function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function openTransfer(packageKey){if(!packages[packageKey])return;selectedPackage=packageKey;const plan=packages[packageKey];$("packageView").classList.add("hidden");$("transferView").classList.add("active");$("feePlan").textContent=plan.name;$("feeAmount").textContent=plan.price.toLocaleString("en-NG");$("stepAmount").textContent=`₦${plan.price.toLocaleString("en-NG")}`;$("feeBenefits").innerHTML=plan.benefits.map(([key,label])=>`<div class="fee-benefit">${icons[key]}<span>${label}</span></div>`).join("");window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-package]").forEach(button=>button.addEventListener("click",()=>openTransfer(button.dataset.package)));
+$("depositButton").onclick=()=>openTransfer("starter");
+$("backButton").onclick=()=>{$("transferView").classList.remove("active");$("packageView").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};
+$("copyAccount").onclick=async()=>{const number="0000000000";try{await navigator.clipboard.writeText(number)}catch{const field=document.createElement("textarea");field.value=number;document.body.appendChild(field);field.select();document.execCommand("copy");field.remove()}showToast("Account number copied")};
+$("madePayment").onclick=()=>{const plan=packages[selectedPackage];localStorage.setItem("statusvault_activation_v1",JSON.stringify({active:true,package:selectedPackage,packageName:plan.name,activatedAt:new Date().toISOString(),demo:true}));location.href="dashboard.html"};
+function applyTheme(){const dark=localStorage.getItem("statusvault_theme_v1")==="dark";document.body.classList.toggle("dark",dark);document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF"}
 applyTheme();
-
-window.addEventListener("storage",event=>{
-
-  if (event.key==="statusvault_theme_v1") {
-    applyTheme();
-  }
-
-});
-
-window.addEventListener("message",event=>{
-
-  if (event.data?.type==="sv-theme") {
-    applyTheme();
-  }
-
-  if (event.data?.type==="sv-nav") {
-
-    if (event.data.target==="home") {
-
-      location.href="vault.html";
-
-    } else {
-
-      showToast("Activate your vault to unlock dashboard pages");
-
-    }
-
-  }
-
-});
-
-$("menuButton").onclick=()=>{
-  showToast("Choose a vault to continue");
-};
+window.addEventListener("storage",event=>{if(event.key==="statusvault_theme_v1")applyTheme()});
+window.addEventListener("message",event=>{if(event.data?.type==="sv-theme")applyTheme();if(event.data?.type==="sv-nav"){if(event.data.target==="home")location.href="vault.html";else showToast("Activate your vault to unlock dashboard pages")}});
+$("menuButton").onclick=()=>showToast("Choose a vault to continue");
 </script>
-
 </body>
 </html>
