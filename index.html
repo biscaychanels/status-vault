@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E5E8EF">
+  <title>StatusVault — Your value, secured.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --mustard: #FFB800;
+      --blue: #002583;
+      --surface: #E5E8EF;
+      --white: #FFFFFF;
+      --ink: #101828;
+      --muted: #667085;
+      --line: rgba(16, 24, 40, .12);
+      --field: rgba(255,255,255,.82);
+      --radius-xl: 34px;
+      --radius-lg: 23px;
+      --shadow: 0 24px 70px rgba(20, 36, 76, .10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--surface);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 5%, rgba(255,184,0,.12), transparent 28rem),
+        radial-gradient(circle at 96% 40%, rgba(0,37,131,.09), transparent 30rem),
+        var(--surface);
+      font-family: "DM Sans", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page {
+      width: min(100%, 560px);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: max(25px, env(safe-area-inset-top)) 25px max(30px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 42px;
+      margin-bottom: 24px;
+    }
+
+    .help-link {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.35px;
+      padding: 9px 0 9px 12px;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .help-link:active {
+      opacity: .65;
+      transform: scale(.97);
+    }
+
+    /* BRAND */
+
+    .brand-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-height: 142px;
+      padding: 25px 27px;
+      border-radius: 29px;
+      color: white;
+      background: linear-gradient(112deg, #002583 0%, #082b78 55%, #26334c 76%, #FFB800 125%);
+      box-shadow: 0 17px 38px rgba(0,37,131,.16);
+      isolation: isolate;
+      animation: rise .7s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .brand-card::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -105px;
+      top: -120px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(255,255,255,.025), 0 0 0 52px rgba(255,255,255,.02);
+      z-index: -1;
+    }
+
+    .brand-mark {
+      width: 66px;
+      height: 66px;
+      flex: 0 0 66px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid rgba(255,255,255,.7);
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 52px;
+      background: rgba(255,255,255,.27);
+    }
+
+    .brand-name {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(26px, 7vw, 37px);
+      line-height: 1;
+      letter-spacing: -1.8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand-name span {
+      color: var(--mustard);
+    }
+
+    .brand-tagline {
+      margin: 9px 0 0;
+      color: rgba(255,255,255,.76);
+      font-size: 10px;
+      letter-spacing: 1.65px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* FORM */
+
+    .form-area {
+      margin-top: 39px;
+      animation: rise .75s .08s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(29px, 8vw, 39px);
+      line-height: 1.13;
+      letter-spacing: -1.65px;
+      font-weight: 800;
+    }
+
+    .intro {
+      margin: 11px 0 26px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      letter-spacing: -.15px;
+    }
+
+    .form-card {
+      padding: 8px 0 0;
+    }
+
+    .fields {
+      display: grid;
+      gap: 13px;
+    }
+
+    .field {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 18px;
+      border: 1px solid rgba(16,24,40,.10);
+      border-radius: 21px;
+      background: var(--field);
+      box-shadow: 0 3px 10px rgba(16,24,40,.025), inset 0 1px 0 rgba(255,255,255,.9);
+      transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease, background .22s ease;
+    }
+
+    .field:focus-within {
+      border-color: rgba(0,37,131,.42);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(0,37,131,.07), 0 8px 22px rgba(0,37,131,.06);
+      transform: translateY(-1px);
+    }
+
+    .field-icon {
+      width: 23px;
+      height: 23px;
+      flex: 0 0 23px;
+      color: #596579;
+    }
+
+    .field input {
+      width: 100%;
+      min-width: 0;
+      height: 62px;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.25px;
+    }
+
+    .field input::placeholder {
+      color: #788294;
+      opacity: 1;
+      font-weight: 500;
+    }
+
+    .password-toggle {
+      flex: 0 0 auto;
+      border: 0;
+      padding: 8px 0 8px 8px;
+      color: #667085;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* BUTTONS */
+
+    .primary-btn {
+      width: 100%;
+      min-height: 66px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(105deg, var(--blue) 0%, #07378F 48%, #D69A00 100%);
+      box-shadow: 0 12px 25px rgba(0,37,131,.17), inset 0 1px 0 rgba(255,255,255,.2);
+      font-family: "Manrope", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.35px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .primary-btn:hover {
+      filter: saturate(1.08);
+      box-shadow: 0 15px 30px rgba(0,37,131,.22);
+    }
+
+    .primary-btn:active {
+      transform: scale(.985);
+    }
+
+    .switch-copy {
+      margin: 23px 0 0;
+      text-align: center;
+      color: #344054;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 600;
+      letter-spacing: -.25px;
+    }
+
+    .switch-btn {
+      border: 0;
+      padding: 0 0 0 3px;
+      color: var(--blue);
+      background: transparent;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .switch-btn span {
+      color: #D69A00;
+    }
+
+    .notice {
+      min-height: 18px;
+      margin: 12px 4px 0;
+      color: #B42318;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .footer-note {
+      margin-top: auto;
+      padding-top: 34px;
+      color: #8A93A3;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .form-view {
+      animation: fadeSlide .35s ease both;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (min-width: 600px) {
+      .page {
+        justify-content: center;
+        padding-top: 38px;
+        padding-bottom: 38px;
+      }
+
+      .topbar {
+        margin-bottom: 26px;
+      }
+
+      .brand-card {
+        min-height: 154px;
+      }
+
+      .form-area {
+        margin-top: 42px;
+      }
+
+      .footer-note {
+        margin-top: 45px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .page {
+        padding-left: 19px;
+        padding-right: 19px;
+      }
+
+      .brand-card {
+        min-height: 125px;
+        padding: 20px;
+        gap: 11px;
+      }
+
+      .brand-mark {
+        width: 57px;
+        height: 57px;
+        flex-basis: 57px;
+        border-radius: 17px;
+      }
+
+      .brand-name {
+        font-size: 27px;
+        letter-spacing: -1.5px;
+      }
+
+      .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 1.25px;
+      }
+
+      .field {
+        min-height: 60px;
+        padding: 0 15px;
+      }
+
+      .field input {
+        height: 58px;
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <header class="topbar">
+      <!-- Replace with your external support URL -->
+      <a class="help-link" id="helpLink" href="#" target="_blank" rel="noopener noreferrer">
+        Need Help?
+      </a>
+    </header>
+
+    <!-- BRAND -->
+    <section class="brand-card" aria-label="StatusVault">
+
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/>
+          <path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/>
+          <circle cx="23" cy="24" r="4.1" fill="#FFB800"/>
+          <path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="brand-divider"></div>
+
+      <div>
+        <p class="brand-name">Status<span>Vault</span></p>
+        <p class="brand-tagline">Your value. Your momentum.</p>
+      </div>
+
+    </section>
+
+    <!-- FORM AREA -->
+    <section class="form-area">
+
+      <!-- SIGNUP -->
+      <div id="signupView" class="form-view">
+
+        <p class="eyebrow">Get started</p>
+
+        <h1>Create your<br>account.</h1>
+
+        <p class="intro">
+          Register to continue to your StatusVault account.
+        </p>
+
+        <form id="signupForm" class="form-card" autocomplete="on">
+
+          <div class="fields">
+
+            <!-- FULL NAME -->
+            <label class="field">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M4.5 20c.6-3.5 3.1-5.3 7.5-5.3s6.9 1.8 7.5 5.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                placeholder="Enter full name"
+                autocomplete="name"
+                required
+              >
+            </label>
+
+            <!-- EMAIL -->
+            <label class="field">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
+                <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+              <input
+                id="signupEmail"
+                name="email"
+                type="email"
+                placeholder="Enter email address"
+                autocomplete="email"
+                required
+              >
+            </label>
+
+            <!-- PHONE -->
+            <label class="field">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7.1 3.8 9.5 7.7 7.8 9.5c1.1 2.3 2.9 4.1 5.2 5.2l1.8-1.7 3.9 2.4-.6 3.1c-.2.9-1 1.5-1.9 1.5C9.1 19.4 4.6 14.9 4 7.8c-.1-.9.6-1.7 1.5-1.9l1.6-.3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+              <input
+                id="signupPhone"
+                name="phone"
+                type="tel"
+                placeholder="Enter phone number"
+                autocomplete="tel"
+                inputmode="tel"
+                required
+              >
+            </label>
+
+            <!-- PASSWORD -->
+            <label class="field">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
+              </svg>
+
+              <input
+                id="signupPassword"
+                name="password"
+                type="password"
+                placeholder="Create password"
+                autocomplete="new-password"
+                required
+              >
+
+              <button class="password-toggle" type="button" data-toggle="signupPassword">
+                SHOW
+              </button>
+            </label>
+
+          </div>
+
+          <p class="notice" id="signupNotice" aria-live="polite"></p>
+
+          <button class="primary-btn" type="submit">
+            Create Account
+          </button>
+
+        </form>
+
+        <p class="switch-copy">
+          Already have an account?
+          <button class="switch-btn" type="button" id="showLogin">
+            <span>Login</span>
+          </button>
+        </p>
+
+      </div>
+
+      <!-- LOGIN -->
+      <div id="loginView" class="form-view hidden">
+
+        <p class="eyebrow">Welcome back</p>
+
+        <h1>Good to see<br>you again.</h1>
+
+        <p class="intro">
+          Log in to continue to your StatusVault account.
+        </p>
+
+        <form id="loginForm" class="form-card" autocomplete="on">
+
+          <div class="fields">
+
+            <!-- EMAIL / PHONE -->
+            <label class="field">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
+                <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+              <input
+                id="loginIdentity"
+                name="identity"
+                type="text"
+                placeholder="Email or phone number"
+                autocomplete="username"
+                required
+              >
+            </label>
+
+            <!-- PASSWORD -->
+            <label class="field">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
+              </svg>
+
+              <input
+                id="loginPassword"
+                name="password"
+                type="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+              >
+
+              <button class="password-toggle" type="button" data-toggle="loginPassword">
+                SHOW
+              </button>
+            </label>
+
+          </div>
+
+          <p class="notice" id="loginNotice" aria-live="polite"></p>
+
+          <button class="primary-btn" type="submit">
+            Login
+          </button>
+
+        </form>
+
+        <p class="switch-copy">
+          New to StatusVault?
+          <button class="switch-btn" type="button" id="showSignup">
+            <span>Create account</span>
+          </button>
+        </p>
+
+      </div>
+
+    </section>
+
+    <footer class="footer-note">
+      Secure access · StatusVault
+    </footer>
+
+  </main>
+
+  <script>
+    /*
+      STATUSVAULT SETTINGS
+
+      HELP_URL: External support page.
+      DASHBOARD_URL: Standalone dashboard file.
+      LOGIN_API_URL: Future backend login endpoint.
+    */
+
+    const HELP_URL = "#";
+    const DASHBOARD_URL = "dashboard.html";
+    const LOGIN_API_URL = "/api/auth/login";
+
+    document.getElementById("helpLink").href = HELP_URL;
+
+    const signupView = document.getElementById("signupView");
+    const loginView = document.getElementById("loginView");
+
+    // SWITCH BETWEEN SIGNUP AND LOGIN
+
+    function showView(view) {
+      const isLogin = view === "login";
+
+      signupView.classList.toggle("hidden", isLogin);
+      loginView.classList.toggle("hidden", !isLogin);
+
+      const activeView = isLogin ? loginView : signupView;
+
+      activeView.classList.remove("form-view");
+
+      void activeView.offsetWidth;
+
+      activeView.classList.add("form-view");
+
+      document.getElementById(
+        isLogin ? "loginIdentity" : "fullName"
+      ).focus({ preventScroll: true });
+    }
+
+    document.getElementById("showLogin").addEventListener("click", () => {
+      showView("login");
+    });
+
+    document.getElementById("showSignup").addEventListener("click", () => {
+      showView("signup");
+    });
+
+    // SHOW / HIDE PASSWORD
+
+    document.querySelectorAll("[data-toggle]").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const input = document.getElementById(button.dataset.toggle);
+
+        const visible = input.type === "text";
+
+        input.type = visible ? "password" : "text";
+
+        button.textContent = visible ? "SHOW" : "HIDE";
+
+        button.setAttribute(
+          "aria-label",
+          visible ? "Show password" : "Hide password"
+        );
+
+      });
+
+    });
+
+    // SIGNUP - FRONTEND ONLY
+
+    document.getElementById("signupForm").addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      const details = {
+
+        fullName: document.getElementById("fullName").value.trim(),
+
+        email: document.getElementById("signupEmail").value.trim(),
+
+        phone: document.getElementById("signupPhone").value.trim(),
+
+        password: document.getElementById("signupPassword").value,
+
+        createdAt: new Date().toISOString()
+
+      };
+
+      /*
+        No signup API request.
+        No backend signup validation.
+
+        Details are saved locally so the future activation
+        page can retrieve the registration information.
+      */
+
+      try {
+
+        localStorage.setItem(
+          "statusvault_pending_registration_v1",
+          JSON.stringify(details)
+        );
+
+        localStorage.setItem(
+          "statusvault_account_details_v1",
+          JSON.stringify({
+            fullName: details.fullName,
+            email: details.email,
+            phone: details.phone,
+            createdAt: details.createdAt
+          })
+        );
+
+        window.location.href = DASHBOARD_URL;
+
+      } catch (error) {
+
+        document.getElementById("signupNotice").textContent =
+          "Unable to save your details on this device. Please try again.";
+
+      }
+
+    });
+
+    // LOGIN - FUTURE BACKEND CONNECTION
+
+    document.getElementById("loginForm").addEventListener("submit", async event => {
+
+      event.preventDefault();
+
+      const notice = document.getElementById("loginNotice");
+
+      const button = event.currentTarget.querySelector(".primary-btn");
+
+      const payload = {
+
+        identity: document.getElementById("loginIdentity").value.trim(),
+
+        password: document.getElementById("loginPassword").value
+
+      };
+
+      notice.textContent = "";
+
+      button.disabled = true;
+
+      button.textContent = "Please wait…";
+
+      try {
+
+        /*
+          Backend connection placeholder.
+
+          Endpoint to be implemented later:
+          /api/auth/login
+        */
+
+        const response = await fetch(LOGIN_API_URL, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify(payload)
+
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(
+            result.message || "Login is not available yet."
+          );
+        }
+
+        if (result.token) {
+
+          localStorage.setItem(
+            "statusvault_session_token_v1",
+            result.token
+          );
+
+        }
+
+        window.location.href = result.redirect || DASHBOARD_URL;
+
+      } catch (error) {
+
+        notice.textContent =
+          error.message || "Unable to log in right now.";
+
+      } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Login";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
