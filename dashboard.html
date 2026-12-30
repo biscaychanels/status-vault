@@ -1,0 +1,1457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#E5E8EF">
+<title>StatusVault — Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --mustard:#FFB800;
+  --blue:#002583;
+  --surface:#E5E8EF;
+  --ink:#101828;
+  --muted:#667085;
+  --card:rgba(255,255,255,.88);
+  --line:rgba(16,24,40,.09);
+  --soft:#F0F2F8;
+}
+
+* {
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html {
+  min-height:100%;
+  background:var(--surface);
+  touch-action:pan-x pan-y;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding-bottom:125px;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 5%,rgba(255,184,0,.12),transparent 28rem),
+    radial-gradient(circle at 96% 40%,rgba(0,37,131,.09),transparent 30rem),
+    var(--surface);
+  font-family:"DM Sans","Manrope",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+body.dark {
+  --surface:#0B1222;
+  --ink:#F5F7FC;
+  --muted:#A8B2C6;
+  --card:rgba(21,31,52,.95);
+  --line:rgba(255,255,255,.09);
+  --soft:#1B2942;
+}
+
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+
+.page {
+  width:min(100%,560px);
+  margin:auto;
+  padding:21px 19px 30px;
+}
+
+/* HEADER */
+
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:19px;
+}
+
+.greeting {
+  margin:0;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:clamp(19px,5.8vw,25px);
+  font-weight:700;
+  letter-spacing:-1.7px;
+  line-height:1.35;
+}
+
+.tagline {
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:-.55px;
+}
+
+.menu-button {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--card);
+  color:var(--blue);
+  box-shadow:0 5px 15px rgba(0,37,131,.05);
+}
+
+body.dark .menu-button {color:white}
+
+.menu-button svg {
+  width:22px;
+  height:22px;
+}
+
+/* MAIN WALLET CONTAINER */
+
+.wallet-shell {
+  padding:9px;
+  border-radius:35px;
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 15px 38px rgba(20,42,94,.08);
+  animation:rise .65s ease both;
+}
+
+/* BLUE BALANCE PANEL */
+
+.balance-panel {
+  position:relative;
+  height:220px;
+  padding:17px 17px 35px;
+  overflow:hidden;
+  border-radius:27px;
+  color:#fff;
+  background:linear-gradient(115deg,#002583 0%,#092D86 65%,#073A9D 100%);
+  isolation:isolate;
+}
+
+.balance-panel::before {
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  top:-145px;
+  right:-85px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 22px rgba(255,255,255,.025),
+    0 0 0 45px rgba(255,255,255,.018);
+  z-index:-1;
+}
+
+.balance-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.balance-user {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:-.6px;
+}
+
+.user-avatar {
+  width:37px;
+  height:37px;
+  flex:0 0 37px;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,.8);
+  border-radius:50%;
+  background:#DCEAFF;
+}
+
+.user-avatar img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+
+.info-button {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:50%;
+  background:rgba(255,255,255,.06);
+  color:white;
+  font-size:18px;
+  font-weight:600;
+}
+
+.balance-heading {
+  width:max-content;
+  margin:13px auto 12px;
+  padding:7px 17px;
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:-.55px;
+}
+
+.balance-value {
+  margin:0;
+  text-align:center;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:clamp(27px,7.6vw,39px);
+  font-weight:600;
+  line-height:1.35;
+  letter-spacing:-2.3px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* COMMUNITY AVATARS */
+
+.community-avatars {
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  height:57px;
+  margin-top:-27px;
+}
+
+.community-avatar {
+  width:49px;
+  height:49px;
+  flex:0 0 49px;
+  overflow:hidden;
+  border:3px solid var(--card);
+  border-radius:50%;
+  background:#DCEAFF;
+  box-shadow:0 3px 9px rgba(16,24,40,.09);
+}
+
+.community-avatar img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.community-avatar:nth-child(1){background:#C8F0D6}
+.community-avatar:nth-child(2){background:#E9DFFF}
+.community-avatar:nth-child(3){background:#F9D9E3}
+.community-avatar:nth-child(4){background:#F3E1CF}
+.community-avatar:nth-child(5){background:#D5E8FF}
+
+/* TRANSACTION */
+
+.transaction-card {
+  margin:10px 6px 0;
+  padding:13px 12px;
+  border-radius:21px;
+  background:var(--soft);
+  border:1px solid rgba(255,255,255,.65);
+}
+
+.transaction-heading-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+.transaction-heading {
+  margin:0;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:-.55px;
+}
+
+.transaction-view {
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--blue);
+  text-decoration:underline;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+
+body.dark .transaction-view {color:#BBD0FF}
+
+.transaction-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.transaction-icon {
+  width:43px;
+  height:43px;
+  flex:0 0 43px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#E2EAFE;
+  color:var(--blue);
+}
+
+.transaction-icon svg {
+  width:23px;
+  height:23px;
+}
+
+.transaction-info {
+  flex:1;
+  min-width:0;
+}
+
+.transaction-title {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:-.8px;
+}
+
+.transaction-time {
+  margin-top:5px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:-.4px;
+}
+
+.transaction-amount {
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-1.1px;
+  white-space:nowrap;
+}
+
+/* WALLET ACTIONS */
+
+.wallet-actions {
+  display:grid;
+  grid-template-columns:53px 1fr 1fr;
+  gap:8px;
+  margin:18px 6px 5px;
+}
+
+.settings-button,
+.wallet-action {
+  min-width:0;
+  min-height:55px;
+  border:0;
+  border-radius:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.settings-button {
+  background:var(--soft);
+  color:var(--blue);
+}
+
+.settings-button svg {
+  width:23px;
+  height:23px;
+}
+
+.wallet-action {
+  background:var(--soft);
+  color:var(--blue);
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:-.8px;
+}
+
+.wallet-action.upgrade {
+  background:var(--mustard);
+  color:#09245E;
+}
+
+/* QUICK MENUS */
+
+.quick-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:20px;
+  padding:11px;
+  border-radius:25px;
+  background:linear-gradient(135deg,#002583,#061D5E);
+  box-shadow:0 11px 27px rgba(0,37,131,.12);
+}
+
+.quick-item {
+  min-height:91px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;
+  background:linear-gradient(145deg,#103B8C,#08245F);
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:-.65px;
+  transition:transform .2s ease;
+}
+
+.quick-item:active {transform:scale(.96)}
+
+.quick-item svg {
+  width:28px;
+  height:28px;
+}
+
+/* REFERRAL */
+
+.referral-card {
+  margin-top:19px;
+  padding:18px 15px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:25px;
+  background:var(--card);
+  box-shadow:0 10px 25px rgba(20,42,94,.05);
+  scroll-margin-top:20px;
+}
+
+.section-title {
+  margin:0;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:-1.1px;
+  line-height:1.5;
+}
+
+.section-description {
+  margin:7px 0 14px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.55;
+  letter-spacing:-.35px;
+}
+
+.referral-link-box {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:6px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--soft);
+}
+
+.referral-link {
+  flex:1;
+  min-width:0;
+  padding-left:5px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:-.35px;
+}
+
+body.dark .referral-link {color:#BBD0FF}
+
+.copy-button {
+  width:42px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:12px;
+  background:var(--mustard);
+  color:#09245E;
+}
+
+.copy-button svg {
+  width:21px;
+  height:21px;
+}
+
+.referral-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+
+.stat-card {
+  padding:13px 11px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--soft);
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:-.4px;
+}
+
+.stat-value {
+  margin-top:8px;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:-1.1px;
+}
+
+.stat-icon {
+  float:right;
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#E3EBFF;
+  color:var(--blue);
+}
+
+.stat-icon svg {width:17px;height:17px}
+
+/* MENU DRAWER */
+
+.drawer-overlay,
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:rgba(5,15,39,.55);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+
+.drawer-overlay.open,
+.modal-overlay.open {
+  opacity:1;
+  pointer-events:auto;
+}
+
+.drawer {
+  position:fixed;
+  z-index:45;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(86%,370px);
+  padding:calc(env(safe-area-inset-top) + 22px) 22px 30px;
+  background:var(--card);
+  border-radius:27px 0 0 27px;
+  box-shadow:-15px 0 45px rgba(0,0,0,.18);
+  transform:translateX(105%);
+  transition:transform .32s cubic-bezier(.2,.75,.25,1);
+}
+
+.drawer.open {transform:translateX(0)}
+
+.drawer-close {
+  float:right;
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:50%;
+  background:var(--soft);
+  color:var(--ink);
+  font-size:22px;
+}
+
+.drawer-profile {
+  clear:both;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:35px 0 21px;
+}
+
+.drawer-avatar {
+  width:51px;
+  height:51px;
+  flex:0 0 51px;
+  overflow:hidden;
+  border-radius:17px;
+  background:#DCE9FF;
+}
+
+.drawer-avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.drawer-name {
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:-.8px;
+}
+
+.package-pill {
+  padding:7px 9px;
+  border-radius:999px;
+  background:#FFF0C6;
+  color:#785300;
+  font-size:9px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.drawer-divider {
+  width:72%;
+  height:1px;
+  margin-bottom:17px;
+  background:var(--line);
+}
+
+.drawer-menu {
+  display:grid;
+  gap:5px;
+}
+
+.drawer-item {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:15px;
+  background:transparent;
+  color:var(--ink);
+  text-align:left;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+
+.drawer-item:active {background:var(--soft)}
+
+.drawer-item svg {
+  width:22px;
+  height:22px;
+  color:var(--blue);
+}
+
+.logout-button {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:35px;
+  padding:20px 5px;
+  border:0;
+  border-top:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+
+.logout-button svg {width:22px;height:22px}
+
+/* SUPPORT MODAL */
+
+.support-modal {
+  position:fixed;
+  z-index:50;
+  top:50%;
+  left:50%;
+  width:min(calc(100% - 34px),470px);
+  max-height:85svh;
+  overflow:auto;
+  padding:21px;
+  border-radius:25px;
+  background:var(--card);
+  box-shadow:0 25px 80px rgba(0,0,0,.25);
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-46%) scale(.97);
+  transition:.25s ease;
+}
+
+.support-modal.open {
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.modal-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+
+.modal-heading h2 {
+  margin:0;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-1px;
+}
+
+.modal-close {
+  width:36px;
+  height:36px;
+  border:0;
+  border-radius:50%;
+  background:var(--soft);
+  color:var(--ink);
+  font-size:21px;
+}
+
+.modal-description {
+  margin:0 0 17px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  letter-spacing:-.3px;
+}
+
+.support-form {display:grid;gap:11px}
+
+.support-form input,
+.support-form textarea,
+.support-form select {
+  width:100%;
+  min-height:49px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  outline:0;
+  background:var(--soft);
+  color:var(--ink);
+  font-size:15px;
+}
+
+.support-form textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.support-send {
+  min-height:51px;
+  border:0;
+  border-radius:15px;
+  background:var(--blue);
+  color:white;
+  font-family:"Unbounded","Manrope",sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:-.5px;
+}
+
+/* TOAST */
+
+.toast {
+  position:fixed;
+  z-index:70;
+  left:50%;
+  bottom:120px;
+  padding:11px 18px;
+  border-radius:999px;
+  background:#10234C;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,12px);
+  transition:.25s ease;
+}
+
+.toast.show {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* FOOTER */
+
+.footer-frame {
+  position:fixed;
+  z-index:30;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:105px;
+  border:0;
+  background:transparent;
+}
+
+/* ANIMATION */
+
+@keyframes rise {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* SMALL SCREENS */
+
+@media(max-width:380px) {
+  .page {
+    padding-left:15px;
+    padding-right:15px;
+  }
+
+  .wallet-shell {
+    padding:7px;
+    border-radius:30px;
+  }
+
+  .balance-panel {
+    height:207px;
+    padding-left:13px;
+    padding-right:13px;
+    border-radius:24px;
+  }
+
+  .balance-value {
+    font-size:clamp(26px,7.5vw,32px);
+    letter-spacing:-2px;
+  }
+
+  .community-avatars {
+    gap:4px;
+    margin-top:-25px;
+    height:52px;
+  }
+
+  .community-avatar {
+    width:44px;
+    height:44px;
+    flex-basis:44px;
+    border-width:2px;
+  }
+
+  .transaction-card {
+    margin-left:4px;
+    margin-right:4px;
+  }
+
+  .wallet-actions {
+    margin-left:4px;
+    margin-right:4px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<header class="header">
+  <div>
+    <h1 class="greeting" id="greeting">Hello, there</h1>
+    <p class="tagline">Work like your rent is due 💪🏽</p>
+  </div>
+
+  <button class="menu-button" id="openMenu" aria-label="Open menu">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M4 7h16M4 12h16M4 17h16"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round"/>
+    </svg>
+  </button>
+</header>
+
+<!-- WALLET -->
+
+<section class="wallet-shell">
+
+  <div class="balance-panel">
+
+    <div class="balance-top">
+      <div class="balance-user">
+        <span class="user-avatar" id="balanceAvatar">
+          <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=StatusVaultUser" alt="User avatar">
+        </span>
+        <span id="balanceName">Your Vault</span>
+      </div>
+
+      <button class="info-button" id="balanceInfo" aria-label="Balance information">i</button>
+    </div>
+
+    <div class="balance-heading">YOUR BALANCE</div>
+
+    <p class="balance-value" id="balanceAmount">₦0.00</p>
+
+  </div>
+
+  <!-- FIVE ILLUSTRATED COMMUNITY AVATARS -->
+
+  <div class="community-avatars">
+
+    <div class="community-avatar">
+      <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=VaultMember01&backgroundColor=b6e3f4" alt="Community member">
+    </div>
+
+    <div class="community-avatar">
+      <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=VaultMember02&backgroundColor=c0aede" alt="Community member">
+    </div>
+
+    <div class="community-avatar">
+      <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=VaultMember03&backgroundColor=ffd5dc" alt="Community member">
+    </div>
+
+    <div class="community-avatar">
+      <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=VaultMember04&backgroundColor=ffdfbf" alt="Community member">
+    </div>
+
+    <div class="community-avatar">
+      <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=VaultMember05&backgroundColor=d1e8ff" alt="Community member">
+    </div>
+
+  </div>
+
+  <!-- LATEST TRANSACTION -->
+
+  <div class="transaction-card">
+
+    <div class="transaction-heading-row">
+      <div class="transaction-heading">Latest activity</div>
+
+      <button class="transaction-view" id="viewTransactions">
+        View all
+      </button>
+    </div>
+
+    <div class="transaction-row">
+
+      <div class="transaction-icon" id="transactionIcon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.5 19 7v5.2c0 4.1-2.8 6.9-7 8.3-4.2-1.4-7-4.2-7-8.3V7l7-3.5Z"
+            stroke="currentColor" stroke-width="1.8"/>
+          <path d="m8.5 12 2.2 2.2 4.8-5"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="transaction-info">
+        <div class="transaction-title" id="transactionTitle">
+          Welcome to StatusVault
+        </div>
+        <div class="transaction-time" id="transactionTime">
+          Your account is ready
+        </div>
+      </div>
+
+      <div class="transaction-amount" id="transactionAmount">
+        ₦0.00
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM WALLET BUTTONS -->
+
+  <div class="wallet-actions">
+
+    <button class="settings-button" id="settingsButton" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.7 7.7 0 0 1-1.8 1l-.3 1.5h-3l-.3-1.5a7.7 7.7 0 0 1-1.8-1l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-2.1l-1.1-.9L7 7.9l1.4.5a7.7 7.7 0 0 1 1.8-1l.3-1.5h3l.3 1.5a7.7 7.7 0 0 1 1.8 1l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 2.1Z"
+          stroke="currentColor" stroke-width="1.5"
+          stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="wallet-action" id="withdrawButton">Withdraw</button>
+
+    <button class="wallet-action upgrade" id="upgradeButton">Upgrade</button>
+
+  </div>
+
+</section>
+
+<!-- QUICK MENUS -->
+
+<section class="quick-grid">
+
+  <button class="quick-item" id="vaultButton">
+    <svg viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="5" width="18" height="15" rx="4"
+        stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12.5" r="3.5"
+        stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 9v2M12 14v2"
+        stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round"/>
+    </svg>
+    Vault
+  </button>
+
+  <button class="quick-item" id="promoteButton">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="m3 11 17-7v16L3 13v-2Z"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linejoin="round"/>
+      <path d="m7 14 2 6h4l-2-4M20 9l2-2M20 15l2 2"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round"/>
+    </svg>
+    Promote
+  </button>
+
+  <button class="quick-item" id="supportButton">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v4h4v-4H4ZM20 13h1v4h-4v-4h3ZM17 18c-.8 1.7-2.5 2.5-5 2.5"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 20.5h2" stroke="#FFB800"
+        stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    Support
+  </button>
+
+</section>
+
+<!-- REFERRAL -->
+
+<section class="referral-card" id="referralSection">
+
+  <h2 class="section-title">Referral Rewards</h2>
+
+  <p class="section-description">
+    Invite people to the platform and earn additional rewards through referrals.
+  </p>
+
+  <div class="referral-link-box">
+    <div class="referral-link" id="referralLink">Loading referral link...</div>
+
+    <button class="copy-button" id="copyReferral" aria-label="Copy referral link">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="8" y="8" width="12" height="12" rx="2"
+          stroke="currentColor" stroke-width="1.9"/>
+        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+          stroke="currentColor" stroke-width="1.9"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="referral-stats">
+
+    <div class="stat-card">
+      <span class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M3 19c.4-3 2.4-4.5 6-4.5s5.6 1.5 6 4.5M17 5.5a3 3 0 0 1 0 5.8M18 15c2 .5 3 1.8 3 4"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="stat-label">Total Referred Users</div>
+      <div class="stat-value">0</div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="6" width="18" height="13" rx="3"
+            stroke="currentColor" stroke-width="1.8"/>
+          <path d="M3 10h18M7 15h3"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="stat-label">Referral Earnings</div>
+      <div class="stat-value">₦0</div>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">Copied successfully</div>
+
+<!-- MENU DRAWER -->
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<aside class="drawer" id="drawer">
+
+  <button class="drawer-close" id="closeMenu">×</button>
+
+  <div class="drawer-profile">
+    <div class="drawer-avatar" id="drawerAvatar">
+      <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=StatusVaultUser" alt="Profile avatar">
+    </div>
+    <div class="drawer-name" id="drawerName">Your name</div>
+    <span class="package-pill" id="packagePill">Starter Vault</span>
+  </div>
+
+  <div class="drawer-divider"></div>
+
+  <nav class="drawer-menu">
+
+    <button class="drawer-item" id="drawerUpgrade">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linejoin="round"/>
+      </svg>
+      Upgrade
+    </button>
+
+    <button class="drawer-item" id="drawerWithdraw">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="5" width="18" height="14" rx="3"
+          stroke="currentColor" stroke-width="1.8"/>
+        <path d="M3 10h18M15 14h2"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round"/>
+      </svg>
+      Withdraw
+    </button>
+
+    <button class="drawer-item" id="drawerEarn">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 3v18M17 7.5c0-1.7-2-3-5-3s-5 1.3-5 3 2 2.5 5 3 5 1.3 5 3-2 3-5 3-5-1.3-5-3"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round"/>
+      </svg>
+      Earn
+    </button>
+
+    <button class="drawer-item" id="drawerProfile">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M4 21c.7-4.2 3.3-6.3 8-6.3s7.3 2.1 8 6.3"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round"/>
+      </svg>
+      Profile
+    </button>
+
+  </nav>
+
+  <button class="logout-button" id="logoutButton">
+    <span>Logout</span>
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+</aside>
+
+<!-- SUPPORT MODAL -->
+
+<div class="modal-overlay" id="modalOverlay"></div>
+
+<section class="support-modal" id="supportModal">
+
+  <div class="modal-heading">
+    <h2>Contact Support</h2>
+    <button class="modal-close" id="closeSupport">×</button>
+  </div>
+
+  <p class="modal-description">
+    Send a message to the StatusVault support team.
+  </p>
+
+  <form class="support-form" id="supportForm">
+
+    <input id="supportName" type="text" placeholder="Your name" required>
+
+    <input id="supportEmail" type="email" placeholder="Email address" required>
+
+    <select id="supportPackage">
+      <option value="Starter Vault">Starter Vault</option>
+      <option value="Expert Vault">Expert Vault</option>
+    </select>
+
+    <textarea id="supportMessage" placeholder="How can we help you?" required></textarea>
+
+    <button class="support-send" type="submit">Send Message</button>
+
+  </form>
+
+</section>
+
+<!-- SHARED FOOTER -->
+
+<iframe
+  class="footer-frame"
+  title="StatusVault navigation"
+  src="footer.html?active=home">
+</iframe>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function readStorage(key, fallback = null) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/* ACCOUNT AND ACTIVATION */
+
+const account = readStorage(
+  "statusvault_account_details_v1",
+  readStorage("statusvault_pending_registration_v1", {})
+) || {};
+
+const activation = readStorage("statusvault_activation_v1", {});
+
+if (!activation.active) {
+  window.location.replace("vault.html");
+}
+
+/* USER DETAILS */
+
+const fullName = (account.fullName || "there").trim();
+const firstName = fullName.split(/\s+/)[0];
+
+$("greeting").textContent = `Hello, ${firstName}`;
+$("balanceName").textContent = firstName;
+$("drawerName").textContent = account.fullName || "Your name";
+$("packagePill").textContent = activation.packageName || "Starter Vault";
+
+$("supportName").value = account.fullName || "";
+$("supportEmail").value = account.email || "";
+$("supportPackage").value = activation.packageName || "Starter Vault";
+
+/* REFERRAL LINK */
+
+const username = fullName
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "")
+  .slice(0, 24) || "statusvault-user";
+
+const referralURL =
+  `${location.origin}/?ref=${encodeURIComponent(username)}`;
+
+$("referralLink").textContent = referralURL;
+
+/* COPY REFERRAL */
+
+function showToast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  setTimeout(() => {
+    $("toast").classList.remove("show");
+  }, 2100);
+}
+
+$("copyReferral").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(referralURL);
+  } catch {
+    const input = document.createElement("textarea");
+    input.value = referralURL;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+  }
+
+  showToast("Referral link copied");
+});
+
+/* MENU DRAWER */
+
+function openDrawer() {
+  $("drawer").classList.add("open");
+  $("drawerOverlay").classList.add("open");
+}
+
+function closeDrawer() {
+  $("drawer").classList.remove("open");
+  $("drawerOverlay").classList.remove("open");
+}
+
+$("openMenu").onclick = openDrawer;
+$("closeMenu").onclick = closeDrawer;
+$("drawerOverlay").onclick = closeDrawer;
+
+/* SUPPORT MODAL */
+
+function openSupport() {
+  $("supportModal").classList.add("open");
+  $("modalOverlay").classList.add("open");
+}
+
+function closeSupport() {
+  $("supportModal").classList.remove("open");
+  $("modalOverlay").classList.remove("open");
+}
+
+$("supportButton").onclick = openSupport;
+$("closeSupport").onclick = closeSupport;
+$("modalOverlay").onclick = closeSupport;
+
+/* SUPPORT TELEGRAM */
+
+const SUPPORT_TELEGRAM_URL = "https://t.me/YourSupportUsername";
+
+$("supportForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const message = [
+    "StatusVault Support Request",
+    `Name: ${$("supportName").value}`,
+    `Email: ${$("supportEmail").value}`,
+    `Package: ${$("supportPackage").value}`,
+    `Message: ${$("supportMessage").value}`
+  ].join("\n");
+
+  window.open(
+    `${SUPPORT_TELEGRAM_URL}?text=${encodeURIComponent(message)}`,
+    "_blank",
+    "noopener"
+  );
+
+  closeSupport();
+});
+
+/* NAVIGATION */
+
+function upgrade() {
+  location.href = "vault.html";
+}
+
+function withdraw() {
+  location.href = "cashout.html";
+}
+
+function profile() {
+  location.href = "profile.html";
+}
+
+$("upgradeButton").onclick = upgrade;
+$("drawerUpgrade").onclick = upgrade;
+
+$("withdrawButton").onclick = withdraw;
+$("drawerWithdraw").onclick = withdraw;
+
+$("settingsButton").onclick = profile;
+$("drawerProfile").onclick = profile;
+
+$("vaultButton").onclick = () => {
+  location.href = "status.html";
+};
+
+$("drawerEarn").onclick = () => {
+  location.href = "status.html";
+};
+
+$("promoteButton").onclick = () => {
+  $("referralSection").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+};
+
+$("viewTransactions").onclick = () => {
+  location.href = "transactions.html";
+};
+
+/* BALANCE INFO */
+
+$("balanceInfo").onclick = () => {
+  showToast("Your StatusVault wallet balance");
+};
+
+/* LOGOUT */
+
+$("logoutButton").onclick = () => {
+  localStorage.removeItem("statusvault_activation_v1");
+  localStorage.removeItem("statusvault_session_token_v1");
+  location.href = "index.html";
+};
+
+/* SHARED THEME */
+
+function applyTheme() {
+  document.body.classList.toggle(
+    "dark",
+    localStorage.getItem("statusvault_theme_v1") === "dark"
+  );
+}
+
+applyTheme();
+
+window.addEventListener("storage", event => {
+  if (event.key === "statusvault_theme_v1") {
+    applyTheme();
+  }
+});
+
+window.addEventListener("message", event => {
+
+  if (event.data?.type === "sv-theme") {
+    applyTheme();
+  }
+
+  if (event.data?.type === "sv-nav") {
+
+    const target = event.data.target;
+
+    if (target === "home") location.href = "dashboard.html";
+    if (target === "status") location.href = "status.html";
+    if (target === "cashout") location.href = "cashout.html";
+    if (target === "profile") location.href = "profile.html";
+
+  }
+
+});
+</script>
+
+</body>
+</html>
