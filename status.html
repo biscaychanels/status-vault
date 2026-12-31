@@ -148,6 +148,7 @@ const BALANCE_KEY="statusvault_wallet_balance_v1";
 const HISTORY_KEY="statusvault_transaction_history_v1";
 const VIEW_KEY="statusvault_status_views_v1";
 const UPLOAD_KEY="statusvault_own_status_v1";
+const FEED_KEY="statusvault_brand_feed_v1";
 
 function read(k,f=null){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 const activation=read("statusvault_activation_v1",{});
@@ -216,46 +217,95 @@ localStorage.setItem(HISTORY_KEY,JSON.stringify(h.slice(0,300)));
 window.dispatchEvent(new CustomEvent("statusvault:balance-updated",{detail:{balance:amount,amount:REWARD}}));
 }
 
-function dailyPick(arr,seed){
-if(!arr.length)return null;
-let n=0;
-for(const c of seed)n=(n*31+c.charCodeAt(0))>>>0;
-return arr[n%arr.length];
+/* Stable daily selection: same result throughout the day, new selection on a new day. */
+function hashSeed(value){
+let hash=2166136261;
+for(const char of String(value)){
+hash^=char.charCodeAt(0);
+hash=Math.imul(hash,16777619);
+}
+return hash>>>0;
 }
 
-async function fetchBrand(brand){
+function dailyPick(arr,seed){
+if(!arr.length)return null;
+return arr[hashSeed(seed)%arr.length];
+}
+
+function previousFeed(){
+const saved=read(FEED_KEY,null);
+return saved&&Array.isArray(saved.items)?saved:null;
+}
+
+async function fetchBrand(brand,previousItem){
 const q=encodeURIComponent(brand.query+" filetype:bitmap");
-const url=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
+const url=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
 
 try{
 const r=await fetch(url,{cache:"no-store"});
 if(!r.ok)throw Error("Fetch failed");
 
 const data=await r.json();
-const pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.thumburl);
-const day=Number(today().replaceAll("-",""));
-const chosen=dailyPick(pages,brand.id+day);
+const pages=Object.values(data.query?.pages||{})
+.filter(p=>p.imageinfo?.[0]?.thumburl)
+.filter(p=>String(p.imageinfo[0].mime||"").startsWith("image/"));
 
+if(!pages.length)return null;
+
+/* Avoid the previous day's image when another result is available. */
+let candidates=pages;
+if(previousItem?.pageid){
+const different=pages.filter(p=>String(p.pageid)!==String(previousItem.pageid));
+if(different.length)candidates=different;
+}
+
+const chosen=dailyPick(candidates,brand.id+"-"+today());
 if(!chosen)return null;
 
 const info=chosen.imageinfo[0];
-const video=String(info.mime||"").startsWith("video/");
 
 return{
 id:brand.id+"-"+today(),
 brand:brand.brand,
+domain:brand.domain,
+pageid:String(chosen.pageid),
+title:chosen.title||"",
 logo:`https://www.google.com/s2/favicons?domain=${brand.domain}&sz=128`,
-media:video?(info.thumburl||info.url):info.thumburl,
-type:video?"video":"image",
-caption:brand.brand+" — today's update"
+media:info.thumburl,
+type:"image",
+caption:brand.brand+" — brand status"
 };
-}catch(e){return null}
+}catch(e){
+return null;
+}
 }
 
 async function loadFeed(){
 $("statusCount").textContent="Fetching today's statuses...";
-const results=await Promise.all(brands.map(fetchBrand));
+
+const date=today();
+const saved=previousFeed();
+
+/* Reuse today's selected feed on refresh, so a viewed story stays the same. */
+if(saved?.date===date&&saved.items.length){
+feed=saved.items;
+renderFeed();
+return;
+}
+
+/* Fetch a fresh selection when the Lagos date changes. */
+const previousItems=saved?.items||[];
+const results=await Promise.all(brands.map(brand=>{
+const previous=previousItems.find(item=>item.brand===brand.brand);
+return fetchBrand(brand,previous);
+}));
+
 feed=results.filter(Boolean).slice(0,DAILY_LIMIT);
+
+if(feed.length){
+localStorage.setItem(FEED_KEY,JSON.stringify({date,items:feed}));
+}
+
 renderFeed();
 
 if(!feed.length){
@@ -302,19 +352,8 @@ $("viewerBrand").textContent=item.brand;
 
 $("viewerMediaWrap").querySelectorAll(".viewer-media,.viewer-caption").forEach(x=>x.remove());
 
-let media;
-if(item.type==="video"){
-media=document.createElement("video");
+const media=document.createElement("img");
 media.src=item.media;
-media.autoplay=true;
-media.muted=true;
-media.playsInline=true;
-media.controls=true;
-}else{
-media=document.createElement("img");
-media.src=item.media;
-}
-
 media.className="viewer-media";
 $("viewerMediaWrap").appendChild(media);
 
@@ -546,7 +585,7 @@ if(e.data?.type==="sv-nav")handleFooterNavigation(e.data.target);
 
 $("menuButton").onclick=()=>toast("StatusVault");
 
-/* Initialize daily records and fetch fresh brand statuses */
+/* Initialize daily records and feed */
 views();
 uploads();
 renderOwn();
