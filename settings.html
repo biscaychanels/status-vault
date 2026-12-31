@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#E5E8EF">
+<title>StatusVault — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#002583;--mustard:#FFB800;--surface:#E5E8EF;--ink:#101828;--muted:#667085;--card:#fff;--soft:#F0F2F8;--line:rgba(16,24,40,.09);--danger:#FF493F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--surface)}
+body{margin:0;min-height:100vh;padding-bottom:115px;color:var(--ink);background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.1),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,37,131,.07),transparent 30rem),var(--surface);font-family:Poppins,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.5px;-webkit-font-smoothing:antialiased}
+body.dark{--surface:#1D1D1F;--ink:#F5F5F7;--muted:#AAAAAA;--card:#29292C;--soft:#323236;--line:#3A3A3E;background:#1D1D1F}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.page{width:min(100%,600px);margin:auto;padding:23px 20px 30px}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}
+.header-left{display:flex;align-items:center;gap:12px}
+.back-button,.icon-button{width:41px;height:41px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--blue)}
+body.dark .back-button,body.dark .icon-button{color:#7DB7FF}
+.back-button svg,.icon-button svg{width:20px;height:20px}
+.header-title{margin:0;font-size:25px;font-weight:800;letter-spacing:-1.3px}
+.header-actions{display:flex;gap:9px}
+.profile-row{display:flex;align-items:center;gap:13px;margin-bottom:23px}
+.profile-avatar{width:72px;height:72px;flex:0 0 72px;overflow:hidden;border:2px solid rgba(255,184,0,.55);border-radius:50%;background:#E6E9F5}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-info{flex:1;min-width:0}
+.profile-name{margin:0;font-size:18px;font-weight:750;letter-spacing:-.8px;overflow-wrap:anywhere}
+.profile-subtitle{margin:4px 0 0;color:var(--muted);font-size:12px}
+.package-name{max-width:125px;padding:8px 11px;border-radius:999px;background:rgba(255,184,0,.17);color:#8A6200;font-size:10px;font-weight:750;text-align:center}
+body.dark .package-name{color:#FFCF56}
+.chevron{width:9px;height:9px;flex:none;border-top:3px solid var(--blue);border-right:3px solid var(--blue);transform:rotate(45deg)}
+body.dark .chevron{border-color:#7DB7FF}
+.upgrade-button{width:100%;min-height:55px;margin:0 0 25px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;box-shadow:0 7px 17px rgba(0,37,131,.12)}
+body.dark .upgrade-button{background:#1748A2}
+.menu-list{display:grid;gap:11px}
+.menu-item{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 19px;border:1px solid rgba(255,255,255,.8);border-radius:21px;background:var(--card);color:var(--ink);text-align:left;box-shadow:0 4px 14px rgba(20,42,94,.025)}
+body.dark .menu-item{border-color:var(--line);box-shadow:none}
+.menu-item span{font-size:14px;font-weight:600;letter-spacing:-.4px}
+.menu-item:active{transform:scale(.99)}
+.menu-item.signout{justify-content:flex-start;gap:13px;color:var(--danger)}
+.menu-item.signout svg{width:24px;height:24px;flex:none}
+.subpage{display:none}
+.subpage.active{display:block;animation:appear .23s ease}
+.panel-card{padding:19px;border:1px solid var(--line);border-radius:23px;background:var(--card);box-shadow:0 6px 20px rgba(20,42,94,.035)}
+.panel-heading{margin:0 0 5px;font-size:19px;font-weight:750;letter-spacing:-.8px}
+.panel-description{margin:0 0 19px;color:var(--muted);font-size:12px;line-height:1.65}
+.form-group{display:grid;gap:7px;margin-bottom:14px}
+.form-group label{font-size:11px;font-weight:650;color:var(--muted)}
+.form-control{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:14px;outline:0;background:var(--soft);color:var(--ink);font-size:16px;letter-spacing:-.3px}
+.form-control:focus{border-color:rgba(0,37,131,.5);box-shadow:0 0 0 3px rgba(0,37,131,.07)}
+.form-control::placeholder{color:var(--muted);font-size:13px}
+select.form-control{font-size:14px}
+.primary-button{width:100%;min-height:50px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:700}
+body.dark .primary-button{background:#007AFF}
+.secondary-button{min-height:43px;padding:0 17px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font-size:11px;font-weight:700}
+.saved-account{display:flex;align-items:center;gap:11px;padding:13px;margin-bottom:16px;border:1px solid var(--line);border-radius:17px;background:var(--soft)}
+.saved-logo{width:39px;height:39px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#fff}
+.saved-logo img{width:27px;height:27px;object-fit:contain}
+.saved-info{flex:1;min-width:0}
+.saved-bank-name{font-size:12px;font-weight:750}
+.saved-bank-detail{margin-top:4px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.saved-account .secondary-button{padding:0 12px}
+.bank-preview{display:flex;align-items:center;gap:9px;margin-top:9px;color:var(--muted);font-size:11px}
+.bank-preview img{width:25px;height:25px;object-fit:contain;border-radius:6px;background:white}
+.security-email{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.demo-note{margin:0 0 15px;color:var(--muted);font-size:11px;line-height:1.6}
+.terms-content{color:var(--muted);font-size:12px;line-height:1.85}
+.terms-content h3{margin:18px 0 5px;color:var(--ink);font-size:13px}
+.terms-content p{margin:0 0 10px}
+.modal-backdrop{position:fixed;z-index:80;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,15,39,.6)}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,440px);max-height:85svh;overflow:auto;padding:21px;border:1px solid var(--line);border-radius:25px;background:var(--card);color:var(--ink)}
+.modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.modal-top h2{margin:0;font-size:17px;font-weight:750}
+.modal-close{width:35px;height:35px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:22px}
+.modal-description{margin:0 0 16px;color:var(--muted);font-size:12px;line-height:1.6}
+.support-form{display:grid;gap:10px}
+.support-form input,.support-form textarea,.support-form select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;outline:0;background:var(--soft);color:var(--ink);font-size:16px}
+.support-form textarea{min-height:100px;resize:vertical}
+.support-form input::placeholder,.support-form textarea::placeholder{font-size:13px;color:var(--muted)}
+.toast{position:fixed;z-index:100;left:50%;bottom:115px;transform:translate(-50%,12px);padding:11px 17px;border-radius:999px;background:#10234C;color:white;font-size:12px;font-weight:650;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer-frame{position:fixed;z-index:30;left:0;bottom:0;width:100%;height:105px;border:0;background:transparent}
+.hidden{display:none!important}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:380px){.page{padding-left:16px;padding-right:16px}.profile-avatar{width:65px;height:65px;flex-basis:65px}.profile-name{font-size:16px}.menu-item{min-height:59px;padding:0 16px;border-radius:19px}.menu-item span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="header">
+<div class="header-left">
+<button class="back-button hidden" id="backButton" aria-label="Back">
+<svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<h1 class="header-title" id="headerTitle">Settings</h1>
+</div>
+<div class="header-actions">
+<button class="icon-button" id="supportTop" aria-label="Support">
+<svg viewBox="0 0 24 24" fill="none"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H3v4h4v-4H4ZM20 13h1v4h-4v-4h3ZM17 18c-.8 1.7-2.5 2.5-5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button class="icon-button" id="themeButton" aria-label="Toggle theme">
+<svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20V2Z" fill="currentColor"/><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.5"/></svg>
+</button>
+</div>
+</header>
+
+<div id="mainPage">
+<section class="profile-row">
+<div class="profile-avatar"><img id="profileAvatar" alt="Profile avatar"></div>
+<div class="profile-info">
+<h2 class="profile-name" id="profileName">Your Profile</h2>
+<p class="profile-subtitle">Profile Information</p>
+</div>
+<div class="package-name" id="packageName">Starter Vault</div>
+<span class="chevron"></span>
+</section>
+
+<button class="upgrade-button hidden" id="upgradeButton">Upgrade Account</button>
+
+<nav class="menu-list">
+<button class="menu-item" data-page="bank"><span>Bank Account</span><i class="chevron"></i></button>
+<button class="menu-item" data-page="security"><span>Security</span><i class="chevron"></i></button>
+<button class="menu-item" id="supportButton"><span>Support</span><i class="chevron"></i></button>
+<button class="menu-item" data-page="terms"><span>Terms &amp; Conditions</span><i class="chevron"></i></button>
+<button class="menu-item signout" id="signOutButton">
+<svg viewBox="0 0 24 24" fill="none"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Sign Out</span>
+</button>
+</nav>
+</div>
+
+<section class="subpage" id="bankPage">
+<div class="panel-card">
+<h2 class="panel-heading">Bank Account</h2>
+<p class="panel-description">Add or update your bank account details.</p>
+
+<div class="saved-account hidden" id="savedAccount">
+<div class="saved-logo"><img id="savedBankLogo" alt="Bank logo"></div>
+<div class="saved-info">
+<div class="saved-bank-name" id="savedBankName"></div>
+<div class="saved-bank-detail" id="savedBankDetail"></div>
+</div>
+<button class="secondary-button" id="editBank">Edit</button>
+</div>
+
+<div id="bankForm">
+<div class="form-group">
+<label for="accountName">Account name</label>
+<input class="form-control" id="accountName" placeholder="Enter account name" autocomplete="name">
+</div>
+<div class="form-group">
+<label for="accountNumber">Account number</label>
+<input class="form-control" id="accountNumber" type="text" inputmode="numeric" maxlength="10" placeholder="10-digit account number" autocomplete="off">
+</div>
+<div class="form-group">
+<label for="bankSelect">Select bank</label>
+<select class="form-control" id="bankSelect"><option value="">Choose your bank</option></select>
+<div class="bank-preview hidden" id="bankPreview"><img id="bankPreviewLogo" alt=""><span id="bankPreviewName"></span></div>
+</div>
+<button class="primary-button" id="saveBank">Save Bank Account</button>
+</div>
+</div>
+</section>
+
+<section class="subpage" id="securityPage">
+<div class="panel-card">
+<h2 class="panel-heading">Security</h2>
+<p class="panel-description">Your registered account information and password settings.</p>
+<div class="form-group">
+<label>Registered email address</label>
+<div class="security-email" id="securityEmail">Not available</div>
+</div>
+<p class="demo-note">Password change is currently a demo feature. It will not change your actual login password.</p>
+<div class="form-group">
+<label for="newPassword">New password</label>
+<input class="form-control" id="newPassword" type="password" placeholder="Enter new password" autocomplete="new-password">
+</div>
+<div class="form-group">
+<label for="confirmPassword">Confirm new password</label>
+<input class="form-control" id="confirmPassword" type="password" placeholder="Confirm new password" autocomplete="new-password">
+</div>
+<button class="primary-button" id="changePassword">Change Password</button>
+</div>
+</section>
+
+<section class="subpage" id="termsPage">
+<div class="panel-card">
+<h2 class="panel-heading">Terms &amp; Conditions</h2>
+<p class="panel-description">Please read these terms before using StatusVault.</p>
+<div class="terms-content">
+<p><strong>Last updated: December 31, 2026</strong></p>
+<p>By accessing or using StatusVault, you agree to these Terms and Conditions. If you do not agree, please discontinue use of the platform.</p>
+<h3>1. Account registration</h3>
+<p>You are responsible for providing accurate information when registering and for keeping your account details confidential. You must not impersonate another person or provide information that you know to be false.</p>
+<h3>2. Account security</h3>
+<p>You are responsible for activity carried out through your account. Notify the StatusVault support team if you suspect unauthorised access. Do not share your password or session details with anyone.</p>
+<h3>3. Packages and payments</h3>
+<p>Package features, prices and eligibility are displayed during the purchase process. Review the package and payment amount before proceeding. Any upgrade is subject to payment processing and confirmation on the platform.</p>
+<h3>4. Status activities and rewards</h3>
+<p>Where rewards are offered, eligibility, viewing limits and reward amounts are subject to the rules displayed within the relevant feature. Rewards must not be obtained through automated activity, manipulation or other abusive conduct.</p>
+<h3>5. Bank information</h3>
+<p>You are responsible for ensuring that the bank details you provide are accurate and belong to the intended account holder. StatusVault should not be held responsible for losses caused by incorrect details supplied by you.</p>
+<h3>6. Acceptable use</h3>
+<p>You must not misuse the platform, interfere with its operation, attempt unauthorised access, submit harmful content or use the service for unlawful activities.</p>
+<h3>7. Availability and changes</h3>
+<p>Features may be updated, suspended or discontinued as the platform develops. We may amend these terms when necessary. Continued use after changes take effect means you accept the updated terms.</p>
+<h3>8. Limitation of responsibility</h3>
+<p>StatusVault is provided subject to applicable law. We do not guarantee uninterrupted availability or that every feature will always be error-free. Nothing in these terms excludes rights or responsibilities that cannot legally be excluded.</p>
+<h3>9. Support and contact</h3>
+<p>For questions, concerns or assistance, contact the StatusVault support team using the Support section of the platform.</p>
+<h3>10. Agreement</h3>
+<p>By continuing to use StatusVault, you acknowledge that you have read and understood these Terms and Conditions.</p>
+</div>
+</div>
+</section>
+</main>
+
+<div class="modal-backdrop" id="supportModal">
+<div class="modal">
+<div class="modal-top"><h2>Contact Support</h2><button class="modal-close" id="closeSupport">×</button></div>
+<p class="modal-description">Send a message to the StatusVault support team.</p>
+<form class="support-form" id="supportForm">
+<input id="supportName" placeholder="Your name" required>
+<input id="supportEmail" type="email" placeholder="Email address" required>
+<select id="supportPackage"><option value="Starter Vault">Starter Vault</option><option value="Expert Vault">Expert Vault</option></select>
+<textarea id="supportMessage" placeholder="How can we help you?" required></textarea>
+<button class="primary-button" type="submit">Send Message</button>
+</form>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<iframe class="footer-frame" title="StatusVault navigation" src="footer.html?active=settings"></iframe>
+
+<script>
+const $=id=>document.getElementById(id);
+const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const account=read("statusvault_account_details_v1",read("statusvault_pending_registration_v1",{}))||{};
+const activation=read("statusvault_activation_v1",{});
+const packageName=activation.packageName||activation.package||"Starter Vault";
+const isStarter=String(packageName).toLowerCase().includes("starter");
+
+$("profileName").textContent=account.fullName||"Your Profile";
+const avatarSeed=encodeURIComponent(account.fullName||account.email||"StatusVaultUser");
+$("profileAvatar").src=`https://api.dicebear.com/9.x/avataaars/svg?seed=${avatarSeed}&backgroundColor=b6e3f4,c0aede,d1e8ff,ffd5dc`;
+$("packageName").textContent=packageName;
+$("securityEmail").textContent=account.email||"Email address unavailable";
+$("supportName").value=account.fullName||"";
+$("supportEmail").value=account.email||"";
+$("supportPackage").value=String(packageName).toLowerCase().includes("expert")?"Expert Vault":"Starter Vault";
+
+if(isStarter)$("upgradeButton").classList.remove("hidden");
+
+function toast(message){
+$("toast").textContent=message;
+$("toast").classList.add("show");
+setTimeout(()=>$("toast").classList.remove("show"),2200);
+}
+
+/* SEPARATE SETTINGS PAGES */
+const pages={
+bank:{element:"bankPage",title:"Bank Account"},
+security:{element:"securityPage",title:"Security"},
+terms:{element:"termsPage",title:"Terms & Conditions"}
+};
+function openPage(name,replace=false){
+const page=pages[name];
+if(!page)return;
+$("mainPage").classList.add("hidden");
+Object.values(pages).forEach(p=>$(p.element).classList.remove("active"));
+$(page.element).classList.add("active");
+$("headerTitle").textContent=page.title;
+$("backButton").classList.remove("hidden");
+const url=new URL(location.href);
+url.searchParams.set("page",name);
+if(replace)history.replaceState({page:name},"",url);
+else history.pushState({page:name},"",url);
+window.scrollTo(0,0);
+}
+function showMain(replace=false){
+Object.values(pages).forEach(p=>$(p.element).classList.remove("active"));
+$("mainPage").classList.remove("hidden");
+$("headerTitle").textContent="Settings";
+$("backButton").classList.add("hidden");
+const url=new URL(location.href);
+url.searchParams.delete("page");
+if(replace)history.replaceState({page:"main"},"",url);
+else history.pushState({page:"main"},"",url);
+window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-page]").forEach(button=>{
+button.onclick=()=>openPage(button.dataset.page);
+});
+$("backButton").onclick=()=>showMain();
+window.addEventListener("popstate",()=>{
+const page=new URLSearchParams(location.search).get("page");
+if(page&&pages[page])openPage(page,true);
+else showMain(true);
+});
+const initialPage=new URLSearchParams(location.search).get("page");
+if(initialPage&&pages[initialPage])openPage(initialPage,true);
+
+/* BANK LIST AND LOGOS */
+const banks=[
+["Access Bank","accessbankplc.com"],
+["Citibank Nigeria","citibank.com"],
+["Ecobank Nigeria","ecobank.com"],
+["Fidelity Bank","fidelitybank.ng"],
+["First Bank of Nigeria","firstbanknigeria.com"],
+["First City Monument Bank (FCMB)","fcmb.com"],
+["Globus Bank","globusbank.com"],
+["Guaranty Trust Bank (GTBank)","gtbank.com"],
+["Keystone Bank","keystonebankng.com"],
+["Moniepoint MFB","moniepoint.com"],
+["OPay","opayweb.com"],
+["Palmpay","palmpay.com"],
+["Polaris Bank","polarisbanklimited.com"],
+["PremiumTrust Bank","premiumtrustbank.com"],
+["Providus Bank","providusbank.com"],
+["Stanbic IBTC Bank","stanbicibtcbank.com"],
+["Standard Chartered Bank","sc.com/ng"],
+["Sterling Bank","sterling.ng"],
+["SunTrust Bank","suntrustng.com"],
+["TajBank","tajbank.com"],
+["Titan Trust Bank","titantrustbank.com"],
+["Union Bank","unionbankng.com"],
+["United Bank for Africa (UBA)","ubagroup.com"],
+["Unity Bank","unitybankng.com"],
+["Wema Bank","wemabank.com"],
+["Zenith Bank","zenithbank.com"]
+];
+const bankMap=Object.fromEntries(banks.map(([name,domain])=>[name,domain]));
+function logoURL(bank){
+const domain=bankMap[bank];
+return domain?`https://www.google.com/s2/favicons?domain=${domain}&sz=128`:"";
+}
+banks.forEach(([name])=>{
+const option=document.createElement("option");
+option.value=name;
+option.textContent=name;
+$("bankSelect").appendChild(option);
+});
+$("bankSelect").onchange=()=>{
+const bank=$("bankSelect").value;
+$("bankPreview").classList.toggle("hidden",!bank);
+if(bank){
+$("bankPreviewLogo").src=logoURL(bank);
+$("bankPreviewName").textContent=bank;
+}
+};
+$("accountNumber").addEventListener("input",()=>{
+$("accountNumber").value=$("accountNumber").value.replace(/\D/g,"").slice(0,10);
+});
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function renderSavedBank(){
+const saved=read("statusvault_bank_account_v1",null);
+if(!saved){
+$("savedAccount").classList.add("hidden");
+$("bankForm").classList.remove("hidden");
+return;
+}
+$("savedAccount").classList.remove("hidden");
+$("savedBankName").textContent=saved.bank;
+$("savedBankDetail").textContent=`${saved.accountName} · ${saved.accountNumber}`;
+$("savedBankLogo").src=logoURL(saved.bank);
+$("bankForm").classList.add("hidden");
+}
+renderSavedBank();
+$("editBank").onclick=()=>{
+const saved=read("statusvault_bank_account_v1",{});
+$("accountName").value=saved.accountName||"";
+$("accountNumber").value=saved.accountNumber||"";
+$("bankSelect").value=saved.bank||"";
+$("bankSelect").dispatchEvent(new Event("change"));
+$("bankForm").classList.remove("hidden");
+$("savedAccount").classList.add("hidden");
+};
+$("saveBank").onclick=()=>{
+const accountName=$("accountName").value.trim();
+const accountNumber=$("accountNumber").value.trim();
+const bank=$("bankSelect").value;
+if(!accountName){toast("Enter the account name");return}
+if(!/^\d{10}$/.test(accountNumber)){toast("Enter a complete 10-digit account number");return}
+if(!bank){toast("Select your bank");return}
+localStorage.setItem("statusvault_bank_account_v1",JSON.stringify({accountName,accountNumber,bank,updatedAt:new Date().toISOString()}));
+renderSavedBank();
+toast("Bank account saved");
+};
+
+/* DEMO PASSWORD CHANGE */
+$("changePassword").onclick=()=>{
+const password=$("newPassword").value;
+const confirm=$("confirmPassword").value;
+if(password.length<6){toast("Password must be at least 6 characters");return}
+if(password!==confirm){toast("Passwords do not match");return}
+$("newPassword").value="";
+$("confirmPassword").value="";
+toast("Demo complete. Login password was not changed.");
+};
+
+/* SUPPORT */
+const SUPPORT_TELEGRAM_URL="https://t.me/YourSupportUsername";
+function openSupport(){$("supportModal").classList.add("open")}
+function closeSupport(){$("supportModal").classList.remove("open")}
+$("supportButton").onclick=openSupport;
+$("supportTop").onclick=openSupport;
+$("closeSupport").onclick=closeSupport;
+$("supportModal").onclick=e=>{if(e.target===$("supportModal"))closeSupport()};
+$("supportForm").onsubmit=e=>{
+e.preventDefault();
+const message=[
+"StatusVault Support Request",
+`Name: ${$("supportName").value}`,
+`Email: ${$("supportEmail").value}`,
+`Package: ${$("supportPackage").value}`,
+`Message: ${$("supportMessage").value}`
+].join("\n");
+window.open(`${SUPPORT_TELEGRAM_URL}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+closeSupport();
+};
+
+/* UPGRADE */
+$("upgradeButton").onclick=()=>{
+location.href="vault.html?package=expert&upgrade=1";
+};
+
+/* SIGN OUT */
+$("signOutButton").onclick=()=>{
+localStorage.removeItem("statusvault_activation_v1");
+localStorage.removeItem("statusvault_session_token_v1");
+localStorage.removeItem("statusvault_account_details_v1");
+localStorage.removeItem("statusvault_pending_registration_v1");
+sessionStorage.clear();
+location.replace("index.html?view=login");
+};
+
+/* THEME */
+function applyTheme(){
+const dark=localStorage.getItem("statusvault_theme_v1")==="dark";
+document.body.classList.toggle("dark",dark);
+document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";
+document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF";
+}
+$("themeButton").onclick=()=>{
+const next=localStorage.getItem("statusvault_theme_v1")==="dark"?"light":"dark";
+localStorage.setItem("statusvault_theme_v1",next);
+applyTheme();
+parent.postMessage({type:"sv-theme",theme:next},"*");
+};
+applyTheme();
+window.addEventListener("storage",e=>{if(e.key==="statusvault_theme_v1")applyTheme()});
+
+/* FOOTER NAVIGATION */
+window.addEventListener("message",e=>{
+if(e.data?.type==="sv-theme")applyTheme();
+if(e.data?.type==="sv-nav"){
+const target=e.data.target;
+if(target==="home")location.href="dashboard.html";
+if(target==="status")location.href="status.html";
+if(target==="loan")location.href="loan.html";
+if(target==="profile"||target==="settings")location.href="settings.html";
+}
+});
+</script>
+</body>
+</html>
