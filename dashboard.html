@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -260,9 +259,7 @@ function refreshWallet(){
 let balance=0,history=[];
 try{balance=Number(readStorage(SV_BALANCE_KEY,0))||0}catch{}
 try{history=readStorage(SV_HISTORY_KEY,[]);if(!Array.isArray(history))history=[]}catch{}
-
 $("balanceAmount").textContent="₦"+balance.toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
-
 const latest=history[0];
 if(latest){
 const amount=Number(latest.amount)||0;
@@ -275,7 +272,6 @@ $("transactionTime").textContent="Your account is ready";
 $("transactionAmount").textContent="₦0.00";
 }
 }
-
 refreshWallet();
 window.addEventListener("storage",event=>{
 if(event.key===SV_BALANCE_KEY||event.key===SV_HISTORY_KEY)refreshWallet();
@@ -290,7 +286,6 @@ document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";
 document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF";
 }
 applyTheme();
-
 window.addEventListener("storage",event=>{
 if(event.key==="statusvault_theme_v1")applyTheme();
 });
@@ -301,6 +296,7 @@ if(event.data?.type==="sv-nav"){
 const target=event.data.target;
 if(target==="home")location.href="dashboard.html";
 if(target==="status")location.href="status.html";
+if(target==="loan")location.href="loan.html";
 if(target==="cashout")location.href="cashout.html";
 if(target==="profile")location.href="profile.html";
 }
