@@ -246,7 +246,20 @@ $("uploadModal").classList.remove("open");renderOwn();toast("Status posted");
 function applyTheme(){const dark=localStorage.getItem("statusvault_theme_v1")==="dark";document.body.classList.toggle("dark",dark);document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF"}
 $("themeButton").onclick=()=>{const next=localStorage.getItem("statusvault_theme_v1")==="dark"?"light":"dark";localStorage.setItem("statusvault_theme_v1",next);applyTheme();parent.postMessage({type:"sv-theme",theme:next},"*")};
 applyTheme();window.addEventListener("storage",e=>{if(e.key==="statusvault_theme_v1")applyTheme()});
-window.addEventListener("message",e=>{if(e.data?.type==="sv-theme")applyTheme();if(e.data?.type==="sv-nav"){if(e.data.target==="home")location.href="dashboard.html";if(e.data.target==="cashout")location.href="cashout.html";if(e.data.target==="profile")location.href="profile.html"}});
+
+/* Footer navigation */
+function handleFooterNavigation(target){
+if(target==="home"){location.href="dashboard.html";return}
+if(target==="status"){location.href="status.html";return}
+if(target==="loan"){location.href="loan.html";return}
+if(target==="profile"){location.href="profile.html";return}
+if(target==="cashout"){location.href="cashout.html";return}
+}
+window.addEventListener("message",e=>{
+if(e.data?.type==="sv-theme")applyTheme();
+if(e.data?.type==="sv-nav")handleFooterNavigation(e.data.target);
+});
+
 $("menuButton").onclick=()=>toast("StatusVault");
 renderOwn();loadFeed();
 </script>
