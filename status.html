@@ -157,12 +157,67 @@ if(!activation.active)location.replace("vault.html");
 const expert=String(activation.package||"").toLowerCase()==="expert"||String(activation.packageName||"").toLowerCase().includes("expert");
 const DAILY_LIMIT=5,UPLOAD_LIMIT=2,REWARD=expert?5000:2000;
 
-const brands=[
-{id:"cocacola",brand:"Coca-Cola",domain:"coca-cola.com",query:"Coca-Cola"},
-{id:"google",brand:"Google",domain:"google.com",query:"Google technology"},
-{id:"nike",brand:"Nike",domain:"nike.com",query:"Nike"},
-{id:"mtn",brand:"MTN",domain:"mtn.ng",query:"MTN Nigeria"},
-{id:"jumia",brand:"Jumia",domain:"jumia.com.ng",query:"Jumia"}
+/*
+  LOCAL STATUS DATA
+  Add more entries to any brand's statuses array whenever needed.
+  Each entry requires an image URL and caption.
+*/
+const statusData=[
+{
+id:"cocacola",
+brand:"Coca-Cola",
+domain:"coca-cola.com",
+statuses:[
+{image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85",caption:"Refresh your day."},
+{image:"https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=900&q=85",caption:"A little refreshment goes a long way."},
+{image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=900&q=85",caption:"Make every moment refreshing."},
+{image:"https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=900&q=85",caption:"Enjoy the little moments."}
+]
+},
+{
+id:"google",
+brand:"Google",
+domain:"google.com",
+statuses:[
+{image:"https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?auto=format&fit=crop&w=900&q=85",caption:"Explore what's possible."},
+{image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",caption:"Ideas become possibilities."},
+{image:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85",caption:"Build something meaningful."},
+{image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85",caption:"The world is full of possibilities."}
+]
+},
+{
+id:"nike",
+brand:"Nike",
+domain:"nike.com",
+statuses:[
+{image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85",caption:"Keep moving forward."},
+{image:"https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=85",caption:"Push beyond your limits."},
+{image:"https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=85",caption:"Every step counts."},
+{image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85",caption:"Make today count."}
+]
+},
+{
+id:"mtn",
+brand:"MTN",
+domain:"mtn.ng",
+statuses:[
+{image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85",caption:"Stay connected to what matters."},
+{image:"https://images.unsplash.com/photo-1551721434-8b94ddff0e6d?auto=format&fit=crop&w=900&q=85",caption:"Connecting people and possibilities."},
+{image:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85",caption:"Together, we go further."},
+{image:"https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=85",caption:"Stay close to your world."}
+]
+},
+{
+id:"jumia",
+brand:"Jumia",
+domain:"jumia.com.ng",
+statuses:[
+{image:"https://images.unsplash.com/photo- shopping",caption:"Discover something you love."},
+{image:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85",caption:"Find your next favourite."},
+{image:"https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=900&q=85",caption:"Shopping made exciting."},
+{image:"https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=85",caption:"More choices. More possibilities."}
+]
+}
 ];
 
 let feed=[],selectedFile=null,viewerTimer=null,progressTimer=null,previewUrl=null;
@@ -217,7 +272,7 @@ localStorage.setItem(HISTORY_KEY,JSON.stringify(h.slice(0,300)));
 window.dispatchEvent(new CustomEvent("statusvault:balance-updated",{detail:{balance:amount,amount:REWARD}}));
 }
 
-/* Stable daily selection: same result throughout the day, new selection on a new day. */
+/* Deterministic daily selection */
 function hashSeed(value){
 let hash=2166136261;
 for(const char of String(value)){
@@ -237,81 +292,57 @@ const saved=read(FEED_KEY,null);
 return saved&&Array.isArray(saved.items)?saved:null;
 }
 
-async function fetchBrand(brand,previousItem){
-const q=encodeURIComponent(brand.query+" filetype:bitmap");
-const url=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=url|mime&iiurlwidth=900&format=json&origin=*`;
+function buildDailyFeed(){
+const date=today();
+const previous=previousFeed();
+const oldItems=previous?.items||[];
 
-try{
-const r=await fetch(url,{cache:"no-store"});
-if(!r.ok)throw Error("Fetch failed");
+return statusData.map(brand=>{
+const old=oldItems.find(x=>x.brandId===brand.id);
+let options=brand.statuses;
 
-const data=await r.json();
-const pages=Object.values(data.query?.pages||{})
-.filter(p=>p.imageinfo?.[0]?.thumburl)
-.filter(p=>String(p.imageinfo[0].mime||"").startsWith("image/"));
-
-if(!pages.length)return null;
-
-/* Avoid the previous day's image when another result is available. */
-let candidates=pages;
-if(previousItem?.pageid){
-const different=pages.filter(p=>String(p.pageid)!==String(previousItem.pageid));
-if(different.length)candidates=different;
+if(old&&options.length>1){
+const different=options.filter(x=>x.image!==old.media);
+if(different.length)options=different;
 }
 
-const chosen=dailyPick(candidates,brand.id+"-"+today());
+const chosen=dailyPick(options,brand.id+"-"+date);
+
 if(!chosen)return null;
 
-const info=chosen.imageinfo[0];
-
 return{
-id:brand.id+"-"+today(),
+id:brand.id+"-"+date,
+brandId:brand.id,
 brand:brand.brand,
-domain:brand.domain,
-pageid:String(chosen.pageid),
-title:chosen.title||"",
 logo:`https://www.google.com/s2/favicons?domain=${brand.domain}&sz=128`,
-media:info.thumburl,
+media:chosen.image,
 type:"image",
-caption:brand.brand+" — brand status"
+caption:chosen.caption
 };
-}catch(e){
-return null;
-}
+}).filter(Boolean);
 }
 
-async function loadFeed(){
-$("statusCount").textContent="Fetching today's statuses...";
+function loadFeed(){
+$("statusCount").textContent="Loading statuses...";
 
 const date=today();
 const saved=previousFeed();
 
-/* Reuse today's selected feed on refresh, so a viewed story stays the same. */
 if(saved?.date===date&&saved.items.length){
 feed=saved.items;
 renderFeed();
 return;
 }
 
-/* Fetch a fresh selection when the Lagos date changes. */
-const previousItems=saved?.items||[];
-const results=await Promise.all(brands.map(brand=>{
-const previous=previousItems.find(item=>item.brand===brand.brand);
-return fetchBrand(brand,previous);
-}));
+feed=buildDailyFeed();
 
-feed=results.filter(Boolean).slice(0,DAILY_LIMIT);
-
-if(feed.length){
+try{
 localStorage.setItem(FEED_KEY,JSON.stringify({date,items:feed}));
+}catch(e){
+console.warn("Could not save daily feed",e);
 }
 
 renderFeed();
-
-if(!feed.length){
-$("emptyFeed").textContent="Couldn't load today's statuses. Check your connection and refresh.";
-$("emptyFeed").classList.remove("hidden");
-}
 }
 
 function renderFeed(){
@@ -400,7 +431,7 @@ $("viewerPrevious").onclick=closeViewer;
 $("viewerNext").onclick=closeViewer;
 $("brandSearch").oninput=renderFeed;
 
-/* Own statuses: persist media as Base64 in localStorage */
+/* Own statuses */
 function renderOwn(){
 const data=uploads();
 
@@ -520,10 +551,7 @@ createdAt:new Date().toISOString()
 data.items.push(item);
 
 try{
-localStorage.setItem(UPLOAD_KEY,JSON.stringify({
-date:today(),
-items:data.items
-}));
+localStorage.setItem(UPLOAD_KEY,JSON.stringify({date:today(),items:data.items}));
 }catch(storageError){
 data.items.pop();
 throw new Error("Storage is full. Try a smaller photo or video.");
@@ -585,7 +613,7 @@ if(e.data?.type==="sv-nav")handleFooterNavigation(e.data.target);
 
 $("menuButton").onclick=()=>toast("StatusVault");
 
-/* Initialize daily records and feed */
+/* Initialize */
 views();
 uploads();
 renderOwn();
