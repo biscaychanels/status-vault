@@ -3,1043 +3,222 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#E5E8EF">
 <title>StatusVault — Your value, secured.</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --mustard:#FFB800;
-  --blue:#002583;
-  --surface:#E5E8EF;
-  --ink:#101828;
-  --muted:#667085;
-  --field:rgba(255,255,255,.88);
-  --error:#96721E;
-}
-
-* {
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
-
-html {
-  min-height:100%;
-  background:var(--surface);
-  touch-action:pan-x pan-y;
-}
-
-body {
-  margin:0;
-  min-height:100vh;
-  color:var(--ink);
-  background:
-    radial-gradient(circle at 8% 5%,rgba(255,184,0,.12),transparent 28rem),
-    radial-gradient(circle at 96% 40%,rgba(0,37,131,.09),transparent 30rem),
-    var(--surface);
-  font-family:'Poppins',sans-serif;
-  letter-spacing:-.55px;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-
-button,input {
-  font:inherit;
-}
-
-.page {
-  width:min(100%,560px);
-  min-height:100svh;
-  margin:0 auto;
-  padding:max(25px,env(safe-area-inset-top)) 25px max(30px,env(safe-area-inset-bottom));
-  display:flex;
-  flex-direction:column;
-}
-
-/* HEADER */
-
-.topbar {
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  min-height:42px;
-  margin-bottom:24px;
-}
-
-.help-link {
-  color:var(--blue);
-  text-decoration:none;
-  font-size:13px;
-  font-weight:750;
-  letter-spacing:-.4px;
-  padding:9px 0 9px 12px;
-  transition:opacity .2s ease,transform .2s ease;
-}
-
-.help-link:active {
-  opacity:.65;
-  transform:scale(.97);
-}
-
-/* BRAND */
-
-.brand-card {
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  gap:15px;
-  min-height:142px;
-  padding:25px 27px;
-  border-radius:29px;
-  color:white;
-  background:linear-gradient(112deg,#002583 0%,#082b78 55%,#26334c 76%,#FFB800 125%);
-  box-shadow:0 17px 38px rgba(0,37,131,.16);
-  isolation:isolate;
-  animation:rise .7s cubic-bezier(.2,.75,.25,1) both;
-}
-
-.brand-card::before {
-  content:"";
-  position:absolute;
-  width:230px;
-  height:230px;
-  right:-105px;
-  top:-120px;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:50%;
-  box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 52px rgba(255,255,255,.02);
-  z-index:-1;
-}
-
-.brand-mark {
-  width:66px;
-  height:66px;
-  flex:0 0 66px;
-  display:grid;
-  place-items:center;
-  border:1.5px solid rgba(255,255,255,.7);
-  border-radius:20px;
-  background:rgba(255,255,255,.08);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
-}
-
-.brand-divider {
-  width:1px;
-  height:52px;
-  background:rgba(255,255,255,.27);
-}
-
-.brand-name {
-  margin:0;
-  font-family:'Poppins',sans-serif;
-  font-size:clamp(25px,7vw,35px);
-  line-height:1.15;
-  letter-spacing:-1.8px;
-  font-weight:800;
-  white-space:nowrap;
-}
-
-.brand-name span {
-  color:var(--mustard);
-}
-
-.brand-tagline {
-  margin:7px 0 0;
-  color:rgba(255,255,255,.76);
-  font-size:10px;
-  letter-spacing:.25px;
-  font-weight:500;
-}
-
-/* FORM */
-
-.form-area {
-  margin-top:39px;
-  animation:rise .75s .08s cubic-bezier(.2,.75,.25,1) both;
-}
-
-.eyebrow {
-  margin:0 0 10px;
-  color:var(--blue);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-}
-
-h1 {
-  margin:0;
-  font-family:'Poppins',sans-serif;
-  font-size:clamp(29px,8vw,37px);
-  line-height:1.3;
-  letter-spacing:-1.8px;
-  font-weight:800;
-}
-
-.intro {
-  margin:10px 0 26px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.65;
-  letter-spacing:-.4px;
-  font-weight:500;
-}
-
-.form-card {
-  padding:8px 0 0;
-}
-
-.fields {
-  display:grid;
-  gap:13px;
-}
-
-/* INPUT FIELDS */
-
-.field {
-  position:relative;
-  min-height:60px;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:0 17px;
-  border:1.3px solid rgba(16,24,40,.10);
-  border-radius:35px;
-  background:var(--field);
-  box-shadow:0 3px 10px rgba(16,24,40,.025),inset 0 1px 0 rgba(255,255,255,.9);
-  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease,background .22s ease;
-}
-
-.field:focus-within {
-  border-color:rgba(0,37,131,.42);
-  background:#fff;
-  box-shadow:0 0 0 4px rgba(0,37,131,.07),0 8px 22px rgba(0,37,131,.06);
-  transform:translateY(-1px);
-}
-
-.field-icon {
-  width:22px;
-  height:22px;
-  flex:0 0 22px;
-  color:#596579;
-  transition:color .2s ease;
-}
-
-.field:focus-within .field-icon {
-  color:var(--blue);
-}
-
-.field input {
-  width:100%;
-  min-width:0;
-  height:58px;
-  border:0;
-  outline:0;
-  color:var(--ink);
-  background:transparent;
-  font-family:'Poppins',sans-serif;
-  font-size:13px;
-  font-weight:500;
-  letter-spacing:-.4px;
-  padding:0;
-}
-
-.field input::placeholder {
-  color:#788294;
-  opacity:1;
-  font-weight:500;
-}
-
-/* INLINE VALIDATION */
-
-.field.has-error {
-  border-color:rgba(150,114,30,.45);
-  background:#FFFCF4;
-  box-shadow:0 0 0 3px rgba(255,184,0,.09);
-}
-
-.field.has-error .field-icon {
-  color:var(--error);
-}
-
-.field.has-error input {
-  padding-right:5px;
-}
-
-.field-error {
-  position:absolute;
-  right:15px;
-  bottom:4px;
-  max-width:75%;
-  overflow:hidden;
-  color:var(--error);
-  font-size:9px;
-  line-height:1.2;
-  font-weight:650;
-  letter-spacing:-.2px;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-  opacity:0;
-  transform:translateY(3px);
-  pointer-events:none;
-  transition:opacity .2s ease,transform .2s ease;
-}
-
-.field.has-error .field-error {
-  opacity:1;
-  transform:translateY(0);
-}
-
-.field.has-error input::placeholder {
-  color:#A18C5D;
-}
-
-.field.has-error {
-  padding-bottom:7px;
-}
-
-.field.has-error input {
-  height:51px;
-}
-
-/* PASSWORD TOGGLE */
-
-.password-toggle {
-  flex:0 0 auto;
-  border:0;
-  padding:8px 0 8px 8px;
-  color:#667085;
-  background:transparent;
-  font-family:'Poppins',sans-serif;
-  font-size:10px;
-  font-weight:750;
-  letter-spacing:-.25px;
-  cursor:pointer;
-}
-
-/* PRIMARY BUTTON */
-
-.primary-btn {
-  width:100%;
-  min-height:58px;
-  margin-top:22px;
-  border:0;
-  border-radius:40px;
-  color:#fff;
-  background:linear-gradient(105deg,var(--blue) 0%,#07378F 48%,#D69A00 100%);
-  box-shadow:0 10px 22px rgba(0,37,131,.17),inset 0 1px 0 rgba(255,255,255,.2);
-  font-family:'Poppins',sans-serif;
-  font-size:15px;
-  font-weight:750;
-  letter-spacing:-.4px;
-  cursor:pointer;
-  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
-}
-
-.primary-btn:hover {
-  filter:saturate(1.08);
-  box-shadow:0 15px 30px rgba(0,37,131,.22);
-}
-
-.primary-btn:active {
-  transform:scale(.985);
-}
-
-.primary-btn:disabled {
-  opacity:.7;
-  cursor:wait;
-}
-
-/* SWITCH */
-
-.switch-copy {
-  margin:22px 0 0;
-  text-align:center;
-  color:#344054;
-  font-size:12px;
-  line-height:1.5;
-  font-weight:500;
-  letter-spacing:-.4px;
-}
-
-.switch-btn {
-  border:0;
-  padding:0 0 0 3px;
-  color:var(--blue);
-  background:transparent;
-  font-family:'Poppins',sans-serif;
-  font-size:12px;
-  font-weight:750;
-  letter-spacing:-.4px;
-  cursor:pointer;
-}
-
-.switch-btn span {
-  color:#D69A00;
-}
-
-/* FOOTER */
-
-.footer-note {
-  margin-top:auto;
-  padding-top:34px;
-  color:#8A93A3;
-  text-align:center;
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:.2px;
-}
-
-.hidden {
-  display:none!important;
-}
-
-.form-view {
-  animation:fadeSlide .35s ease both;
-}
-
-/* ANIMATIONS */
-
-@keyframes rise {
-  from {
-    opacity:0;
-    transform:translateY(16px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-@keyframes fadeSlide {
-  from {
-    opacity:0;
-    transform:translateY(8px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-  }
-}
-
-/* RESPONSIVE */
-
-@media(min-width:600px) {
-  .page {
-    justify-content:center;
-    padding-top:38px;
-    padding-bottom:38px;
-  }
-
-  .topbar {
-    margin-bottom:26px;
-  }
-
-  .brand-card {
-    min-height:154px;
-  }
-
-  .form-area {
-    margin-top:42px;
-  }
-
-  .footer-note {
-    margin-top:45px;
-  }
-}
-
-@media(max-width:380px) {
-  .page {
-    padding-left:19px;
-    padding-right:19px;
-  }
-
-  .brand-card {
-    min-height:125px;
-    padding:20px;
-    gap:11px;
-  }
-
-  .brand-mark {
-    width:57px;
-    height:57px;
-    flex-basis:57px;
-    border-radius:17px;
-  }
-
-  .brand-name {
-    font-size:26px;
-    letter-spacing:-1.6px;
-  }
-
-  .brand-tagline {
-    font-size:9px;
-    letter-spacing:.15px;
-  }
-
-  .field {
-    min-height:57px;
-    padding:0 15px;
-  }
-
-  .field input {
-    height:55px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
-}
+:root{--mustard:#FFB800;--blue:#002583;--surface:#E5E8EF;--ink:#101828;--muted:#667085;--field:rgba(255,255,255,.88);--error:#96721E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--surface);touch-action:pan-x pan-y}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.12),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,37,131,.09),transparent 30rem),var(--surface);font-family:'Poppins',sans-serif;letter-spacing:-.55px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input{font:inherit}
+.page{width:min(100%,560px);min-height:100svh;margin:0 auto;padding:max(25px,env(safe-area-inset-top)) 25px max(30px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:flex-end;min-height:42px;margin-bottom:24px}
+.help-link{color:var(--blue);text-decoration:none;font-size:13px;font-weight:750;letter-spacing:-.4px;padding:9px 0 9px 12px;transition:opacity .2s ease,transform .2s ease}
+.help-link:active{opacity:.65;transform:scale(.97)}
+.brand-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;min-height:142px;padding:25px 27px;border-radius:29px;color:white;background:linear-gradient(112deg,#002583 0%,#082b78 55%,#26334c 76%,#FFB800 125%);box-shadow:0 17px 38px rgba(0,37,131,.16);isolation:isolate;animation:rise .7s cubic-bezier(.2,.75,.25,1) both}
+.brand-card:before{content:"";position:absolute;width:230px;height:230px;right:-105px;top:-120px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 52px rgba(255,255,255,.02);z-index:-1}
+.brand-mark{width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.7);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.brand-divider{width:1px;height:52px;background:rgba(255,255,255,.27)}
+.brand-name{margin:0;font-size:clamp(25px,7vw,35px);line-height:1.15;letter-spacing:-1.8px;font-weight:800;white-space:nowrap}
+.brand-name span{color:var(--mustard)}
+.brand-tagline{margin:7px 0 0;color:rgba(255,255,255,.76);font-size:10px;letter-spacing:.25px;font-weight:500}
+.form-area{margin-top:39px;animation:rise .75s .08s cubic-bezier(.2,.75,.25,1) both}
+.eyebrow{margin:0 0 10px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{margin:0;font-size:clamp(29px,8vw,37px);line-height:1.3;letter-spacing:-1.8px;font-weight:800}
+.intro{margin:10px 0 26px;color:var(--muted);font-size:13px;line-height:1.65;letter-spacing:-.4px;font-weight:500}
+.form-card{padding:8px 0 0}
+.fields{display:grid;gap:13px}
+.field{position:relative;min-height:60px;display:flex;align-items:center;gap:13px;padding:0 17px;border:1.3px solid rgba(16,24,40,.10);border-radius:35px;background:var(--field);box-shadow:0 3px 10px rgba(16,24,40,.025),inset 0 1px 0 rgba(255,255,255,.9);transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease,background .22s ease}
+.field:focus-within{border-color:rgba(0,37,131,.42);background:#fff;box-shadow:0 0 0 4px rgba(0,37,131,.07),0 8px 22px rgba(0,37,131,.06);transform:translateY(-1px)}
+.field-icon{width:22px;height:22px;flex:0 0 22px;color:#596579;transition:color .2s ease}
+.field:focus-within .field-icon{color:var(--blue)}
+.field input{width:100%;min-width:0;height:58px;border:0;outline:0;color:var(--ink);background:transparent;font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;letter-spacing:-.4px;padding:0}
+.field input::placeholder{color:#788294;opacity:1;font-weight:500}
+.field.has-error{border-color:rgba(150,114,30,.45);background:#FFFCF4;box-shadow:0 0 0 3px rgba(255,184,0,.09);padding-bottom:7px}
+.field.has-error .field-icon{color:var(--error)}
+.field.has-error input{padding-right:5px;height:51px}
+.field-error{position:absolute;right:15px;bottom:4px;max-width:75%;overflow:hidden;color:var(--error);font-size:9px;line-height:1.2;font-weight:650;letter-spacing:-.2px;white-space:nowrap;text-overflow:ellipsis;opacity:0;transform:translateY(3px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.field.has-error .field-error{opacity:1;transform:translateY(0)}
+.field.has-error input::placeholder{color:#A18C5D}
+.password-toggle{flex:0 0 auto;border:0;padding:8px 0 8px 8px;color:#667085;background:transparent;font-family:'Poppins',sans-serif;font-size:10px;font-weight:750;letter-spacing:-.25px;cursor:pointer}
+.primary-btn{width:100%;min-height:58px;margin-top:22px;border:0;border-radius:40px;color:#fff;background:linear-gradient(105deg,var(--blue) 0%,#07378F 48%,#D69A00 100%);box-shadow:0 10px 22px rgba(0,37,131,.17),inset 0 1px 0 rgba(255,255,255,.2);font-family:'Poppins',sans-serif;font-size:15px;font-weight:750;letter-spacing:-.4px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.primary-btn:hover{filter:saturate(1.08);box-shadow:0 15px 30px rgba(0,37,131,.22)}
+.primary-btn:active{transform:scale(.985)}
+.primary-btn:disabled{opacity:.7;cursor:wait}
+.switch-copy{margin:22px 0 0;text-align:center;color:#344054;font-size:12px;line-height:1.5;font-weight:500;letter-spacing:-.4px}
+.switch-btn{border:0;padding:0 0 0 3px;color:var(--blue);background:transparent;font-family:'Poppins',sans-serif;font-size:12px;font-weight:750;letter-spacing:-.4px;cursor:pointer}
+.switch-btn span{color:#D69A00}
+.footer-note{margin-top:auto;padding-top:34px;color:#8A93A3;text-align:center;font-size:10px;font-weight:600;letter-spacing:.2px}
+.hidden{display:none!important}
+.form-view{animation:fadeSlide .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:600px){.page{justify-content:center;padding-top:38px;padding-bottom:38px}.topbar{margin-bottom:26px}.brand-card{min-height:154px}.form-area{margin-top:42px}.footer-note{margin-top:45px}}
+@media(max-width:380px){.page{padding-left:19px;padding-right:19px}.brand-card{min-height:125px;padding:20px;gap:11px}.brand-mark{width:57px;height:57px;flex-basis:57px;border-radius:17px}.brand-name{font-size:26px;letter-spacing:-1.6px}.brand-tagline{font-size:9px;letter-spacing:.15px}.field{min-height:57px;padding:0 15px}.field input{height:55px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
 <main class="page">
-
-<header class="topbar">
-  <a class="help-link" id="helpLink" href="#" target="_blank" rel="noopener noreferrer">
-    Need Help?
-  </a>
-</header>
-
-<!-- BRAND -->
-
+<header class="topbar"><a class="help-link" id="helpLink" href="#" target="_blank" rel="noopener noreferrer">Need Help?</a></header>
 <section class="brand-card" aria-label="StatusVault">
-
-  <div class="brand-mark" aria-hidden="true">
-    <svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/>
-      <path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/>
-      <circle cx="23" cy="24" r="4.1" fill="#FFB800"/>
-      <path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
-    </svg>
-  </div>
-
-  <div class="brand-divider"></div>
-
-  <div>
-    <p class="brand-name">Status<span>Vault</span></p>
-    <p class="brand-tagline">Your value. Your momentum.</p>
-  </div>
-
+<div class="brand-mark" aria-hidden="true">
+<svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/>
+<path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/>
+<circle cx="23" cy="24" r="4.1" fill="#FFB800"/>
+<path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="brand-divider"></div>
+<div><p class="brand-name">Status<span>Vault</span></p><p class="brand-tagline">Your value. Your momentum.</p></div>
 </section>
-
 <section class="form-area">
-
-<!-- SIGNUP -->
-
 <div id="signupView" class="form-view">
-
-  <p class="eyebrow">Get started</p>
-  <h1>Create your<br>account.</h1>
-  <p class="intro">Register to continue to your StatusVault account.</p>
-
-  <form id="signupForm" class="form-card" autocomplete="on" novalidate>
-
-    <div class="fields">
-
-      <label class="field" data-field="fullName">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.9"/>
-          <path d="M4.5 20c.6-3.5 3.1-5.3 7.5-5.3s6.9 1.8 7.5 5.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-        </svg>
-        <input id="fullName" name="fullName" type="text" placeholder="Enter full name" autocomplete="name">
-        <span class="field-error"></span>
-      </label>
-
-      <label class="field" data-field="signupEmail">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
-          <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <input id="signupEmail" name="email" type="email" placeholder="Enter email address" autocomplete="email">
-        <span class="field-error"></span>
-      </label>
-
-      <label class="field" data-field="signupPhone">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
-          <path d="M7.1 3.8 9.5 7.7 7.8 9.5c1.1 2.3 2.9 4.1 5.2 5.2l1.8-1.7 3.9 2.4-.6 3.1c-.2.9-1 1.5-1.9 1.5C9.1 19.4 4.6 14.9 4 7.8c-.1-.9.6-1.7 1.5-1.9l1.6-.3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <input id="signupPhone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" inputmode="numeric" maxlength="11">
-        <span class="field-error"></span>
-      </label>
-
-      <label class="field" data-field="signupPassword">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
-          <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
-          <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
-        </svg>
-        <input id="signupPassword" name="password" type="password" placeholder="Create password" autocomplete="new-password">
-        <button class="password-toggle" type="button" data-toggle="signupPassword">SHOW</button>
-        <span class="field-error"></span>
-      </label>
-
-    </div>
-
-    <button class="primary-btn" type="submit">Create Account</button>
-
-  </form>
-
-  <p class="switch-copy">
-    Already have an account?
-    <button class="switch-btn" type="button" id="showLogin"><span>Login</span></button>
-  </p>
-
+<p class="eyebrow">Get started</p>
+<h1>Create your<br>account.</h1>
+<p class="intro">Register to continue to your StatusVault account.</p>
+<form id="signupForm" class="form-card" autocomplete="on" novalidate>
+<div class="fields">
+<label class="field" data-field="fullName">
+<svg class="field-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20c.6-3.5 3.1-5.3 7.5-5.3s6.9 1.8 7.5 5.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+<input id="fullName" name="fullName" type="text" placeholder="Enter full name" autocomplete="name"><span class="field-error"></span>
+</label>
+<label class="field" data-field="signupEmail">
+<svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<input id="signupEmail" name="email" type="email" placeholder="Enter email address" autocomplete="email"><span class="field-error"></span>
+</label>
+<label class="field" data-field="signupPhone">
+<svg class="field-icon" viewBox="0 0 24 24" fill="none"><path d="M7.1 3.8 9.5 7.7 7.8 9.5c1.1 2.3 2.9 4.1 5.2 5.2l1.8-1.7 3.9 2.4-.6 3.1c-.2.9-1 1.5-1.9 1.5C9.1 19.4 4.6 14.9 4 7.8c-.1-.9.6-1.7 1.5-1.9l1.6-.3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<input id="signupPhone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" inputmode="numeric" maxlength="11"><span class="field-error"></span>
+</label>
+<label class="field" data-field="signupPassword">
+<svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>
+<input id="signupPassword" name="password" type="password" placeholder="Create password" autocomplete="new-password"><button class="password-toggle" type="button" data-toggle="signupPassword">SHOW</button><span class="field-error"></span>
+</label>
 </div>
-
-<!-- LOGIN -->
-
+<button class="primary-btn" type="submit">Create Account</button>
+</form>
+<p class="switch-copy">Already have an account? <button class="switch-btn" type="button" id="showLogin"><span>Login</span></button></p>
+</div>
 <div id="loginView" class="form-view hidden">
-
-  <p class="eyebrow">Welcome back</p>
-  <h1>Good to see<br>you again.</h1>
-  <p class="intro">Log in to continue to your StatusVault account.</p>
-
-  <form id="loginForm" class="form-card" autocomplete="on" novalidate>
-
-    <div class="fields">
-
-      <label class="field" data-field="loginIdentity">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/>
-          <path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <input id="loginIdentity" name="identity" type="text" placeholder="Email or phone number" autocomplete="username">
-        <span class="field-error"></span>
-      </label>
-
-      <label class="field" data-field="loginPassword">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none">
-          <rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
-          <path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          <circle cx="12" cy="15.5" r="1.2" fill="currentColor"/>
-        </svg>
-        <input id="loginPassword" name="password" type="password" placeholder="Enter password" autocomplete="current-password">
-        <button class="password-toggle" type="button" data-toggle="loginPassword">SHOW</button>
-        <span class="field-error"></span>
-      </label>
-
-    </div>
-
-    <button class="primary-btn" type="submit">Login</button>
-
-  </form>
-
-  <p class="switch-copy">
-    New to StatusVault?
-    <button class="switch-btn" type="button" id="showSignup"><span>Create account</span></button>
-  </p>
-
+<p class="eyebrow">Welcome back</p>
+<h1>Good to see<br>you again.</h1>
+<p class="intro">Log in to continue to your StatusVault account.</p>
+<form id="loginForm" class="form-card" autocomplete="on" novalidate>
+<div class="fields">
+<label class="field" data-field="loginIdentity">
+<svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<input id="loginIdentity" name="identity" type="text" placeholder="Email or phone number" autocomplete="username"><span class="field-error"></span>
+</label>
+<label class="field" data-field="loginPassword">
+<svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>
+<input id="loginPassword" name="password" type="password" placeholder="Enter password" autocomplete="current-password"><button class="password-toggle" type="button" data-toggle="loginPassword">SHOW</button><span class="field-error"></span>
+</label>
 </div>
-
+<button class="primary-btn" type="submit">Login</button>
+</form>
+<p class="switch-copy">New to StatusVault? <button class="switch-btn" type="button" id="showSignup"><span>Create account</span></button></p>
+</div>
 </section>
-
-<footer class="footer-note">
-  Secure access · StatusVault
-</footer>
-
+<footer class="footer-note">Secure access · StatusVault</footer>
 </main>
-
 <script>
-
-/* SETTINGS */
-
-const HELP_URL = "#";
-const DASHBOARD_URL = "dashboard.html";
-const LOGIN_API_URL = "/api/auth/login";
-
-document.getElementById("helpLink").href = HELP_URL;
-
-/* VIEW SWITCHING */
-
-const signupView = document.getElementById("signupView");
-const loginView = document.getElementById("loginView");
-
-function showView(view) {
-
-  const isLogin = view === "login";
-
-  signupView.classList.toggle("hidden", isLogin);
-  loginView.classList.toggle("hidden", !isLogin);
-
-  const activeView = isLogin ? loginView : signupView;
-
-  activeView.classList.remove("form-view");
-
-  void activeView.offsetWidth;
-
-  activeView.classList.add("form-view");
-
-  clearErrors(activeView);
-
-  document.getElementById(
-    isLogin ? "loginIdentity" : "fullName"
-  ).focus({ preventScroll: true });
-
+const HELP_URL="#",DASHBOARD_URL="dashboard.html",LOGIN_API_URL="/api/auth/login";
+document.getElementById("helpLink").href=HELP_URL;
+const signupView=document.getElementById("signupView"),loginView=document.getElementById("loginView");
+function showView(view){
+const isLogin=view==="login",activeView=isLogin?loginView:signupView;
+signupView.classList.toggle("hidden",isLogin);loginView.classList.toggle("hidden",!isLogin);
+activeView.classList.remove("form-view");void activeView.offsetWidth;activeView.classList.add("form-view");
+clearErrors(activeView);
+document.getElementById(isLogin?"loginIdentity":"fullName").focus({preventScroll:true});
 }
-
-document.getElementById("showLogin").addEventListener("click", () => {
-  showView("login");
-});
-
-document.getElementById("showSignup").addEventListener("click", () => {
-  showView("signup");
-});
-
-/* INLINE ERROR HANDLING */
-
-function showError(input, message) {
-
-  const field = input.closest(".field");
-
-  field.classList.add("has-error");
-
-  field.querySelector(".field-error").textContent = message;
-
+if(new URLSearchParams(location.search).get("view")==="login")showView("login");
+document.getElementById("showLogin").addEventListener("click",()=>showView("login"));
+document.getElementById("showSignup").addEventListener("click",()=>showView("signup"));
+function showError(input,message){
+const field=input.closest(".field");field.classList.add("has-error");field.querySelector(".field-error").textContent=message;
 }
-
-function clearError(input) {
-
-  const field = input.closest(".field");
-
-  if (!field) return;
-
-  field.classList.remove("has-error");
-
-  field.querySelector(".field-error").textContent = "";
-
+function clearError(input){
+const field=input.closest(".field");if(!field)return;
+field.classList.remove("has-error");field.querySelector(".field-error").textContent="";
 }
-
-function clearErrors(container) {
-
-  container.querySelectorAll(".field").forEach(field => {
-
-    field.classList.remove("has-error");
-
-    const message = field.querySelector(".field-error");
-
-    if (message) message.textContent = "";
-
-  });
-
+function clearErrors(container){
+container.querySelectorAll(".field").forEach(field=>{field.classList.remove("has-error");const message=field.querySelector(".field-error");if(message)message.textContent=""});
 }
-
-/* PHONE NUMBER - EXACTLY 11 DIGITS */
-
-const phoneInput = document.getElementById("signupPhone");
-
-phoneInput.addEventListener("input", () => {
-
-  phoneInput.value = phoneInput.value
-    .replace(/\D/g, "")
-    .slice(0, 11);
-
-  if (phoneInput.value.length === 11) {
-    clearError(phoneInput);
-  }
-
+const phoneInput=document.getElementById("signupPhone");
+phoneInput.addEventListener("input",()=>{phoneInput.value=phoneInput.value.replace(/\D/g,"").slice(0,11);if(phoneInput.value.length===11)clearError(phoneInput)});
+phoneInput.addEventListener("paste",event=>{
+event.preventDefault();
+const pasted=(event.clipboardData||window.clipboardData).getData("text");
+phoneInput.value=pasted.replace(/\D/g,"").slice(0,11);
 });
-
-phoneInput.addEventListener("paste", event => {
-
-  event.preventDefault();
-
-  const pasted = (event.clipboardData || window.clipboardData)
-    .getData("text");
-
-  phoneInput.value = pasted.replace(/\D/g, "").slice(0, 11);
-
-});
-
-/* PASSWORD VISIBILITY */
-
-document.querySelectorAll("[data-toggle]").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const input = document.getElementById(button.dataset.toggle);
-
-    const visible = input.type === "text";
-
-    input.type = visible ? "password" : "text";
-
-    button.textContent = visible ? "SHOW" : "HIDE";
-
-  });
-
-});
-
-/* FIELD VALIDATION */
-
-function validateSignup() {
-
-  const fullName = document.getElementById("fullName");
-  const email = document.getElementById("signupEmail");
-  const phone = document.getElementById("signupPhone");
-  const password = document.getElementById("signupPassword");
-
-  let valid = true;
-
-  clearErrors(signupView);
-
-  if (!fullName.value.trim()) {
-
-    showError(fullName, "Full name is required");
-    valid = false;
-
-  }
-
-  if (!email.value.trim()) {
-
-    showError(email, "Email is required");
-    valid = false;
-
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-
-    showError(email, "Enter a valid email address");
-    valid = false;
-
-  }
-
-  if (!phone.value.trim()) {
-
-    showError(phone, "Phone number is required");
-    valid = false;
-
-  } else if (!/^\d{11}$/.test(phone.value)) {
-
-    showError(phone, "Enter exactly 11 digits");
-    valid = false;
-
-  }
-
-  if (!password.value) {
-
-    showError(password, "Password is required");
-    valid = false;
-
-  }
-
-  return valid;
-
+document.querySelectorAll("[data-toggle]").forEach(button=>button.addEventListener("click",()=>{
+const input=document.getElementById(button.dataset.toggle),visible=input.type==="text";
+input.type=visible?"password":"text";button.textContent=visible?"SHOW":"HIDE";
+}));
+function validateSignup(){
+const fullName=document.getElementById("fullName"),email=document.getElementById("signupEmail"),phone=document.getElementById("signupPhone"),password=document.getElementById("signupPassword");
+let valid=true;clearErrors(signupView);
+if(!fullName.value.trim()){showError(fullName,"Full name is required");valid=false}
+if(!email.value.trim()){showError(email,"Email is required");valid=false}
+else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){showError(email,"Enter a valid email address");valid=false}
+if(!phone.value.trim()){showError(phone,"Phone number is required");valid=false}
+else if(!/^\d{11}$/.test(phone.value)){showError(phone,"Enter exactly 11 digits");valid=false}
+if(!password.value){showError(password,"Password is required");valid=false}
+return valid;
 }
-
-/* CLEAR ERRORS WHILE USER CORRECTS INPUT */
-
-signupView.querySelectorAll("input").forEach(input => {
-
-  input.addEventListener("input", () => {
-
-    if (!input.closest(".field").classList.contains("has-error")) return;
-
-    const value = input.value.trim();
-
-    if (!value) return;
-
-    if (input.id === "signupEmail") {
-
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        clearError(input);
-      }
-
-    } else if (input.id === "signupPhone") {
-
-      if (/^\d{11}$/.test(value)) {
-        clearError(input);
-      }
-
-    } else {
-
-      clearError(input);
-
-    }
-
-  });
-
+signupView.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{
+if(!input.closest(".field").classList.contains("has-error"))return;
+const value=input.value.trim();if(!value)return;
+if(input.id==="signupEmail"){if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))clearError(input)}
+else if(input.id==="signupPhone"){if(/^\d{11}$/.test(value))clearError(input)}
+else clearError(input);
+}));
+document.getElementById("signupForm").addEventListener("submit",event=>{
+event.preventDefault();if(!validateSignup())return;
+const details={
+fullName:document.getElementById("fullName").value.trim(),
+email:document.getElementById("signupEmail").value.trim(),
+phone:document.getElementById("signupPhone").value,
+password:document.getElementById("signupPassword").value,
+createdAt:new Date().toISOString()
+};
+try{
+localStorage.setItem("statusvault_pending_registration_v1",JSON.stringify(details));
+localStorage.setItem("statusvault_account_details_v1",JSON.stringify({fullName:details.fullName,email:details.email,phone:details.phone,createdAt:details.createdAt}));
+location.href=DASHBOARD_URL;
+}catch(error){showError(document.getElementById("fullName"),"Unable to save. Please try again.")}
 });
-
-/* SIGNUP - FRONTEND ONLY */
-
-document.getElementById("signupForm").addEventListener("submit", event => {
-
-  event.preventDefault();
-
-  if (!validateSignup()) return;
-
-  const details = {
-
-    fullName: document.getElementById("fullName").value.trim(),
-
-    email: document.getElementById("signupEmail").value.trim(),
-
-    phone: document.getElementById("signupPhone").value,
-
-    password: document.getElementById("signupPassword").value,
-
-    createdAt: new Date().toISOString()
-
-  };
-
-  /*
-    No signup backend connection.
-    Details remain available to the future activation page.
-  */
-
-  try {
-
-    localStorage.setItem(
-      "statusvault_pending_registration_v1",
-      JSON.stringify(details)
-    );
-
-    localStorage.setItem(
-      "statusvault_account_details_v1",
-      JSON.stringify({
-        fullName: details.fullName,
-        email: details.email,
-        phone: details.phone,
-        createdAt: details.createdAt
-      })
-    );
-
-    window.location.href = DASHBOARD_URL;
-
-  } catch (error) {
-
-    showError(
-      document.getElementById("fullName"),
-      "Unable to save. Please try again."
-    );
-
-  }
-
-});
-
-/* LOGIN VALIDATION */
-
-function validateLogin() {
-
-  const identity = document.getElementById("loginIdentity");
-  const password = document.getElementById("loginPassword");
-
-  let valid = true;
-
-  clearErrors(loginView);
-
-  if (!identity.value.trim()) {
-
-    showError(identity, "Enter your email or phone number");
-    valid = false;
-
-  }
-
-  if (!password.value) {
-
-    showError(password, "Password is required");
-    valid = false;
-
-  }
-
-  return valid;
-
+function validateLogin(){
+const identity=document.getElementById("loginIdentity"),password=document.getElementById("loginPassword");
+let valid=true;clearErrors(loginView);
+if(!identity.value.trim()){showError(identity,"Enter your email or phone number");valid=false}
+if(!password.value){showError(password,"Password is required");valid=false}
+return valid;
 }
-
-loginView.querySelectorAll("input").forEach(input => {
-
-  input.addEventListener("input", () => {
-
-    if (input.value.trim()) {
-      clearError(input);
-    }
-
-  });
-
+loginView.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{if(input.value.trim())clearError(input)}));
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+event.preventDefault();if(!validateLogin())return;
+const button=event.currentTarget.querySelector(".primary-btn");
+const payload={identity:document.getElementById("loginIdentity").value.trim(),password:document.getElementById("loginPassword").value};
+button.disabled=true;button.textContent="Please wait…";
+try{
+const response=await fetch(LOGIN_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+const result=await response.json().catch(()=>({}));
+if(!response.ok)throw new Error(result.message||"Login is not available yet.");
+if(result.token)localStorage.setItem("statusvault_session_token_v1",result.token);
+location.href=result.redirect||DASHBOARD_URL;
+}catch(error){
+showError(document.getElementById("loginIdentity"),error.message||"Unable to log in.");
+}finally{button.disabled=false;button.textContent="Login"}
 });
-
-/* LOGIN - BACKEND PLACEHOLDER */
-
-document.getElementById("loginForm").addEventListener("submit", async event => {
-
-  event.preventDefault();
-
-  if (!validateLogin()) return;
-
-  const button = event.currentTarget.querySelector(".primary-btn");
-
-  const payload = {
-
-    identity: document.getElementById("loginIdentity").value.trim(),
-
-    password: document.getElementById("loginPassword").value
-
-  };
-
-  button.disabled = true;
-  button.textContent = "Please wait…";
-
-  try {
-
-    const response = await fetch(LOGIN_API_URL, {
-
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify(payload)
-
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-
-      throw new Error(
-        result.message || "Login is not available yet."
-      );
-
-    }
-
-    if (result.token) {
-
-      localStorage.setItem(
-        "statusvault_session_token_v1",
-        result.token
-      );
-
-    }
-
-    window.location.href = result.redirect || DASHBOARD_URL;
-
-  } catch (error) {
-
-    showError(
-      document.getElementById("loginIdentity"),
-      error.message || "Unable to log in."
-    );
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Login";
-
-  }
-
-});
-
 </script>
-
 </body>
 </html>
