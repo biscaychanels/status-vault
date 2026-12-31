@@ -61,6 +61,11 @@ body.dark .benefit-pulse{border-color:#007AFF;box-shadow:0 0 0 3px rgba(0,122,25
 .benefit strong{font-weight:750}
 .open-vault{width:100%;min-height:57px;border:0;border-radius:999px;color:#fff;background:linear-gradient(105deg,var(--blue),#07378F 48%,#D69A00 100%);box-shadow:0 12px 25px rgba(0,37,131,.17),inset 0 1px 0 rgba(255,255,255,.2);font-size:15px;font-weight:750;letter-spacing:-.4px;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
 .open-vault:active{transform:scale(.985)}
+.no-upgrade{padding:24px 20px;border:1px solid var(--line);border-radius:25px;background:var(--field);text-align:center;box-shadow:0 8px 24px rgba(16,24,40,.035)}
+.no-upgrade-icon{width:52px;height:52px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;background:#FFF0C8;color:#856000;font-size:23px}
+body.dark .no-upgrade-icon{background:#323236;color:#FFB800}
+.no-upgrade h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.8px}
+.no-upgrade p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
 .transfer-view{display:none;animation:fadeSlide .35s ease both}
 .transfer-view.active{display:block}
 .package-view.hidden{display:none}
@@ -114,22 +119,28 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 <div><p class="brand-name">Status<span>Vault</span></p><p class="brand-tagline">Your value. Your momentum.</p></div>
 </section>
 <section class="content-area package-view" id="packageView">
-<p class="eyebrow">Membership</p><h1>Choose your<br>Vault package.</h1>
-<p class="subtitle">Explore the available packages and choose the membership that works for you.</p>
-<div class="deposit-card"><div><div class="deposit-label">DEPOSIT WALLET</div><div class="deposit-amount">₦0.00</div></div><button class="deposit-button" id="depositButton">Deposit</button></div>
-<div class="package-grid">
-<article class="package-card">
+<p class="eyebrow" id="membershipEyebrow">Membership</p>
+<h1 id="packageHeading">Choose your<br>Vault package.</h1>
+<p class="subtitle" id="packageSubtitle">Explore the available packages and choose the membership that works for you.</p>
+<div class="deposit-card" id="depositCard"><div><div class="deposit-label">DEPOSIT WALLET</div><div class="deposit-amount">₦0.00</div></div><button class="deposit-button" id="depositButton">Deposit</button></div>
+<div class="package-grid" id="packageGrid">
+<article class="package-card" data-tier="starter">
 <div class="package-top"><div class="package-symbol"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z" fill="currentColor"/></svg></div><div class="package-price-wrap"><p class="package-price">₦3,200</p><div class="package-fee-note">One-time fee</div></div></div>
 <h2 class="package-name">Starter Vault</h2><p class="package-description">Lifetime membership access</p>
 <div class="benefits"><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Daily Earning <strong>₦10,000</strong></span></div><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Status Views <strong>Available</strong></span></div><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Loan <strong>Unavailable</strong></span></div></div>
 <button class="open-vault" data-package="starter">Open Starter Vault</button>
 </article>
-<article class="package-card">
+<article class="package-card" data-tier="expert">
 <div class="package-top"><div class="package-symbol"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z" fill="currentColor"/></svg></div><div class="package-price-wrap"><p class="package-price">₦6,500</p><div class="package-fee-note">One-time fee</div></div></div>
 <h2 class="package-name">Expert Vault</h2><p class="package-description">Lifetime membership access</p>
 <div class="benefits"><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Daily Earnings <strong>₦25,000</strong></span></div><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Status Views <strong>and Upload</strong></span></div><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Loan <strong>Available · Unlimited</strong></span></div></div>
 <button class="open-vault" data-package="expert">Open Expert Vault</button>
 </article>
+</div>
+<div class="no-upgrade" id="noUpgrade" hidden>
+<div class="no-upgrade-icon">✓</div>
+<h2>You're on the highest package</h2>
+<p>Your Expert Vault membership already gives you access to the highest available package.</p>
 </div>
 </section>
 <section class="content-area transfer-view" id="transferView">
@@ -156,10 +167,26 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 <script>
 const $=id=>document.getElementById(id);
 function readStorage(key,fallback=null){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+const activation=readStorage("statusvault_activation_v1",{});
+const isActive=activation.active===true;
+const currentPackage=String(activation.package||"").toLowerCase();
+const isStarter=isActive&&currentPackage==="starter";
+const isExpert=isActive&&currentPackage==="expert";
 
-/* Existing members can now open this page to upgrade.
-   Do not redirect activated accounts back to the dashboard. */
-
+/* Show only the next available package to an existing member. */
+if(isActive){
+$("membershipEyebrow").textContent="Membership upgrade";
+$("packageHeading").innerHTML="Upgrade your<br>Vault package.";
+$("packageSubtitle").textContent=isStarter?"Move up to Expert Vault and unlock the higher membership benefits.":"";
+$("depositCard").hidden=true;
+if(isStarter){
+document.querySelector('[data-tier="starter"]').hidden=true;
+}else if(isExpert){
+document.querySelectorAll(".package-card").forEach(card=>card.hidden=true);
+$("noUpgrade").hidden=false;
+$("packageSubtitle").textContent="Your current membership is already at the highest available level.";
+}
+}
 const packages={
 starter:{name:"Starter Vault",price:3200,benefits:[["earn","Daily Earning ₦10,000"],["views","Status Views Available"],["loan","Loan Unavailable"]]},
 expert:{name:"Expert Vault",price:6500,benefits:[["earn","Daily Earnings ₦25,000"],["upload","Status Views and Upload"],["loan","Loan Available · Unlimited"]]}
@@ -174,6 +201,8 @@ let selectedPackage="starter";
 function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
 function openTransfer(packageKey){
 if(!packages[packageKey])return;
+if(isActive&&packageKey!=="expert"){showToast("Only the higher package is available");return}
+if(isExpert){showToast("You're already on the highest package");return}
 selectedPackage=packageKey;
 const plan=packages[packageKey];
 $("packageView").classList.add("hidden");
@@ -203,7 +232,12 @@ showToast("Account number copied");
 $("madePayment").onclick=()=>{
 const plan=packages[selectedPackage];
 localStorage.setItem("statusvault_activation_v1",JSON.stringify({
-active:true,package:selectedPackage,packageName:plan.name,activatedAt:new Date().toISOString(),demo:true
+...activation,
+active:true,
+package:selectedPackage,
+packageName:plan.name,
+activatedAt:new Date().toISOString(),
+demo:true
 }));
 location.href="dashboard.html";
 };
