@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -173,7 +174,7 @@ body.dark .toast{background:#323236;color:#F5F5F7;border:1px solid #3A3A3E}
 <button class="drawer-item" id="drawerUpgrade"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Upgrade</button>
 <button class="drawer-item" id="drawerWithdraw"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M15 14h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Withdraw</button>
 <button class="drawer-item" id="drawerEarn"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M17 7.5c0-1.7-2-3-5-3s-5 1.3-5 3 2 2.5 5 3 5 1.3 5 3-2 3-5 3-5-1.3-5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Earn</button>
-<button class="drawer-item" id="drawerProfile"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c.7-4.2 3.3-6.3 8-6.3s7.3 2.1 8 6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Profile</button>
+<button class="drawer-item" id="drawerProfile"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c.7-4.2 3.3-6.3 8-6.3s7.3 2.1 8 6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Settings</button>
 </nav>
 <button class="logout-button" id="logoutButton"><span>Logout</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </aside>
@@ -235,10 +236,10 @@ closeSupport();
 
 function upgrade(){location.href="vault.html"}
 function withdraw(){location.href="cashout.html"}
-function profile(){location.href="profile.html"}
+function settings(){location.href="settings.html"}
 $("upgradeButton").onclick=upgrade;$("drawerUpgrade").onclick=upgrade;
 $("withdrawButton").onclick=withdraw;$("drawerWithdraw").onclick=withdraw;
-$("settingsButton").onclick=profile;$("drawerProfile").onclick=profile;
+$("settingsButton").onclick=settings;$("drawerProfile").onclick=settings;
 $("vaultButton").onclick=()=>(location.href="status.html");
 $("drawerEarn").onclick=()=>(location.href="status.html");
 $("promoteButton").onclick=()=>$("referralSection").scrollIntoView({behavior:"smooth",block:"start"});
@@ -251,7 +252,6 @@ localStorage.removeItem("statusvault_session_token_v1");
 location.href="index.html";
 };
 
-/* WALLET AND STATUS REWARD SYNCHRONISATION */
 const SV_BALANCE_KEY="statusvault_wallet_balance_v1";
 const SV_HISTORY_KEY="statusvault_transaction_history_v1";
 
@@ -298,7 +298,7 @@ if(target==="home")location.href="dashboard.html";
 if(target==="status")location.href="status.html";
 if(target==="loan")location.href="loan.html";
 if(target==="cashout")location.href="cashout.html";
-if(target==="profile")location.href="profile.html";
+if(target==="settings"||target==="profile")location.href="settings.html";
 }
 });
 </script>
