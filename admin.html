@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#E5E8EF">
+<title>StatusVault — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--blue:#002583;--mustard:#FFB800;--surface:#E5E8EF;--ink:#101828;
+--muted:#667085;--card:#fff;--soft:#F0F2F8;--line:#E9E7E2;
+--green:#238653;--green-bg:#E8F5EE;--red:#D94B48;--red-bg:#FCEEEE;
+--amber:#A96A12;--amber-bg:#FFF5E5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--surface)}
+body{margin:0;min-height:100vh;padding-bottom:115px;background:radial-gradient(circle at 5% 0%,rgba(255,184,0,.09),transparent 27rem),radial-gradient(circle at 100% 35%,rgba(0,37,131,.06),transparent 30rem),var(--surface);color:var(--ink);font-family:Poppins,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.45px;-webkit-font-smoothing:antialiased}
+body.dark{--surface:#1D1D1F;--ink:#F5F5F7;--muted:#AAAAAA;--card:#29292C;--soft:#323236;--line:#3A3A3E;--green-bg:#18382A;--green:#7DD5A4;--red-bg:#432525;--red:#FF9290;--amber-bg:#40321C;--amber:#F5C36D;background:#1D1D1F}
+button,input{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+.app{width:min(100%,650px);margin:auto}
+.header{height:82px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1.2px;color:var(--ink)}
+.brand span{color:var(--blue)}
+body.dark .brand span{color:#7DB7FF}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-label{font-size:12px;color:var(--muted);font-weight:600}
+.icon-button{width:46px;height:46px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);display:grid;place-items:center}
+.icon-button svg{width:22px;height:22px}
+.main{padding:25px 20px 35px}
+.page-title{margin:0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-1.5px}
+.page-subtitle{margin:8px 0 27px;color:var(--muted);font-size:14px;line-height:1.6}
+.section{margin-top:28px}
+.section-title{font-size:19px;font-weight:800;letter-spacing:-.7px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:19px;box-shadow:0 5px 18px rgba(0,0,0,.018)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-card{min-height:135px;padding:17px;border:1px solid var(--line);border-radius:21px;background:var(--card)}
+.stat-icon{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;background:var(--soft);color:var(--blue);margin-bottom:13px}
+body.dark .stat-icon{color:#7DB7FF}
+.stat-icon svg{width:20px;height:20px}
+.stat-value{font-size:27px;font-weight:800;letter-spacing:-1px;line-height:1.2}
+.stat-label{margin-top:5px;color:var(--muted);font-size:11px;font-weight:600;line-height:1.4}
+.field-label{display:block;margin-bottom:8px;font-size:12px;font-weight:700}
+.input{width:100%;height:49px;padding:0 13px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);outline:none;font-size:13px;min-width:0}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,37,131,.08)}
+body.dark .input:focus{border-color:#7DB7FF}
+.input::placeholder{color:var(--muted)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.price-field{min-width:0}
+.price-field .input{font-weight:650}
+.inline-save{display:flex;gap:9px;align-items:center}
+.inline-save .input{flex:1;min-width:0}
+.primary-button{height:47px;padding:0 18px;border:0;border-radius:14px;background:var(--blue);color:white;font-size:12px;font-weight:750;white-space:nowrap}
+body.dark .primary-button{background:#007AFF}
+.primary-button:disabled{opacity:.5;cursor:not-allowed}
+.secondary-button{height:43px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:700}
+.note{margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.divider{height:1px;background:var(--line);margin:17px 0}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0}
+.setting-row:first-child{padding-top:2px}
+.setting-row:last-of-type{padding-bottom:4px}
+.setting-copy{min-width:0;flex:1}
+.setting-copy strong{display:block;font-size:14px;font-weight:750}
+.setting-copy span{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.5}
+.switch{position:relative;width:58px;height:34px;flex:none;border:0;border-radius:30px;background:#D5D3CF;padding:4px;transition:.2s}
+.switch:after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002;transition:.2s}
+.switch.on{background:var(--blue)}
+body.dark .switch.on{background:#007AFF}
+.switch.on:after{transform:translateX(24px)}
+.switch:disabled{opacity:.5;cursor:not-allowed}
+.footer{position:fixed;z-index:25;left:0;bottom:0;width:100%;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:9px;background:var(--card);border-top:1px solid var(--line)}
+.footer-button{height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);font-size:12px;font-weight:750}
+.footer-button svg{width:19px;height:19px}
+.footer-button.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.drawer-overlay{position:fixed;z-index:50;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:.25s}
+.drawer-overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;z-index:51;right:0;top:0;bottom:0;width:min(84%,340px);padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 20px);background:var(--card);transform:translateX(105%);transition:transform .28s ease;box-shadow:-15px 0 45px rgba(0,0,0,.13)}
+.drawer.open{transform:translateX(0)}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}
+.drawer-heading{font-size:18px;font-weight:800}
+.drawer-status{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid var(--line);border-radius:20px;background:var(--soft)}
+.ring{width:58px;height:58px;position:relative;flex:none;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:58px;height:58px;animation:spin 3s linear infinite}
+.ring strong{font-size:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drawer-status-copy{flex:1;min-width:0}
+.drawer-status-copy strong{display:block;font-size:13px}
+.drawer-status-copy span{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+.theme-switch{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.theme-switch svg{width:20px;height:20px}
+.drawer-nav{display:grid;gap:9px;margin-top:22px}
+.drawer-link{height:55px;padding:0 15px;display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;text-align:left}
+.drawer-link svg{width:20px;height:20px;color:var(--muted)}
+.drawer-link.active{background:var(--soft)}
+.drawer-bottom{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 22px)}
+.drawer-bottom button{width:100%}
+.payout-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px;margin:0 0 15px;scrollbar-width:none}
+.payout-tabs::-webkit-scrollbar{display:none}
+.tab{height:42px;padding:0 17px;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:12px;font-weight:600}
+.tab.active{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.request-card{padding:17px;margin-bottom:12px;border:1px solid var(--line);border-radius:21px;background:var(--card)}
+.request-top{display:flex;align-items:flex-start;gap:12px}
+.avatar{width:48px;height:48px;flex:none;border-radius:50%;background:var(--soft);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.request-user{flex:1;min-width:0}
+.request-user strong{display:block;font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.request-user span{display:block;margin-top:3px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.request-amount{text-align:right;flex:none}
+.request-amount strong{display:block;font-size:16px;font-weight:800}
+.request-amount span{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.request-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+.status-pill{padding:9px 13px;border-radius:999px;font-size:10px;font-weight:750}
+.status-pill.pending{background:var(--amber-bg);color:var(--amber)}
+.status-pill.approved{background:var(--green-bg);color:var(--green)}
+.status-pill.rejected{background:var(--red-bg);color:var(--red)}
+.action-pill{height:39px;padding:0 15px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-size:11px;font-weight:750}
+.action-pill.approve{background:var(--green-bg);color:var(--green)}
+.action-pill.reject{background:var(--red-bg);color:var(--red)}
+.action-pill:disabled{opacity:.5}
+.request-actions .spacer{flex:1}
+.search-card{padding:15px;margin-bottom:13px}
+.search-row{display:flex;gap:9px}
+.search-row .input{flex:1}
+.search-row .primary-button{height:49px}
+.user-card{padding:17px;margin-bottom:12px;border:1px solid var(--line);border-radius:21px;background:var(--card)}
+.user-top{display:flex;align-items:center;gap:12px}
+.user-avatar{width:52px;height:52px;flex:none;overflow:hidden;border-radius:50%;background:var(--soft)}
+.user-avatar img{width:100%;height:100%;object-fit:cover}
+.user-info{flex:1;min-width:0}
+.user-info strong{display:block;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.user-info span{display:block;margin-top:4px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.ref-count{padding:9px 11px;border-radius:14px;background:var(--soft);font-size:10px;font-weight:750;white-space:nowrap}
+.user-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.user-meta span{display:block;color:var(--muted);font-size:10px}
+.user-meta strong{display:block;margin-top:5px;font-size:12px;overflow-wrap:anywhere}
+.empty-state{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px;font-size:12px;line-height:1.7}
+.modal{position:fixed;z-index:70;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55)}
+.modal.open{display:flex}
+.modal-box{width:min(100%,440px);max-height:85vh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.modal-head h2{margin:0;font-size:18px;font-weight:800}
+.modal-close{width:35px;height:35px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:21px}
+.detail-list{display:grid;gap:12px}
+.detail-item{padding:13px;border-radius:14px;background:var(--soft)}
+.detail-item label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.detail-item strong{font-size:13px;overflow-wrap:anywhere}
+.account-number-row{display:flex;align-items:center;gap:8px}
+.account-number-row strong{flex:1;min-width:0}
+.copy-button{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);display:grid;place-items:center}
+.copy-button svg{width:16px;height:16px}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:25px 20px}
+.login-box{width:min(100%,410px);padding:25px;border:1px solid var(--line);border-radius:25px;background:var(--card);box-shadow:0 12px 40px rgba(0,0,0,.05)}
+.login-box .brand{margin-bottom:25px}
+.login-box h1{font-size:26px;margin:0 0 7px;letter-spacing:-1px}
+.login-box p{margin:0 0 23px;color:var(--muted);font-size:12px;line-height:1.6}
+.login-field{margin-bottom:14px}
+.login-submit{width:100%;margin-top:7px}
+.message{margin-top:12px;font-size:11px;line-height:1.6;color:var(--muted)}
+.message.error{color:var(--red)}
+.message.success{color:var(--green)}
+.loading{opacity:.6;pointer-events:none}
+@media(max-width:380px){
+.main{padding-left:16px;padding-right:16px}
+.header{padding:0 16px}
+.stat-card{padding:14px;min-height:125px}
+.stat-value{font-size:24px}
+.card{padding:15px}
+.footer{padding-left:10px;padding-right:10px;gap:7px}
+.footer-button{font-size:11px;gap:5px}
+.request-card,.user-card{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ADMIN LOGIN -->
+<section id="loginScreen" class="login-screen">
+<div class="login-box">
+<div class="brand">STATUS<span>VAULT</span></div>
+<h1>Admin login</h1>
+<p>Sign in to manage your StatusVault platform.</p>
+<form id="loginForm">
+<div class="login-field">
+<label class="field-label" for="adminUsername">Username</label>
+<input class="input" id="adminUsername" name="username" autocomplete="username" placeholder="Enter admin username" required>
+</div>
+<div class="login-field">
+<label class="field-label" for="adminPassword">Password</label>
+<input class="input" id="adminPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+</div>
+<button class="primary-button login-submit" id="loginSubmit" type="submit">Sign in</button>
+<div class="message" id="loginMessage">Admin credentials will be verified securely by the backend.</div>
+</form>
+</div>
+</section>
+
+<!-- ADMIN APP -->
+<div id="adminApp" class="hidden">
+<header class="header">
+<div class="brand">STATUS<span>VAULT</span></div>
+<div class="header-right">
+<span class="header-label">ADMIN PANEL</span>
+<button class="icon-button" id="menuButton" aria-label="Open menu">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+</div>
+</header>
+
+<main class="main">
+<!-- HOME -->
+<section id="homePage" class="page-view">
+<h1 class="page-title">Dashboard</h1>
+<p class="page-subtitle">Monitor and manage your StatusVault platform.</p>
+
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+<div class="stat-value" id="totalAccounts">—</div>
+<div class="stat-label">Activated accounts</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="m19 8 2 2-4 4-2-2"/></svg></div>
+<div class="stat-value" id="referredAccounts">—</div>
+<div class="stat-label">Referred accounts</div>
+</div>
+</div>
+
+<section class="section">
+<h2 class="section-title">Update Price</h2>
+<div class="card">
+<div class="price-grid">
+<div class="price-field">
+<label class="field-label" for="starterPrice">Starter</label>
+<input class="input" id="starterPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="Starter price">
+</div>
+<div class="price-field">
+<label class="field-label" for="expertPrice">Expert</label>
+<input class="input" id="expertPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="Expert price">
+</div>
+</div>
+<button class="primary-button" id="savePrices" style="margin-top:14px;width:100%">Save prices</button>
+<p class="note">These prices will be used by the frontend package and activation screens once the settings API is connected.</p>
+<div class="message" id="priceMessage"></div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Support URL</h2>
+<div class="card">
+<label class="field-label" for="supportUrl">Support destination</label>
+<div class="inline-save">
+<input class="input" id="supportUrl" type="url" placeholder="https://t.me/your-support">
+<button class="primary-button" id="saveSupport">Save</button>
+</div>
+<p class="note">The frontend will attach the user's message to the support destination when opening it. The exact message format will be handled by the frontend support action.</p>
+<div class="message" id="supportMessage"></div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Payouts</h2>
+<div class="card">
+<div class="setting-row">
+<div class="setting-copy"><strong>All withdrawals</strong><span>Enable or disable withdrawal requests across the platform.</span></div>
+<button class="switch" id="allWithdrawalsSwitch" aria-label="Toggle all withdrawals" aria-pressed="false"></button>
+</div>
+<div class="divider"></div>
+<div class="setting-row">
+<div class="setting-copy"><strong>Status Wallet</strong><span>Allow Status Wallet withdrawals.</span></div>
+<button class="switch" id="statusWalletSwitch" aria-label="Toggle Status Wallet withdrawals" aria-pressed="false"></button>
+</div>
+<div class="divider"></div>
+<div class="setting-row">
+<div class="setting-copy"><strong>Sales Wallet</strong><span>Allow Sales Wallet withdrawals.</span></div>
+<button class="switch" id="salesWalletSwitch" aria-label="Toggle Sales Wallet withdrawals" aria-pressed="false"></button>
+</div>
+<div class="divider"></div>
+<p class="note" style="margin:0">Only one wallet can be enabled at a time. The global withdrawal switch must also be enabled for requests to be accepted.</p>
+<div class="message" id="payoutSettingsMessage"></div>
+</div>
+</section>
+</section>
+
+<!-- PAYOUTS -->
+<section id="payoutsPage" class="page-view hidden">
+<h1 class="page-title">Payouts</h1>
+<p class="page-subtitle">Control withdrawals and review requests.</p>
+<div class="section">
+<h2 class="section-title">Withdrawal requests</h2>
+<div class="payout-tabs" id="payoutTabs">
+<button class="tab active" data-filter="all">All</button>
+<button class="tab" data-filter="pending">Pending</button>
+<button class="tab" data-filter="approved">Approved</button>
+<button class="tab" data-filter="rejected">Rejected</button>
+</div>
+<div id="payoutList"></div>
+</div>
+</section>
+
+<!-- USERS -->
+<section id="usersPage" class="page-view hidden">
+<h1 class="page-title">Users</h1>
+<p class="page-subtitle">Recently activated accounts and user records.</p>
+<div class="card search-card">
+<form id="userSearchForm" class="search-row">
+<input class="input" id="userSearchInput" type="search" placeholder="Search email or username" autocomplete="off">
+<button class="primary-button" type="submit">Search</button>
+</form>
+<p class="note" id="userResultNote">Showing the 15 most recently activated users.</p>
+</div>
+<div id="usersList"></div>
+</section>
+</main>
+
+<footer class="footer">
+<button class="footer-button active" data-page="home">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>Home
+</button>
+<button class="footer-button" data-page="payouts">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Payouts
+</button>
+<button class="footer-button" data-page="users">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users
+</button>
+</footer>
+</div>
+
+<!-- SLIDE-OUT MENU -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-top">
+<div class="drawer-heading">Menu</div>
+<button class="icon-button" id="closeDrawer" aria-label="Close menu">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+</button>
+</div>
+<div class="drawer-status">
+<div class="ring">
+<svg viewBox="0 0 58 58" fill="none">
+<circle cx="29" cy="29" r="25" stroke="currentColor" opacity=".13" stroke-width="3"/>
+<circle cx="29" cy="29" r="25" stroke="#007AFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 157"/>
+</svg>
+<strong id="systemPercent">0%</strong>
+</div>
+<div class="drawer-status-copy">
+<strong>System status</strong>
+<span id="systemStatusText">Waiting for backend connection</span>
+</div>
+<button class="theme-switch" id="drawerTheme" aria-label="Toggle theme">
+<svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+</button>
+</div>
+<nav class="drawer-nav">
+<button class="drawer-link" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>Home</button>
+<button class="drawer-link" data-page="payouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>Payouts</button>
+<button class="drawer-link" data-page="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/></svg>Users</button>
+</nav>
+<div class="drawer-bottom">
+<button class="secondary-button" id="logoutButton">Log out</button>
+</div>
+</aside>
+
+<!-- PAYOUT DETAIL MODAL -->
+<div class="modal" id="payoutModal">
+<div class="modal-box">
+<div class="modal-head"><h2>Withdrawal details</h2><button class="modal-close" data-close="payoutModal">×</button></div>
+<div id="payoutDetails" class="detail-list"></div>
+</div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/*
+ STATUSVAULT ADMIN FRONTEND
+ ---------------------------------
+ Expected backend endpoints (to be created later):
+
+ POST /api/admin/login
+   { username, password }
+   -> { token, admin }
+
+ GET /api/admin/overview
+   -> { activatedAccounts, referredAccounts, starterPrice, expertPrice,
+        supportUrl, withdrawals: { enabled, statusWallet, salesWallet } }
+
+ PUT /api/admin/settings
+   { starterPrice, expertPrice, supportUrl,
+     withdrawals: { enabled, statusWallet, salesWallet } }
+
+ GET /api/admin/payouts?status=all
+   -> { requests: [...] }
+
+ PATCH /api/admin/payouts/:id
+   { status: "approved" | "rejected" }
+
+ GET /api/admin/users?limit=15
+ GET /api/admin/users?search=email-or-username
+
+ Expected payout record:
+ {
+   id, username, email, amount, wallet, status, createdAt,
+   bank: { accountName, accountNumber, bankName }
+ }
+
+ Expected user record:
+ {
+   id, username, email, avatar, activatedAt,
+   referrerUsername, referralCount
+ }
+
+ The password is never stored in localStorage.
+ The backend must hash and verify the admin password securely.
+*/
+
+const API_BASE="";
+const TOKEN_KEY="statusvault_admin_token_v1";
+const THEME_KEY="statusvault_admin_theme_v1";
+const $=id=>document.getElementById(id);
+
+let adminToken=localStorage.getItem(TOKEN_KEY)||"";
+let currentPage="home";
+let payoutFilter="all";
+let payoutCache=[];
+let userCache=[];
+let settingsState={
+ starterPrice:"",
+ expertPrice:"",
+ supportUrl:"",
+ withdrawals:{enabled:false,statusWallet:false,salesWallet:false}
+};
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function money(value){
+return "₦"+Number(value||0).toLocaleString("en-NG");
+}
+
+function toast(message){
+const node=$("toast");
+node.textContent=message;
+node.classList.remove("hidden");
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>node.classList.add("hidden"),2500);
+}
+
+function setMessage(id,message,type=""){
+const node=$(id);
+node.textContent=message;
+node.className="message"+(type?" "+type:"");
+}
+
+function authHeaders(extra={}){
+return{
+...extra,
+...(adminToken?{"Authorization":"Bearer "+adminToken}:{})
+};
+}
+
+async function api(path,options={}){
+const response=await fetch(API_BASE+path,{
+...options,
+headers:authHeaders({
+...(options.body?{"Content-Type":"application/json"}:{}),
+...(options.headers||{})
+})
+});
+
+let data={};
+try{data=await response.json()}catch{}
+
+if(response.status===401){
+logout(false);
+throw new Error(data.message||"Your admin session has expired. Please sign in again.");
+}
+
+if(!response.ok){
+throw new Error(data.message||"Request failed ("+response.status+").");
+}
+return data;
+}
+
+/* Login */
+function showLogin(){
+$("loginScreen").classList.remove("hidden");
+$("adminApp").classList.add("hidden");
+}
+
+function showAdmin(){
+$("loginScreen").classList.add("hidden");
+$("adminApp").classList.remove("hidden");
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+event.preventDefault();
+
+const username=$("adminUsername").value.trim();
+const password=$("adminPassword").value;
+if(!username||!password)return;
+
+const button=$("loginSubmit");
+button.disabled=true;
+button.textContent="Signing in...";
+setMessage("loginMessage","Verifying credentials...");
+
+try{
+const result=await fetch(API_BASE+"/api/admin/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({username,password})
+});
+
+let data={};
+try{data=await result.json()}catch{}
+
+if(!result.ok)throw new Error(data.message||"Login failed. Check your credentials.");
+
+if(!data.token)throw new Error("The login API did not return an admin session token.");
+
+adminToken=data.token;
+localStorage.setItem(TOKEN_KEY,adminToken);
+$("adminPassword").value="";
+showAdmin();
+await initializeAdmin();
+}catch(error){
+setMessage("loginMessage",error.message,"error");
+}finally{
+button.disabled=false;
+button.textContent="Sign in";
+}
+});
+
+/* Logout */
+function logout(showToast=true){
+adminToken="";
+localStorage.removeItem(TOKEN_KEY);
+showLogin();
+if(showToast)setMessage("loginMessage","You have been logged out.","success");
+}
+$("logoutButton").onclick=()=>logout();
+
+/* Navigation */
+function navigate(page){
+if(!["home","payouts","users"].includes(page))return;
+currentPage=page;
+
+document.querySelectorAll(".page-view").forEach(el=>el.classList.add("hidden"));
+$(page+"Page").classList.remove("hidden");
+
+document.querySelectorAll(".footer-button").forEach(button=>{
+button.classList.toggle("active",button.dataset.page===page);
+});
+document.querySelectorAll(".drawer-link").forEach(button=>{
+button.classList.toggle("active",button.dataset.page===page);
+});
+
+closeDrawer();
+
+if(page==="payouts")loadPayouts();
+if(page==="users")loadUsers();
+}
+document.querySelectorAll("[data-page]").forEach(button=>{
+button.addEventListener("click",()=>navigate(button.dataset.page));
+});
+
+/* Drawer */
+function openDrawer(){
+$("drawer").classList.add("open");
+$("drawerOverlay").classList.add("open");
+}
+function closeDrawer(){
+$("drawer").classList.remove("open");
+$("drawerOverlay").classList.remove("open");
+}
+$("menuButton").onclick=openDrawer;
+$("closeDrawer").onclick=closeDrawer;
+$("drawerOverlay").onclick=closeDrawer;
+
+/* Theme */
+function applyTheme(){
+const dark=localStorage.getItem(THEME_KEY)==="dark";
+document.body.classList.toggle("dark",dark);
+document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";
+document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF";
+$("themeIcon").innerHTML=dark
+?'<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'
+:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+}
+$("drawerTheme").onclick=()=>{
+localStorage.setItem(THEME_KEY,localStorage.getItem(THEME_KEY)==="dark"?"light":"dark");
+applyTheme();
+};
+applyTheme();
+
+/* Dashboard overview */
+async function loadOverview(){
+try{
+const data=await api("/api/admin/overview");
+$("totalAccounts").textContent=Number(data.activatedAccounts??0).toLocaleString("en-NG");
+$("referredAccounts").textContent=Number(data.referredAccounts??0).toLocaleString("en-NG");
+
+if(data.starterPrice!==undefined)$("starterPrice").value=data.starterPrice;
+if(data.expertPrice!==undefined)$("expertPrice").value=data.expertPrice;
+if(data.supportUrl!==undefined)$("supportUrl").value=data.supportUrl;
+
+if(data.withdrawals){
+settingsState.withdrawals={
+enabled:!!data.withdrawals.enabled,
+statusWallet:!!data.withdrawals.statusWallet,
+salesWallet:!!data.withdrawals.salesWallet
+};
+renderWithdrawalSwitches();
+}
+$("systemPercent").textContent="100%";
+$("systemStatusText").textContent="Connected to admin API";
+}catch(error){
+$("totalAccounts").textContent="—";
+$("referredAccounts").textContent="—";
+$("systemPercent").textContent="—";
+$("systemStatusText").textContent="Backend not connected";
+console.warn("Admin overview:",error.message);
+}
+}
+
+/* Save platform settings */
+async function saveSettings(payload,messageId,button){
+button.disabled=true;
+const original=button.textContent;
+button.textContent="Saving...";
+try{
+await api("/api/admin/settings",{
+method:"PUT",
+body:JSON.stringify(payload)
+});
+setMessage(messageId,"Changes saved successfully.","success");
+}catch(error){
+setMessage(messageId,error.message,"error");
+}finally{
+button.disabled=false;
+button.textContent=original;
+}
+}
+
+$("savePrices").onclick=()=>{
+const starter=Number($("starterPrice").value);
+const expert=Number($("expertPrice").value);
+
+if($("starterPrice").value===""||$("expertPrice").value===""||starter<0||expert<0){
+setMessage("priceMessage","Enter valid prices for both packages.","error");
+return;
+}
+saveSettings({starterPrice:starter,expertPrice:expert},"priceMessage",$("savePrices"));
+};
+
+$("saveSupport").onclick=()=>{
+const url=$("supportUrl").value.trim();
+if(!url){
+setMessage("supportMessage","Enter a support URL first.","error");
+return;
+}
+try{
+const parsed=new URL(url);
+if(!["https:","http:"].includes(parsed.protocol))throw Error();
+}catch{
+setMessage("supportMessage","Enter a valid URL beginning with https:// or http://.","error");
+return;
+}
+saveSettings({supportUrl:url},"supportMessage",$("saveSupport"));
+};
+
+/* Withdrawal settings */
+function renderWithdrawalSwitches(){
+const mapping=[
+["allWithdrawalsSwitch","enabled"],
+["statusWalletSwitch","statusWallet"],
+["salesWalletSwitch","salesWallet"]
+];
+mapping.forEach(([id,key])=>{
+const button=$(id);
+button.classList.toggle("on",!!settingsState.withdrawals[key]);
+button.setAttribute("aria-pressed",String(!!settingsState.withdrawals[key]));
+});
+}
+
+async function updateWithdrawalSetting(key){
+const next={...settingsState.withdrawals};
+
+if(key==="enabled"){
+next.enabled=!next.enabled;
+}else{
+const enabling=!next[key];
+next.statusWallet=false;
+next.salesWallet=false;
+next[key]=enabling;
+}
+
+const previous=settingsState.withdrawals;
+settingsState.withdrawals=next;
+renderWithdrawalSwitches();
+
+try{
+await api("/api/admin/settings",{
+method:"PUT",
+body:JSON.stringify({withdrawals:next})
+});
+setMessage("payoutSettingsMessage","Withdrawal settings updated.","success");
+}catch(error){
+settingsState.withdrawals=previous;
+renderWithdrawalSwitches();
+setMessage("payoutSettingsMessage",error.message,"error");
+}
+}
+
+$("allWithdrawalsSwitch").onclick=()=>updateWithdrawalSetting("enabled");
+$("statusWalletSwitch").onclick=()=>updateWithdrawalSetting("statusWallet");
+$("salesWalletSwitch").onclick=()=>updateWithdrawalSetting("salesWallet");
+
+/* Payout requests */
+function formatDate(value){
+if(!value)return "Date unavailable";
+const date=new Date(value);
+if(Number.isNaN(date.getTime()))return String(value);
+return date.toLocaleString("en-NG",{dateStyle:"short",timeStyle:"short"});
+}
+
+function avatarURL(username,email){
+const seed=encodeURIComponent(username||email||"StatusVault");
+return "https://api.dicebear.com/9.x/avataaars/svg?seed="+seed;
+}
+
+function payoutStatusClass(status){
+return ["pending","approved","rejected"].includes(String(status).toLowerCase())?String(status).toLowerCase():"pending";
+}
+
+async function loadPayouts(){
+$("payoutList").innerHTML='<div class="empty-state">Loading withdrawal requests...</div>';
+try{
+const data=await api("/api/admin/payouts?status="+encodeURIComponent(payoutFilter));
+payoutCache=Array.isArray(data.requests)?data.requests:[];
+renderPayouts();
+}catch(error){
+$("payoutList").innerHTML='<div class="empty-state">'+escapeHTML(error.message)+'</div>';
+}
+}
+
+function renderPayouts(){
+const list=payoutCache.filter(item=>payoutFilter==="all"||String(item.status).toLowerCase()===payoutFilter);
+
+if(!list.length){
+$("payoutList").innerHTML='<div class="empty-state">No withdrawal requests found.</div>';
+return;
+}
+
+$("payoutList").innerHTML=list.map(item=>{
+const status=payoutStatusClass(item.status);
+const wallet=String(item.wallet||"Wallet");
+const username=escapeHTML(item.username||"Unknown user");
+const email=escapeHTML(item.email||"No email");
+return `<article class="request-card">
+<div class="request-top">
+<div class="avatar"><img src="${avatarURL(item.username,item.email)}" alt="" loading="lazy"></div>
+<div class="request-user"><strong>${username}</strong><span>${email}</span><span>${escapeHTML(formatDate(item.createdAt))}</span></div>
+<div class="request-amount"><strong>${money(item.amount)}</strong><span>${escapeHTML(wallet)}</span></div>
+</div>
+<div class="request-actions">
+<span class="status-pill ${status}">${status.charAt(0).toUpperCase()+status.slice(1)}</span>
+<button class="action-pill" data-open-payout="${escapeHTML(item.id)}">Open</button>
+<span class="spacer"></span>
+${status==="pending"?`<button class="action-pill approve" data-approve="${escapeHTML(item.id)}">Approve</button><button class="action-pill reject" data-reject="${escapeHTML(item.id)}">Reject</button>`:""}
+</div>
+</article>`;
+}).join("");
+
+document.querySelectorAll("[data-open-payout]").forEach(button=>{
+button.onclick=()=>openPayoutDetails(button.dataset.openPayout);
+});
+document.querySelectorAll("[data-approve]").forEach(button=>{
+button.onclick=()=>changePayoutStatus(button.dataset.approve,"approved",button);
+});
+document.querySelectorAll("[data-reject]").forEach(button=>{
+button.onclick=()=>changePayoutStatus(button.dataset.reject,"rejected",button);
+});
+}
+
+$("payoutTabs").querySelectorAll("[data-filter]").forEach(button=>{
+button.onclick=()=>{
+payoutFilter=button.dataset.filter;
+$("payoutTabs").querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab===button));
+loadPayouts();
+};
+});
+
+async function changePayoutStatus(id,status,button){
+if(!id)return;
+const original=button.textContent;
+button.disabled=true;
+button.textContent="...";
+try{
+await api("/api/admin/payouts/"+encodeURIComponent(id),{
+method:"PATCH",
+body:JSON.stringify({status})
+});
+toast("Request "+status+".");
+await loadPayouts();
+}catch(error){
+toast(error.message);
+button.disabled=false;
+button.textContent=original;
+}
+}
+
+function openPayoutDetails(id){
+const item=payoutCache.find(x=>String(x.id)===String(id));
+if(!item)return;
+
+const bank=item.bank||{};
+const rows=[
+["Username",item.username||"—"],
+["Email",item.email||"—"],
+["Amount",money(item.amount)],
+["Wallet",item.wallet||"—"],
+["Account name",bank.accountName||"Not supplied"],
+["Bank name",bank.bankName||"Not supplied"]
+];
+
+$("payoutDetails").innerHTML=rows.map(([label,value])=>`
+<div class="detail-item"><label>${escapeHTML(label)}</label><strong>${escapeHTML(value)}</strong></div>
+`).join("")+`
+<div class="detail-item">
+<label>Account number</label>
+<div class="account-number-row">
+<strong id="detailAccountNumber">${escapeHTML(bank.accountNumber||"Not supplied")}</strong>
+<button class="copy-button" id="copyAccountNumber" aria-label="Copy account number">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+</button>
+</div>
+</div>
+<div class="detail-item"><label>Request date</label><strong>${escapeHTML(formatDate(item.createdAt))}</strong></div>`;
+
+$("copyAccountNumber").onclick=async()=>{
+const number=String(bank.accountNumber||"");
+if(!number||number==="Not supplied"){toast("No account number available");return}
+try{
+await navigator.clipboard.writeText(number);
+toast("Account number copied");
+}catch{
+toast("Could not copy account number");
+}
+};
+
+$("payoutModal").classList.add("open");
+}
+
+/* Users */
+async function loadUsers(search=""){
+$("usersList").innerHTML='<div class="empty-state">Loading user records...</div>';
+const query=search.trim();
+try{
+const path=query
+?"/api/admin/users?search="+encodeURIComponent(query)
+:"/api/admin/users?limit=15";
+
+const data=await api(path);
+userCache=Array.isArray(data.users)?data.users:[];
+renderUsers();
+$("userResultNote").textContent=query
+?`Search results for "${query}".`
+:"Showing the 15 most recently activated users.";
+}catch(error){
+$("usersList").innerHTML='<div class="empty-state">'+escapeHTML(error.message)+'</div>';
+}
+}
+
+function renderUsers(){
+if(!userCache.length){
+$("usersList").innerHTML='<div class="empty-state">No users found.</div>';
+return;
+}
+
+$("usersList").innerHTML=userCache.map(user=>{
+const username=escapeHTML(user.username||"Unknown user");
+const email=escapeHTML(user.email||"No email");
+const referrer=escapeHTML(user.referrerUsername||"—");
+const activated=formatDate(user.activatedAt);
+const count=Number(user.referralCount||0);
+const avatar=user.avatar||avatarURL(user.username,user.email);
+
+return `<article class="user-card">
+<div class="user-top">
+<div class="user-avatar"><img src="${escapeHTML(avatar)}" alt="" loading="lazy"></div>
+<div class="user-info"><strong>${username}</strong><span>${email}</span><span>Activated: ${escapeHTML(activated)}</span></div>
+<div class="ref-count">${count} refs</div>
+</div>
+<div class="user-meta">
+<div><span>Referrer username</span><strong>${referrer}</strong></div>
+<div><span>Total referrals</span><strong>${count}</strong></div>
+</div>
+</article>`;
+}).join("");
+}
+
+$("userSearchForm").onsubmit=event=>{
+event.preventDefault();
+loadUsers($("userSearchInput").value);
+};
+
+/* Modal controls */
+document.querySelectorAll("[data-close]").forEach(button=>{
+button.onclick=()=>$(button.dataset.close).classList.remove("open");
+});
+$("payoutModal").addEventListener("click",event=>{
+if(event.target===$("payoutModal"))$("payoutModal").classList.remove("open");
+});
+
+/* Start admin */
+async function initializeAdmin(){
+showAdmin();
+navigate("home");
+await loadOverview();
+}
+
+if(adminToken){
+initializeAdmin();
+}else{
+showLogin();
+}
+</script>
+</body>
+</html>
