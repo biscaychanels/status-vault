@@ -60,7 +60,14 @@ module.exports = api({
 
     const payment = result.data || result;
 
-    if (String(payment.reference || "") !== String(reference)) {
+    const returnedReference = String(
+      payment.reference || result.reference || ""
+    ).trim();
+
+    if (
+      returnedReference &&
+      returnedReference !== String(reference).trim()
+    ) {
       return api.json(res, 400, {
         message: "Payment reference mismatch."
       });
