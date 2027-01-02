@@ -3,7 +3,7 @@ const api = require("../../lib/api-handler");
 const crypto = require("crypto");
 
 const PACKAGES = {
-  starter: 3200,
+  starter: 100,
   expert: 6500
 };
 
