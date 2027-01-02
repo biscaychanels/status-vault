@@ -191,6 +191,7 @@ const currentPackage=String(activation.package||"").toLowerCase();
 const isStarter=isActive&&currentPackage==="starter";
 const isExpert=isActive&&currentPackage==="expert";
 const account=read("statusvault_account_details_v1",read("statusvault_pending_registration_v1",{}))||{};
+const pendingRegistration=read("statusvault_pending_registration_v1",{});
 const displayName=(account.fullName||[account.firstName,account.lastName].filter(Boolean).join(" ")||"Your name").trim();
 $("drawerName").textContent=displayName;
 $("packagePill").textContent=isActive?(activation.packageName||(isExpert?"Expert Vault":"Starter Vault")):"Not activated";
@@ -218,7 +219,15 @@ const PAYMENT_KEY="statusvault_current_payment_v1";
 let selectedPackage="starter",currentPayment=null,paymentReady=false,requestId=0;
 function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900);}
 const money=n=>`₦${Number(n).toLocaleString("en-NG")}`;
-function customerDetails(){return{customerName:String(account.fullName||[account.firstName,account.lastName].filter(Boolean).join(" ")||account.name||"").trim(),email:String(account.email||"").trim().toLowerCase(),phone:String(account.phone||account.phoneNumber||"").trim(),username:String(account.username||"").trim()};}
+function customerDetails(){
+  return{
+    customerName:String(account.fullName||[account.firstName,account.lastName].filter(Boolean).join(" ")||account.name||"").trim(),
+    email:String(account.email||"").trim().toLowerCase(),
+    phone:String(account.phone||account.phoneNumber||"").trim(),
+    username:String(account.username||"").trim(),
+    password:String(pendingRegistration.password||account.password||"")
+  };
+}
 function buttonState(enabled,label){$("madePayment").disabled=!enabled;$("madePayment").textContent=label;$("madePayment").style.opacity=enabled?"1":".65";}
 function updateBank(payment){$("bankName").textContent=payment.bank_name||"Unavailable";$("accountNumber").textContent=payment.account_number||"Unavailable";$("accountName").textContent=payment.account_name||"Unavailable";}
 function validSavedPayment(payment,key){return payment&&payment.package===key&&payment.reference&&payment.account_number&&payment.expiresAt&&new Date(payment.expiresAt).getTime()>Date.now();}
@@ -266,9 +275,27 @@ $("copyAccount").onclick=async()=>{
 
 $("madePayment").onclick=async()=>{
   if(!currentPayment||!paymentReady){toast("Payment account is not ready");return;}
-  const customer=customerDetails();buttonState(false,"Verifying payment...");
+  const customer=customerDetails();
+  if(!customer.password){
+    toast("Signup password is missing. Please return to registration.");
+    buttonState(true,"I've made payment");
+    return;
+  }
+  buttonState(false,"Verifying payment...");
   try{
-    const response=await fetch("/api/vault/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:currentPayment.reference,package:selectedPackage,customerName:customer.customerName,email:customer.email,phone:customer.phone,username:customer.username})});
+    const response=await fetch("/api/vault/verify-payment",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        reference:currentPayment.reference,
+        package:selectedPackage,
+        customerName:customer.customerName,
+        email:customer.email,
+        phone:customer.phone,
+        username:customer.username,
+        password:customer.password
+      })
+    });
     const result=await response.json();
     if(!response.ok||!result.success||!result.activated){toast(result.message||"Payment has not been confirmed yet");buttonState(true,"I've made payment");return;}
     const latest=read("statusvault_activation_v1",{}),plan=packages[selectedPackage];
