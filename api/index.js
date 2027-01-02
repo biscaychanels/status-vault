@@ -1,3 +1,5 @@
+
+
 const routes = {
   "admin/login": require("../lib/routes/admin-login"),
   "auth/login": require("../lib/routes/auth-login"),
@@ -10,16 +12,20 @@ async function readBody(req) {
   const chunks = [];
 
   for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    chunks.push(
+      Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+    );
   }
 
   return Buffer.concat(chunks);
 }
 
 module.exports = async function handler(req, res) {
-  const routePath = Array.isArray(req.query.path)
-    ? req.query.path.join("/")
-    : String(req.query.path || "");
+  const rawPath = req.query?.path;
+
+  const routePath = Array.isArray(rawPath)
+    ? rawPath.join("/")
+    : String(rawPath || "").replace(/^\/+|\/+$/g, "");
 
   const route = routes[routePath];
 
@@ -37,7 +43,7 @@ module.exports = async function handler(req, res) {
         req.body = rawBody.length
           ? JSON.parse(rawBody.toString("utf8"))
           : {};
-      } catch {
+      } catch (error) {
         return res.status(400).json({
           message: "Invalid JSON request body."
         });
