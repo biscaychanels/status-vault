@@ -64,7 +64,10 @@ h1{margin:0;font-size:clamp(29px,8vw,37px);line-height:1.3;letter-spacing:-1.8px
 </head>
 <body>
 <main class="page">
-<header class="topbar"><a class="help-link" id="helpLink" href="#" target="_blank" rel="noopener noreferrer">Need Help?</a></header>
+<header class="topbar">
+<a class="help-link" id="helpLink" href="#" target="_blank" rel="noopener noreferrer">Need Help?</a>
+</header>
+
 <section class="brand-card" aria-label="StatusVault">
 <div class="brand-mark" aria-hidden="true">
 <svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -76,27 +79,35 @@ h1{margin:0;font-size:clamp(29px,8vw,37px);line-height:1.3;letter-spacing:-1.8px
 </svg>
 </div>
 <div class="brand-divider"></div>
-<div><p class="brand-name">Status<span>Vault</span></p><p class="brand-tagline">Your value. Your momentum.</p></div>
+<div>
+<p class="brand-name">Status<span>Vault</span></p>
+<p class="brand-tagline">Your value. Your momentum.</p>
+</div>
 </section>
+
 <section class="form-area">
 <div id="signupView" class="form-view">
 <p class="eyebrow">Get started</p>
 <h1>Create your<br>account.</h1>
 <p class="intro">Register to continue to your StatusVault account.</p>
+
 <form id="signupForm" class="form-card" autocomplete="on" novalidate>
 <div class="fields">
 <label class="field" data-field="fullName">
 <svg class="field-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7.5" r="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20c.6-3.5 3.1-5.3 7.5-5.3s6.9 1.8 7.5 5.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
 <input id="fullName" name="fullName" type="text" placeholder="Enter full name" autocomplete="name"><span class="field-error"></span>
 </label>
+
 <label class="field" data-field="signupEmail">
 <svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <input id="signupEmail" name="email" type="email" placeholder="Enter email address" autocomplete="email"><span class="field-error"></span>
 </label>
+
 <label class="field" data-field="signupPhone">
 <svg class="field-icon" viewBox="0 0 24 24" fill="none"><path d="M7.1 3.8 9.5 7.7 7.8 9.5c1.1 2.3 2.9 4.1 5.2 5.2l1.8-1.7 3.9 2.4-.6 3.1c-.2.9-1 1.5-1.9 1.5C9.1 19.4 4.6 14.9 4 7.8c-.1-.9.6-1.7 1.5-1.9l1.6-.3Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <input id="signupPhone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" inputmode="numeric" maxlength="11"><span class="field-error"></span>
 </label>
+
 <label class="field" data-field="signupPassword">
 <svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>
 <input id="signupPassword" name="password" type="password" placeholder="Create password" autocomplete="new-password"><button class="password-toggle" type="button" data-toggle="signupPassword">SHOW</button><span class="field-error"></span>
@@ -104,18 +115,22 @@ h1{margin:0;font-size:clamp(29px,8vw,37px);line-height:1.3;letter-spacing:-1.8px
 </div>
 <button class="primary-btn" type="submit">Create Account</button>
 </form>
+
 <p class="switch-copy">Already have an account? <button class="switch-btn" type="button" id="showLogin"><span>Login</span></button></p>
 </div>
+
 <div id="loginView" class="form-view hidden">
 <p class="eyebrow">Welcome back</p>
 <h1>Good to see<br>you again.</h1>
 <p class="intro">Log in to continue to your StatusVault account.</p>
+
 <form id="loginForm" class="form-card" autocomplete="on" novalidate>
 <div class="fields">
 <label class="field" data-field="loginIdentity">
 <svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="m4.5 7 7.5 6 7.5-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <input id="loginIdentity" name="identity" type="text" placeholder="Email or phone number" autocomplete="username"><span class="field-error"></span>
 </label>
+
 <label class="field" data-field="loginPassword">
 <svg class="field-icon" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="11" rx="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>
 <input id="loginPassword" name="password" type="password" placeholder="Enter password" autocomplete="current-password"><button class="password-toggle" type="button" data-toggle="loginPassword">SHOW</button><span class="field-error"></span>
@@ -123,101 +138,317 @@ h1{margin:0;font-size:clamp(29px,8vw,37px);line-height:1.3;letter-spacing:-1.8px
 </div>
 <button class="primary-btn" type="submit">Login</button>
 </form>
+
 <p class="switch-copy">New to StatusVault? <button class="switch-btn" type="button" id="showSignup"><span>Create account</span></button></p>
 </div>
 </section>
+
 <footer class="footer-note">Secure access · StatusVault</footer>
 </main>
+
 <script>
-const HELP_URL="#",DASHBOARD_URL="dashboard.html",LOGIN_API_URL="/api/auth/login";
-document.getElementById("helpLink").href=HELP_URL;
-const signupView=document.getElementById("signupView"),loginView=document.getElementById("loginView");
-function showView(view){
-const isLogin=view==="login",activeView=isLogin?loginView:signupView;
-signupView.classList.toggle("hidden",isLogin);loginView.classList.toggle("hidden",!isLogin);
-activeView.classList.remove("form-view");void activeView.offsetWidth;activeView.classList.add("form-view");
-clearErrors(activeView);
-document.getElementById(isLogin?"loginIdentity":"fullName").focus({preventScroll:true});
+const HELP_URL = "#";
+const DASHBOARD_URL = "dashboard.html";
+const LOGIN_API_URL = "/api/auth/login";
+
+document.getElementById("helpLink").href = HELP_URL;
+
+const signupView = document.getElementById("signupView");
+const loginView = document.getElementById("loginView");
+
+function showView(view) {
+  const isLogin = view === "login";
+  const activeView = isLogin ? loginView : signupView;
+
+  signupView.classList.toggle("hidden", isLogin);
+  loginView.classList.toggle("hidden", !isLogin);
+
+  activeView.classList.remove("form-view");
+  void activeView.offsetWidth;
+  activeView.classList.add("form-view");
+
+  clearErrors(activeView);
+
+  document.getElementById(
+    isLogin ? "loginIdentity" : "fullName"
+  ).focus({ preventScroll: true });
 }
-if(new URLSearchParams(location.search).get("view")==="login")showView("login");
-document.getElementById("showLogin").addEventListener("click",()=>showView("login"));
-document.getElementById("showSignup").addEventListener("click",()=>showView("signup"));
-function showError(input,message){
-const field=input.closest(".field");field.classList.add("has-error");field.querySelector(".field-error").textContent=message;
+
+if (new URLSearchParams(location.search).get("view") === "login") {
+  showView("login");
 }
-function clearError(input){
-const field=input.closest(".field");if(!field)return;
-field.classList.remove("has-error");field.querySelector(".field-error").textContent="";
+
+document.getElementById("showLogin").addEventListener(
+  "click",
+  () => showView("login")
+);
+
+document.getElementById("showSignup").addEventListener(
+  "click",
+  () => showView("signup")
+);
+
+function showError(input, message) {
+  const field = input.closest(".field");
+  field.classList.add("has-error");
+  field.querySelector(".field-error").textContent = message;
 }
-function clearErrors(container){
-container.querySelectorAll(".field").forEach(field=>{field.classList.remove("has-error");const message=field.querySelector(".field-error");if(message)message.textContent=""});
+
+function clearError(input) {
+  const field = input.closest(".field");
+  if (!field) return;
+
+  field.classList.remove("has-error");
+  field.querySelector(".field-error").textContent = "";
 }
-const phoneInput=document.getElementById("signupPhone");
-phoneInput.addEventListener("input",()=>{phoneInput.value=phoneInput.value.replace(/\D/g,"").slice(0,11);if(phoneInput.value.length===11)clearError(phoneInput)});
-phoneInput.addEventListener("paste",event=>{
-event.preventDefault();
-const pasted=(event.clipboardData||window.clipboardData).getData("text");
-phoneInput.value=pasted.replace(/\D/g,"").slice(0,11);
+
+function clearErrors(container) {
+  container.querySelectorAll(".field").forEach(field => {
+    field.classList.remove("has-error");
+
+    const message = field.querySelector(".field-error");
+    if (message) message.textContent = "";
+  });
+}
+
+const phoneInput = document.getElementById("signupPhone");
+
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+
+  if (phoneInput.value.length === 11) {
+    clearError(phoneInput);
+  }
 });
-document.querySelectorAll("[data-toggle]").forEach(button=>button.addEventListener("click",()=>{
-const input=document.getElementById(button.dataset.toggle),visible=input.type==="text";
-input.type=visible?"password":"text";button.textContent=visible?"SHOW":"HIDE";
-}));
-function validateSignup(){
-const fullName=document.getElementById("fullName"),email=document.getElementById("signupEmail"),phone=document.getElementById("signupPhone"),password=document.getElementById("signupPassword");
-let valid=true;clearErrors(signupView);
-if(!fullName.value.trim()){showError(fullName,"Full name is required");valid=false}
-if(!email.value.trim()){showError(email,"Email is required");valid=false}
-else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){showError(email,"Enter a valid email address");valid=false}
-if(!phone.value.trim()){showError(phone,"Phone number is required");valid=false}
-else if(!/^\d{11}$/.test(phone.value)){showError(phone,"Enter exactly 11 digits");valid=false}
-if(!password.value){showError(password,"Password is required");valid=false}
-return valid;
-}
-signupView.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{
-if(!input.closest(".field").classList.contains("has-error"))return;
-const value=input.value.trim();if(!value)return;
-if(input.id==="signupEmail"){if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))clearError(input)}
-else if(input.id==="signupPhone"){if(/^\d{11}$/.test(value))clearError(input)}
-else clearError(input);
-}));
-document.getElementById("signupForm").addEventListener("submit",event=>{
-event.preventDefault();if(!validateSignup())return;
-const details={
-fullName:document.getElementById("fullName").value.trim(),
-email:document.getElementById("signupEmail").value.trim(),
-phone:document.getElementById("signupPhone").value,
-password:document.getElementById("signupPassword").value,
-createdAt:new Date().toISOString()
-};
-try{
-localStorage.setItem("statusvault_pending_registration_v1",JSON.stringify(details));
-localStorage.setItem("statusvault_account_details_v1",JSON.stringify({fullName:details.fullName,email:details.email,phone:details.phone,createdAt:details.createdAt}));
-location.href=DASHBOARD_URL;
-}catch(error){showError(document.getElementById("fullName"),"Unable to save. Please try again.")}
+
+phoneInput.addEventListener("paste", event => {
+  event.preventDefault();
+
+  const pasted = (event.clipboardData || window.clipboardData)
+    .getData("text");
+
+  phoneInput.value = pasted.replace(/\D/g, "").slice(0, 11);
 });
-function validateLogin(){
-const identity=document.getElementById("loginIdentity"),password=document.getElementById("loginPassword");
-let valid=true;clearErrors(loginView);
-if(!identity.value.trim()){showError(identity,"Enter your email or phone number");valid=false}
-if(!password.value){showError(password,"Password is required");valid=false}
-return valid;
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.toggle);
+    const visible = input.type === "text";
+
+    input.type = visible ? "password" : "text";
+    button.textContent = visible ? "SHOW" : "HIDE";
+  });
+});
+
+function validateSignup() {
+  const fullName = document.getElementById("fullName");
+  const email = document.getElementById("signupEmail");
+  const phone = document.getElementById("signupPhone");
+  const password = document.getElementById("signupPassword");
+
+  let valid = true;
+  clearErrors(signupView);
+
+  if (!fullName.value.trim()) {
+    showError(fullName, "Full name is required");
+    valid = false;
+  }
+
+  if (!email.value.trim()) {
+    showError(email, "Email is required");
+    valid = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    showError(email, "Enter a valid email address");
+    valid = false;
+  }
+
+  if (!phone.value.trim()) {
+    showError(phone, "Phone number is required");
+    valid = false;
+  } else if (!/^\d{11}$/.test(phone.value)) {
+    showError(phone, "Enter exactly 11 digits");
+    valid = false;
+  }
+
+  if (!password.value) {
+    showError(password, "Password is required");
+    valid = false;
+  }
+
+  return valid;
 }
-loginView.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{if(input.value.trim())clearError(input)}));
-document.getElementById("loginForm").addEventListener("submit",async event=>{
-event.preventDefault();if(!validateLogin())return;
-const button=event.currentTarget.querySelector(".primary-btn");
-const payload={identity:document.getElementById("loginIdentity").value.trim(),password:document.getElementById("loginPassword").value};
-button.disabled=true;button.textContent="Please wait…";
-try{
-const response=await fetch(LOGIN_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-const result=await response.json().catch(()=>({}));
-if(!response.ok)throw new Error(result.message||"Login is not available yet.");
-if(result.token)localStorage.setItem("statusvault_session_token_v1",result.token);
-location.href=result.redirect||DASHBOARD_URL;
-}catch(error){
-showError(document.getElementById("loginIdentity"),error.message||"Unable to log in.");
-}finally{button.disabled=false;button.textContent="Login"}
+
+signupView.querySelectorAll("input").forEach(input => {
+  input.addEventListener("input", () => {
+    if (!input.closest(".field").classList.contains("has-error")) return;
+
+    const value = input.value.trim();
+    if (!value) return;
+
+    if (input.id === "signupEmail") {
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) clearError(input);
+    } else if (input.id === "signupPhone") {
+      if (/^\d{11}$/.test(value)) clearError(input);
+    } else {
+      clearError(input);
+    }
+  });
+});
+
+document.getElementById("signupForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!validateSignup()) return;
+
+  const details = {
+    fullName: document.getElementById("fullName").value.trim(),
+    email: document.getElementById("signupEmail").value.trim(),
+    phone: document.getElementById("signupPhone").value,
+    password: document.getElementById("signupPassword").value,
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    localStorage.setItem(
+      "statusvault_pending_registration_v1",
+      JSON.stringify(details)
+    );
+
+    localStorage.setItem(
+      "statusvault_account_details_v1",
+      JSON.stringify({
+        fullName: details.fullName,
+        email: details.email,
+        phone: details.phone,
+        createdAt: details.createdAt
+      })
+    );
+
+    location.href = DASHBOARD_URL;
+  } catch (error) {
+    showError(
+      document.getElementById("fullName"),
+      "Unable to save. Please try again."
+    );
+  }
+});
+
+function validateLogin() {
+  const identity = document.getElementById("loginIdentity");
+  const password = document.getElementById("loginPassword");
+
+  let valid = true;
+  clearErrors(loginView);
+
+  if (!identity.value.trim()) {
+    showError(identity, "Enter your email or phone number");
+    valid = false;
+  }
+
+  if (!password.value) {
+    showError(password, "Password is required");
+    valid = false;
+  }
+
+  return valid;
+}
+
+loginView.querySelectorAll("input").forEach(input => {
+  input.addEventListener("input", () => {
+    if (input.value.trim()) clearError(input);
+  });
+});
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!validateLogin()) return;
+
+  const button = event.currentTarget.querySelector(".primary-btn");
+
+  const payload = {
+    identity: document.getElementById("loginIdentity").value.trim(),
+    password: document.getElementById("loginPassword").value
+  };
+
+  button.disabled = true;
+  button.textContent = "Please wait…";
+
+  try {
+    const response = await fetch(LOGIN_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || "Login failed. Please try again.");
+    }
+
+    if (!result.token || !result.user) {
+      throw new Error("Login response is incomplete. Please try again.");
+    }
+
+    const user = result.user;
+    const packageKey = String(user.package || "").toLowerCase();
+
+    if (!["starter", "expert"].includes(packageKey)) {
+      throw new Error("Your account package could not be verified.");
+    }
+
+    const packageName = packageKey === "expert"
+      ? "Expert Vault"
+      : "Starter Vault";
+
+    // Restore authenticated session.
+    localStorage.setItem(
+      "statusvault_session_token_v1",
+      result.token
+    );
+
+    // Restore backend-confirmed activation.
+    localStorage.setItem(
+      "statusvault_activation_v1",
+      JSON.stringify({
+        active: true,
+        package: packageKey,
+        packageName,
+        activatedAt: new Date().toISOString()
+      })
+    );
+
+    // Restore account details on this browser/device.
+    localStorage.setItem(
+      "statusvault_account_details_v1",
+      JSON.stringify({
+        fullName: user.fullName || "",
+        username: user.username || "",
+        email: user.email || "",
+        phone: user.phone || "",
+        package: packageKey,
+        packageName
+      })
+    );
+
+    // Clear stale registration and payment information.
+    localStorage.removeItem("statusvault_pending_registration_v1");
+    localStorage.removeItem("statusvault_current_payment_v1");
+
+    location.replace(result.redirect || DASHBOARD_URL);
+
+  } catch (error) {
+    showError(
+      document.getElementById("loginIdentity"),
+      error.message || "Unable to log in."
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login";
+  }
 });
 </script>
 </body>
