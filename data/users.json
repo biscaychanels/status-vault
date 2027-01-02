@@ -1,0 +1,15 @@
+[
+  {
+    "username": "",
+    "name": "Khalid prine",
+    "email": "prine@gmail.com",
+    "phone": "",
+    "package": "starter",
+    "activation_amount": 100,
+    "payment_reference": "sv_e544d10a5a2e1b98c978657a",
+    "payment_status": "paid",
+    "activated": true,
+    "activated_at": "2027-01-02T17:36:42.256Z",
+    "created_at": "2027-01-02T17:36:42.485Z"
+  }
+]
