@@ -59,7 +59,14 @@ module.exports = api({
     }
 
     const payment = result.data || result;
-
+console.log("MOVANTRA PAYMENT CHECK:", {
+  httpStatus: response.status,
+  responseFields: Object.keys(result || {}),
+  paymentStatus: payment.status,
+  statusText: payment.status_text,
+  amountKobo: payment.amount_kobo,
+  referencePresent: !!(payment.reference || result.reference)
+});
     const returnedReference = String(
       payment.reference || result.reference || ""
     ).trim();
