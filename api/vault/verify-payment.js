@@ -1,4 +1,5 @@
 const api = require("../../lib/api-handler");
+const { saveActivatedUser } = require("../../lib/github-storage");
 
 const PACKAGES = {
   starter: 3200,
@@ -14,18 +15,14 @@ module.exports = api({
       package: packageKey,
       customerName,
       email,
-      phone
+      phone,
+      username
     } = req.body || {};
 
     const packageName = String(packageKey || "").toLowerCase();
     const expectedAmount = PACKAGES[packageName];
 
-    if (
-      !reference ||
-      !expectedAmount ||
-      !customerName ||
-      !email
-    ) {
+    if (!reference || !expectedAmount || !customerName || !email) {
       return api.json(res, 400, {
         message: "Payment reference and account details are required."
       });
@@ -51,14 +48,13 @@ module.exports = api({
     );
 
     const result = await response.json();
+    const payment = result.data || result;
 
     if (!response.ok) {
       return api.json(res, 502, {
         message: result.message || "Could not verify payment."
       });
     }
-
-    const payment = result.data || result;
 
     if (String(payment.reference || "") !== String(reference)) {
       return api.json(res, 400, {
@@ -81,18 +77,29 @@ module.exports = api({
       });
     }
 
+    const activatedUser = {
+      username: username || "",
+      name: customerName,
+      email: String(email).trim().toLowerCase(),
+      phone: phone || "",
+      package: packageName,
+      activation_amount: expectedAmount,
+      payment_reference: reference,
+      payment_status: "paid",
+      activated: true,
+      activated_at: new Date().toISOString()
+    };
+
+    const saved = await saveActivatedUser(activatedUser);
+
     return api.json(res, 200, {
       success: true,
       paid: true,
-      reference,
+      activated: true,
+      alreadySaved: saved.alreadySaved,
       package: packageName,
-      customer: {
-        name: customerName,
-        email,
-        phone: phone || ""
-      },
       amount: expectedAmount,
-      message: "Payment verified successfully."
+      message: "Payment verified and account activated successfully."
     });
   }
 });
