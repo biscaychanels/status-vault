@@ -37,6 +37,7 @@
     "payment_status": "paid",
     "activated": true,
     "activated_at": "2027-01-02T18:58:14.571Z",
-    "created_at": "2027-01-02T18:58:14.682Z"
+    "created_at": "2027-01-02T18:58:14.682Z",
+    "password_hash": "a2c0f82ca6987f3ced327258da52cf4f:43470b33ea5f262b266a40dceb9c30ba0caced07a701f794aa047e6d615416614417f5a3654b2651da6dab221a71b7616d289698fe05007c3bceb985fb33361d"
   }
 ]
