@@ -1,3 +1,4 @@
+
 const api = require("../../lib/api-handler");
 const { saveActivatedUser } = require("../../lib/github-storage");
 
@@ -21,8 +22,10 @@ module.exports = api({
 
     const packageName = String(packageKey || "").toLowerCase();
     const expectedAmount = PACKAGES[packageName];
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    const normalizedName = String(customerName || "").trim();
 
-    if (!reference || !expectedAmount || !customerName || !email) {
+    if (!reference || !expectedAmount || !normalizedName || !normalizedEmail) {
       return api.json(res, 400, {
         message: "Payment reference and account details are required."
       });
@@ -48,13 +51,14 @@ module.exports = api({
     );
 
     const result = await response.json();
-    const payment = result.data || result;
 
     if (!response.ok) {
       return api.json(res, 502, {
         message: result.message || "Could not verify payment."
       });
     }
+
+    const payment = result.data || result;
 
     if (String(payment.reference || "") !== String(reference)) {
       return api.json(res, 400, {
@@ -77,14 +81,34 @@ module.exports = api({
       });
     }
 
+    const paidEmail = String(
+      payment.customer_email || payment.email || ""
+    ).trim().toLowerCase();
+
+    if (paidEmail && paidEmail !== normalizedEmail) {
+      return api.json(res, 400, {
+        message: "Payment customer email does not match the registered email."
+      });
+    }
+
+    const paidName = String(
+      payment.customer_name || payment.name || ""
+    ).trim();
+
+    if (paidName && paidName.toLowerCase() !== normalizedName.toLowerCase()) {
+      return api.json(res, 400, {
+        message: "Payment customer name does not match the registered name."
+      });
+    }
+
     const activatedUser = {
-      username: username || "",
-      name: customerName,
-      email: String(email).trim().toLowerCase(),
-      phone: phone || "",
+      username: String(username || "").trim(),
+      name: normalizedName,
+      email: normalizedEmail,
+      phone: String(phone || "").trim(),
       package: packageName,
       activation_amount: expectedAmount,
-      payment_reference: reference,
+      payment_reference: String(reference),
       payment_status: "paid",
       activated: true,
       activated_at: new Date().toISOString()
