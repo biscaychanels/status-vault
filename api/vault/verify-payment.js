@@ -58,11 +58,8 @@ module.exports = api({
       });
     }
 
-    const payment = result.data || result;
-console.log("MOVANTRA ACCOUNT RESPONSE:", {
-  accountFields: Object.keys(result.account || {}),
-  account: result.account
-});
+    const payment = result.account || result.data || result;
+
     const returnedReference = String(
       payment.reference || result.reference || ""
     ).trim();
@@ -76,11 +73,19 @@ console.log("MOVANTRA ACCOUNT RESPONSE:", {
       });
     }
 
-    if (String(payment.status || "").toLowerCase() !== "paid") {
+    const paymentStatus = String(
+      payment.mode || payment.payment_status || payment.status || ""
+    ).toLowerCase();
+
+    const isPaid =
+      paymentStatus === "paid" ||
+      Boolean(payment.paid_at);
+
+    if (!isPaid) {
       return api.json(res, 402, {
         success: false,
         paid: false,
-        status: payment.status || "pending",
+        status: paymentStatus || "pending",
         message: "Payment has not been confirmed yet."
       });
     }
