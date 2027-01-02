@@ -15,8 +15,7 @@
 html{min-height:100%;background:var(--surface);touch-action:pan-x pan-y}
 body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.12),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,37,131,.09),transparent 30rem),var(--surface);font-family:Poppins,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.55px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body.dark{--surface:#1D1D1F;--ink:#F5F5F7;--muted:#AAAAAA;--field:#29292C;--line:#3A3A3E;--soft:#323236;background:radial-gradient(circle at 8% 5%,rgba(255,184,0,.035),transparent 28rem),radial-gradient(circle at 96% 40%,rgba(0,122,255,.055),transparent 30rem),#1D1D1F}
-button{font:inherit;cursor:pointer}
-button:disabled{cursor:wait}
+button{font:inherit;cursor:pointer}button:disabled{cursor:wait}
 .page{width:min(100%,560px);min-height:100svh;margin:auto;padding:max(25px,env(safe-area-inset-top)) 25px 135px}
 .topbar{display:flex;align-items:center;justify-content:flex-end;min-height:42px;margin-bottom:18px}
 .menu-button,.back-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--blue);background:var(--field);box-shadow:0 3px 10px rgba(16,24,40,.025)}
@@ -132,15 +131,13 @@ body.dark .drawer-item svg{color:#007AFF}
 <div class="brand-mark"><svg width="43" height="43" viewBox="0 0 48 48" fill="none"><path d="M10 8.5H34.5C37.54 8.5 40 10.96 40 14V34C40 37.04 37.54 39.5 34.5 39.5H10C6.96 39.5 4.5 37.04 4.5 34V14C4.5 10.96 6.96 8.5 10 8.5Z" stroke="white" stroke-width="2.6"/><path d="M13 5.5H31.5C35.09 5.5 38 8.41 38 12" stroke="white" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="24" r="10.2" stroke="#FFB800" stroke-width="2.6"/><circle cx="23" cy="24" r="4.1" fill="#FFB800"/><path d="M23 11.8V15M23 33V36.2M10.8 24H14M32 24H35.2" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></div>
 <div class="brand-divider"></div><div><p class="brand-name">Status<span>Vault</span></p><p class="brand-tagline">Your value. Your momentum.</p></div>
 </section>
-
 <section class="content-area package-view" id="packageView">
-<p class="eyebrow" id="membershipEyebrow">Membership</p>
-<h1 id="packageHeading">Choose your<br>Vault package.</h1>
+<p class="eyebrow" id="membershipEyebrow">Membership</p><h1 id="packageHeading">Choose your<br>Vault package.</h1>
 <p class="subtitle" id="packageSubtitle">Explore the available packages and choose the membership that works for you.</p>
 <div class="deposit-card" id="depositCard"><div><div class="deposit-label">DEPOSIT WALLET</div><div class="deposit-amount">₦0.00</div></div><button class="deposit-button" id="depositButton">Deposit</button></div>
 <div class="package-grid" id="packageGrid">
 <article class="package-card" data-tier="starter">
-<div class="package-top"><div class="package-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z" fill="currentColor"/></svg></div><div class="package-price-wrap"><p class="package-price">₦3,200</p><div class="package-fee-note">One-time fee</div></div></div>
+<div class="package-top"><div class="package-symbol"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.02l-5.1 2.68.98-5.68L3.75 9l5.7-.83L12 3Z" fill="currentColor"/></svg></div><div class="package-price-wrap"><p class="package-price">₦100</p><div class="package-fee-note">One-time fee</div></div></div>
 <h2 class="package-name">Starter Vault</h2><p class="package-description">Lifetime membership access</p>
 <div class="benefits"><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Daily Earning <strong>₦10,000</strong></span></div><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Status Views <strong>Available</strong></span></div><div class="benefit"><span class="benefit-icon"><span class="benefit-pulse"></span></span><span>Loan <strong>Unavailable</strong></span></div></div>
 <button class="open-vault" data-package="starter">Open Starter Vault</button>
@@ -154,14 +151,11 @@ body.dark .drawer-item svg{color:#007AFF}
 </div>
 <div class="no-upgrade" id="noUpgrade" hidden><div class="no-upgrade-icon">✓</div><h2>You're on the highest package</h2><p>Your Expert Vault membership already gives you access to the highest available package.</p></div>
 </section>
-
 <section class="content-area transfer-view" id="transferView">
 <button class="back-button" id="backButton" aria-label="Back"><svg viewBox="0 0 24 24" fill="none"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<p class="eyebrow">Membership activation</p><h1>Complete your<br>Vault activation.</h1>
-<p class="subtitle">Follow the transfer instructions below to activate your selected package.</p>
-<div class="fee-card"><div class="fee-label">ONE-TIME ACTIVATION FEE</div><div class="fee-amount">₦<span id="feeAmount">3,200</span></div><div class="fee-plan" id="feePlan">Starter Vault</div><div class="fee-benefits" id="feeBenefits"></div></div>
-<section class="steps-card">
-<h2>Transfer details</h2><p class="steps-intro">Transfer exactly <strong id="stepAmount">₦3,200</strong> to the account details below.</p>
+<p class="eyebrow">Membership activation</p><h1>Complete your<br>Vault activation.</h1><p class="subtitle">Follow the transfer instructions below to activate your selected package.</p>
+<div class="fee-card"><div class="fee-label">ONE-TIME ACTIVATION FEE</div><div class="fee-amount">₦<span id="feeAmount">100</span></div><div class="fee-plan" id="feePlan">Starter Vault</div><div class="fee-benefits" id="feeBenefits"></div></div>
+<section class="steps-card"><h2>Transfer details</h2><p class="steps-intro">Transfer exactly <strong id="stepAmount">₦100</strong> to the account details below.</p>
 <div class="steps-list"><div class="step"><span class="step-number">1</span><span>Tap copy to copy the account number.</span></div><div class="step"><span class="step-number">2</span><span>Open your bank app and transfer exactly the amount displayed above.</span></div><div class="step"><span class="step-number">3</span><span>Return here and tap the <strong>I've made payment</strong> button.</span></div></div>
 <p class="instruction">Copy the account details and make payment. After payment, tap I've made payment to confirm your transfer.</p>
 <div class="bank-details">
@@ -169,12 +163,10 @@ body.dark .drawer-item svg{color:#007AFF}
 <div class="detail-card"><div><div class="detail-label">ACCOUNT NUMBER</div><div class="detail-value" id="accountNumber">Please wait...</div></div><button class="detail-action" id="copyAccount">Copy</button></div>
 <div class="detail-card"><div><div class="detail-label">ACCOUNT NAME</div><div class="detail-value" id="accountName">Generating...</div></div><span class="detail-action">PAYMENT</span></div>
 </div>
-<button class="payment-button" id="madePayment" disabled>Generating payment account...</button>
-<p class="payment-note" id="paymentNote">Your payment will be verified securely before activation.</p>
+<button class="payment-button" id="madePayment" disabled>Generating payment account...</button><p class="payment-note" id="paymentNote">Your payment will be verified securely before activation.</p>
 </section>
 </section>
 </main>
-
 <div class="toast" id="toast">Copied successfully</div>
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="drawer" id="drawer">
@@ -190,7 +182,6 @@ body.dark .drawer-item svg{color:#007AFF}
 <button class="logout-button" id="logoutButton"><span>Logout</span><svg viewBox="0 0 24 24" fill="none"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </aside>
 <iframe class="footer-frame" title="StatusVault navigation" src="footer.html?active=home"></iframe>
-
 <script>
 const $=id=>document.getElementById(id);
 const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
@@ -200,9 +191,8 @@ const currentPackage=String(activation.package||"").toLowerCase();
 const isStarter=isActive&&currentPackage==="starter";
 const isExpert=isActive&&currentPackage==="expert";
 const account=read("statusvault_account_details_v1",read("statusvault_pending_registration_v1",{}))||{};
-const accountName=(account.fullName||[account.firstName,account.lastName].filter(Boolean).join(" ")||"Your name").trim();
-
-$("drawerName").textContent=accountName;
+const displayName=(account.fullName||[account.firstName,account.lastName].filter(Boolean).join(" ")||"Your name").trim();
+$("drawerName").textContent=displayName;
 $("packagePill").textContent=isActive?(activation.packageName||(isExpert?"Expert Vault":"Starter Vault")):"Not activated";
 if(account.avatar)$("drawerAvatar").src=account.avatar;
 
@@ -210,21 +200,12 @@ if(isActive){
   $("membershipEyebrow").textContent="Membership upgrade";
   $("packageHeading").innerHTML="Upgrade your<br>Vault package.";
   $("depositCard").hidden=true;
-  if(isStarter){
-    $("packageSubtitle").textContent="Move up to Expert Vault and unlock the higher membership benefits.";
-    document.querySelector('[data-tier="starter"]').hidden=true;
-  }else{
-    document.querySelectorAll(".package-card").forEach(card=>card.hidden=true);
-    $("noUpgrade").hidden=false;
-    if(!isExpert){
-      $("noUpgrade").querySelector("h2").textContent="Membership active";
-      $("noUpgrade").querySelector("p").textContent="Your current membership is active. Your account access has not been affected.";
-    }
-  }
+  if(isStarter){$("packageSubtitle").textContent="Move up to Expert Vault and unlock the higher membership benefits.";document.querySelector('[data-tier="starter"]').hidden=true;}
+  else{document.querySelectorAll(".package-card").forEach(card=>card.hidden=true);$("noUpgrade").hidden=false;if(!isExpert){$("noUpgrade").querySelector("h2").textContent="Membership active";$("noUpgrade").querySelector("p").textContent="Your current membership is active. Your account access has not been affected.";}}
 }
 
 const packages={
-  starter:{name:"Starter Vault",price:3200,benefits:[["earn","Daily Earning ₦10,000"],["views","Status Views Available"],["loan","Loan Unavailable"]]},
+  starter:{name:"Starter Vault",price:100,benefits:[["earn","Daily Earning ₦10,000"],["views","Status Views Available"],["loan","Loan Unavailable"]]},
   expert:{name:"Expert Vault",price:6500,benefits:[["earn","Daily Earnings ₦25,000"],["upload","Status Views and Upload"],["loan","Loan Available · Unlimited"]]}
 };
 const icons={
@@ -233,222 +214,81 @@ const icons={
   loan:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 7v5c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V7l8-4Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   upload:`<svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
-
 const PAYMENT_KEY="statusvault_current_payment_v1";
 let selectedPackage="starter",currentPayment=null,paymentReady=false,requestId=0;
-
-function toast(message){
-  $("toast").textContent=message;
-  $("toast").classList.add("show");
-  setTimeout(()=>$("toast").classList.remove("show"),1900);
-}
+function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900);}
 const money=n=>`₦${Number(n).toLocaleString("en-NG")}`;
-function customerDetails(){
-  return{
-    customerName:String(account.fullName||[account.firstName,account.lastName].filter(Boolean).join(" ")||account.name||"").trim(),
-    email:String(account.email||"").trim().toLowerCase(),
-    phone:String(account.phone||account.phoneNumber||"").trim(),
-    username:String(account.username||"").trim()
-  };
-}
-function buttonState(enabled,label){
-  $("madePayment").disabled=!enabled;
-  $("madePayment").textContent=label;
-  $("madePayment").style.opacity=enabled?"1":".65";
-}
-function updateBank(payment){
-  $("bankName").textContent=payment.bank_name||"Unavailable";
-  $("accountNumber").textContent=payment.account_number||"Unavailable";
-  $("accountName").textContent=payment.account_name||"Unavailable";
-}
-function validSavedPayment(payment,key){
-  return payment&&payment.package===key&&payment.reference&&payment.account_number&&payment.expiresAt&&new Date(payment.expiresAt).getTime()>Date.now();
-}
+function customerDetails(){return{customerName:String(account.fullName||[account.firstName,account.lastName].filter(Boolean).join(" ")||account.name||"").trim(),email:String(account.email||"").trim().toLowerCase(),phone:String(account.phone||account.phoneNumber||"").trim(),username:String(account.username||"").trim()};}
+function buttonState(enabled,label){$("madePayment").disabled=!enabled;$("madePayment").textContent=label;$("madePayment").style.opacity=enabled?"1":".65";}
+function updateBank(payment){$("bankName").textContent=payment.bank_name||"Unavailable";$("accountNumber").textContent=payment.account_number||"Unavailable";$("accountName").textContent=payment.account_name||"Unavailable";}
+function validSavedPayment(payment,key){return payment&&payment.package===key&&payment.reference&&payment.account_number&&payment.expiresAt&&new Date(payment.expiresAt).getTime()>Date.now();}
 
 async function createPayment(key){
-  const id=++requestId,customer=customerDetails();
-  const saved=read(PAYMENT_KEY,null);
-
-  if(!customer.customerName||!customer.email){
-    toast("Registration details are incomplete");
-    buttonState(false,"Account details required");
-    return;
-  }
-  if(validSavedPayment(saved,key)){
-    currentPayment=saved;
-    updateBank(saved);
-    paymentReady=true;
-    buttonState(true,"I've made payment");
-    return;
-  }
-
-  localStorage.removeItem(PAYMENT_KEY);
-  currentPayment=null;
-  paymentReady=false;
+  const id=++requestId,customer=customerDetails(),saved=read(PAYMENT_KEY,null);
+  if(!customer.customerName||!customer.email){toast("Registration details are incomplete");buttonState(false,"Account details required");return;}
+  if(validSavedPayment(saved,key)){currentPayment=saved;updateBank(saved);paymentReady=true;buttonState(true,"I've made payment");return;}
+  localStorage.removeItem(PAYMENT_KEY);currentPayment=null;paymentReady=false;
   updateBank({bank_name:"Generating...",account_number:"Please wait...",account_name:"Generating..."});
   buttonState(false,"Generating payment account...");
-
   try{
-    const response=await fetch("/api/vault/create-account",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({package:key,customerName:customer.customerName,email:customer.email,phone:customer.phone})
-    });
+    const response=await fetch("/api/vault/create-account",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({package:key,customerName:customer.customerName,email:customer.email,phone:customer.phone})});
     const result=await response.json();
     if(id!==requestId)return;
     if(!response.ok||!result.success)throw new Error(result.message||"Could not generate payment account.");
     if(!result.reference||!result.account_number)throw new Error("Payment account details were incomplete.");
-
-    const payment={
-      reference:result.reference,package:key,account_number:result.account_number,
-      account_name:result.account_name,bank_name:result.bank_name,
-      amount_kobo:result.amount_kobo,expiresAt:result.expires_at
-    };
-    localStorage.setItem(PAYMENT_KEY,JSON.stringify(payment));
-    currentPayment=payment;
-    updateBank(payment);
-    paymentReady=true;
-    buttonState(true,"I've made payment");
-    toast("Payment account generated");
-  }catch(error){
-    if(id!==requestId)return;
-    console.error("Payment account error:",error);
-    buttonState(false,"Try selecting package again");
-    toast(error.message||"Unable to generate payment account");
-  }
+    const payment={reference:result.reference,package:key,account_number:result.account_number,account_name:result.account_name,bank_name:result.bank_name,amount_kobo:result.amount_kobo,expiresAt:result.expires_at};
+    localStorage.setItem(PAYMENT_KEY,JSON.stringify(payment));currentPayment=payment;updateBank(payment);paymentReady=true;buttonState(true,"I've made payment");toast("Payment account generated");
+  }catch(error){if(id!==requestId)return;console.error("Payment account error:",error);buttonState(false,"Try selecting package again");toast(error.message||"Unable to generate payment account");}
 }
 
 function openTransfer(key){
   if(!packages[key])return;
   if(isActive&&key!=="expert"){toast("Only the higher package is available");return;}
   if(isExpert){toast("You're already on the highest package");return;}
-
-  selectedPackage=key;
-  const plan=packages[key];
-  $("packageView").classList.add("hidden");
-  $("transferView").classList.add("active");
-  $("feePlan").textContent=plan.name;
-  $("feeAmount").textContent=plan.price.toLocaleString("en-NG");
-  $("stepAmount").textContent=money(plan.price);
+  selectedPackage=key;const plan=packages[key];
+  $("packageView").classList.add("hidden");$("transferView").classList.add("active");
+  $("feePlan").textContent=plan.name;$("feeAmount").textContent=plan.price.toLocaleString("en-NG");$("stepAmount").textContent=money(plan.price);
   $("feeBenefits").innerHTML=plan.benefits.map(([key,label])=>`<div class="fee-benefit">${icons[key]}<span>${label}</span></div>`).join("");
-
-  const saved=read(PAYMENT_KEY,null);
-  if(saved&&saved.package!==key)localStorage.removeItem(PAYMENT_KEY);
-  window.scrollTo({top:0,behavior:"smooth"});
-  createPayment(key);
+  const saved=read(PAYMENT_KEY,null);if(saved&&saved.package!==key)localStorage.removeItem(PAYMENT_KEY);
+  window.scrollTo({top:0,behavior:"smooth"});createPayment(key);
 }
-
 document.querySelectorAll("[data-package]").forEach(button=>button.onclick=()=>openTransfer(button.dataset.package));
 $("depositButton").onclick=()=>openTransfer("starter");
-$("backButton").onclick=()=>{
-  ++requestId;
-  $("transferView").classList.remove("active");
-  $("packageView").classList.remove("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
-};
+$("backButton").onclick=()=>{++requestId;$("transferView").classList.remove("active");$("packageView").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
 
 $("copyAccount").onclick=async()=>{
   const number=currentPayment?.account_number;
   if(!number){toast("Payment account is not ready");return;}
-  try{await navigator.clipboard.writeText(String(number))}
-  catch{
-    const field=document.createElement("textarea");
-    field.value=String(number);
-    document.body.appendChild(field);
-    field.select();
-    document.execCommand("copy");
-    field.remove();
-  }
+  try{await navigator.clipboard.writeText(String(number));}
+  catch{const field=document.createElement("textarea");field.value=String(number);document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();}
   toast("Account number copied");
 };
 
 $("madePayment").onclick=async()=>{
   if(!currentPayment||!paymentReady){toast("Payment account is not ready");return;}
-  const customer=customerDetails();
-  buttonState(false,"Verifying payment...");
-
+  const customer=customerDetails();buttonState(false,"Verifying payment...");
   try{
-    const response=await fetch("/api/vault/verify-payment",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        reference:currentPayment.reference,package:selectedPackage,
-        customerName:customer.customerName,email:customer.email,
-        phone:customer.phone,username:customer.username
-      })
-    });
+    const response=await fetch("/api/vault/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:currentPayment.reference,package:selectedPackage,customerName:customer.customerName,email:customer.email,phone:customer.phone,username:customer.username})});
     const result=await response.json();
-
-    if(!response.ok||!result.success||!result.activated){
-      toast(result.message||"Payment has not been confirmed yet");
-      buttonState(true,"I've made payment");
-      return;
-    }
-
-    const latest=read("statusvault_activation_v1",{});
-    const plan=packages[selectedPackage];
-    localStorage.setItem("statusvault_activation_v1",JSON.stringify({
-      ...latest,active:true,package:selectedPackage,packageName:plan.name,
-      paymentReference:currentPayment.reference,activatedAt:new Date().toISOString()
-    }));
-    localStorage.removeItem(PAYMENT_KEY);
-    toast("Vault activated successfully");
-    setTimeout(()=>location.replace("dashboard.html"),700);
-  }catch(error){
-    console.error("Payment verification error:",error);
-    toast("Unable to verify payment. Please try again.");
-    buttonState(true,"I've made payment");
-  }
+    if(!response.ok||!result.success||!result.activated){toast(result.message||"Payment has not been confirmed yet");buttonState(true,"I've made payment");return;}
+    const latest=read("statusvault_activation_v1",{}),plan=packages[selectedPackage];
+    localStorage.setItem("statusvault_activation_v1",JSON.stringify({...latest,active:true,package:selectedPackage,packageName:plan.name,paymentReference:currentPayment.reference,activatedAt:new Date().toISOString()}));
+    localStorage.removeItem(PAYMENT_KEY);toast("Vault activated successfully");setTimeout(()=>location.replace("dashboard.html"),700);
+  }catch(error){console.error("Payment verification error:",error);toast("Unable to verify payment. Please try again.");buttonState(true,"I've made payment");}
 };
 
-function openDrawer(){
-  $("drawer").classList.add("open");
-  $("drawerOverlay").classList.add("open");
-}
-function closeDrawer(){
-  $("drawer").classList.remove("open");
-  $("drawerOverlay").classList.remove("open");
-}
-$("menuButton").onclick=openDrawer;
-$("closeMenu").onclick=closeDrawer;
-$("drawerOverlay").onclick=closeDrawer;
-
+function openDrawer(){$("drawer").classList.add("open");$("drawerOverlay").classList.add("open");}
+function closeDrawer(){$("drawer").classList.remove("open");$("drawerOverlay").classList.remove("open");}
+$("menuButton").onclick=openDrawer;$("closeMenu").onclick=closeDrawer;$("drawerOverlay").onclick=closeDrawer;
 function navigateMember(target){
-  if(!isActive){
-    closeDrawer();
-    if(target==="upgrade"||target==="home"){
-      $("transferView").classList.remove("active");
-      $("packageView").classList.remove("hidden");
-      window.scrollTo({top:0,behavior:"smooth"});
-    }else toast("Activate your vault to unlock dashboard pages");
-    return;
-  }
+  if(!isActive){closeDrawer();if(target==="upgrade"||target==="home"){$("transferView").classList.remove("active");$("packageView").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else toast("Activate your vault to unlock dashboard pages");return;}
   const routes={home:"dashboard.html",upgrade:"vault.html",withdraw:"cashout.html",earn:"status.html",settings:"settings.html",profile:"settings.html",status:"status.html",loan:"loan.html",cashout:"cashout.html"};
   if(routes[target])location.href=routes[target];
 }
-$("drawerUpgrade").onclick=()=>navigateMember("upgrade");
-$("drawerWithdraw").onclick=()=>navigateMember("withdraw");
-$("drawerEarn").onclick=()=>navigateMember("earn");
-$("drawerProfile").onclick=()=>navigateMember("settings");
-
-$("logoutButton").onclick=()=>{
-  closeDrawer();
-  ["statusvault_activation_v1","statusvault_session_token_v1","statusvault_account_details_v1","statusvault_pending_registration_v1",PAYMENT_KEY].forEach(key=>localStorage.removeItem(key));
-  sessionStorage.clear();
-  location.replace("index.html?view=login");
-};
-
-window.addEventListener("message",event=>{
-  if(event.data?.type==="sv-theme"){applyTheme();return;}
-  if(event.data?.type==="sv-nav")navigateMember(event.data.target);
-});
-
-function applyTheme(){
-  const dark=localStorage.getItem("statusvault_theme_v1")==="dark";
-  document.body.classList.toggle("dark",dark);
-  document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";
-  document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF";
-}
+$("drawerUpgrade").onclick=()=>navigateMember("upgrade");$("drawerWithdraw").onclick=()=>navigateMember("withdraw");$("drawerEarn").onclick=()=>navigateMember("earn");$("drawerProfile").onclick=()=>navigateMember("settings");
+$("logoutButton").onclick=()=>{closeDrawer();["statusvault_activation_v1","statusvault_session_token_v1","statusvault_account_details_v1","statusvault_pending_registration_v1",PAYMENT_KEY].forEach(key=>localStorage.removeItem(key));sessionStorage.clear();location.replace("index.html?view=login");};
+window.addEventListener("message",event=>{if(event.data?.type==="sv-theme"){applyTheme();return;}if(event.data?.type==="sv-nav")navigateMember(event.data.target);});
+function applyTheme(){const dark=localStorage.getItem("statusvault_theme_v1")==="dark";document.body.classList.toggle("dark",dark);document.documentElement.style.background=dark?"#1D1D1F":"#E5E8EF";document.querySelector('meta[name="theme-color"]').content=dark?"#1D1D1F":"#E5E8EF";}
 applyTheme();
 window.addEventListener("storage",event=>{if(event.key==="statusvault_theme_v1")applyTheme();});
 </script>
