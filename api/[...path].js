@@ -1,6 +1,6 @@
-
 const routes = {
   "admin/login": require("../lib/routes/admin-login"),
+  "auth/login": require("../lib/routes/auth-login"),
   "vault/create-account": require("../lib/routes/vault-create-account"),
   "vault/verify-payment": require("../lib/routes/vault-verify-payment"),
   "vault/movantra-webhook": require("../lib/routes/vault-movantra-webhook")
@@ -29,11 +29,11 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  // Preserve the raw request stream for webhook signature verification.
   if (routePath !== "vault/movantra-webhook") {
     if (["POST", "PUT", "PATCH"].includes(req.method)) {
       try {
         const rawBody = await readBody(req);
+
         req.body = rawBody.length
           ? JSON.parse(rawBody.toString("utf8"))
           : {};
