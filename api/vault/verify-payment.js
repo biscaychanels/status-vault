@@ -3,7 +3,7 @@ const api = require("../../lib/api-handler");
 const { saveActivatedUser } = require("../../lib/github-storage");
 
 const PACKAGES = {
-  starter: 3200,
+  starter: 100,
   expert: 6500
 };
 
