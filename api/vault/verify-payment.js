@@ -1,6 +1,10 @@
 
 const api = require("../../lib/api-handler");
-const { saveActivatedUser } = require("../../lib/github-storage");
+
+const {
+  saveActivatedUser,
+  findActivatedUserByReference
+} = require("../../lib/github-storage");
 
 const PACKAGES = {
   starter: 100,
@@ -20,14 +24,54 @@ module.exports = api({
       username
     } = req.body || {};
 
+    const normalizedReference = String(reference || "").trim();
     const packageName = String(packageKey || "").toLowerCase();
     const expectedAmount = PACKAGES[packageName];
     const normalizedEmail = String(email || "").trim().toLowerCase();
     const normalizedName = String(customerName || "").trim();
 
-    if (!reference || !expectedAmount || !normalizedName || !normalizedEmail) {
+    if (
+      !normalizedReference ||
+      !expectedAmount ||
+      !normalizedName ||
+      !normalizedEmail
+    ) {
       return api.json(res, 400, {
         message: "Payment reference and account details are required."
+      });
+    }
+
+    // First check whether the webhook has already activated this payment.
+    const existingUser = await findActivatedUserByReference(
+      normalizedReference
+    );
+
+    if (existingUser) {
+      if (
+        String(existingUser.email || "").trim().toLowerCase() !==
+        normalizedEmail
+      ) {
+        return api.json(res, 400, {
+          message: "Payment reference belongs to another account."
+        });
+      }
+
+      if (
+        String(existingUser.package || "").toLowerCase() !== packageName
+      ) {
+        return api.json(res, 400, {
+          message: "Payment package does not match the activated account."
+        });
+      }
+
+      return api.json(res, 200, {
+        success: true,
+        paid: true,
+        activated: true,
+        alreadySaved: true,
+        package: existingUser.package,
+        amount: existingUser.activation_amount,
+        message: "Payment was already verified and your account is activated."
       });
     }
 
@@ -40,7 +84,7 @@ module.exports = api({
     }
 
     const response = await fetch(
-      `https://api.movantrapay.com/v1/paga/dynamic-accounts/${encodeURIComponent(reference)}`,
+      `https://api.movantrapay.com/v1/paga/dynamic-accounts/${encodeURIComponent(normalizedReference)}`,
       {
         method: "GET",
         headers: {
@@ -66,7 +110,7 @@ module.exports = api({
 
     if (
       returnedReference &&
-      returnedReference !== String(reference).trim()
+      returnedReference !== normalizedReference
     ) {
       return api.json(res, 400, {
         message: "Payment reference mismatch."
@@ -110,7 +154,10 @@ module.exports = api({
       payment.customer_name || payment.name || ""
     ).trim();
 
-    if (paidName && paidName.toLowerCase() !== normalizedName.toLowerCase()) {
+    if (
+      paidName &&
+      paidName.toLowerCase() !== normalizedName.toLowerCase()
+    ) {
       return api.json(res, 400, {
         message: "Payment customer name does not match the registered name."
       });
@@ -123,10 +170,10 @@ module.exports = api({
       phone: String(phone || "").trim(),
       package: packageName,
       activation_amount: expectedAmount,
-      payment_reference: String(reference),
+      payment_reference: normalizedReference,
       payment_status: "paid",
       activated: true,
-      activated_at: new Date().toISOString()
+      activated_at: payment.paid_at || new Date().toISOString()
     };
 
     const saved = await saveActivatedUser(activatedUser);
